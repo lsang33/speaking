@@ -1,5 +1,5 @@
 // Service Worker for 每日说 PWA
-const CACHE = 'meirishuo-v2';
+const CACHE = 'meirishuo-v3';
 const PRECACHE = [
   '.',
   'app.html',
