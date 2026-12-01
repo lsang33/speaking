@@ -1,5 +1,5 @@
 // Service Worker for 每日说 PWA
-const CACHE = 'meirishuo-v3';
+const CACHE = 'meirishuo-v4';
 const PRECACHE = [
   '.',
   'app.html',
@@ -42,25 +42,37 @@ self.addEventListener('activate', function(e) {
   self.clients.claim();
 });
 
-// Fetch: stale-while-revalidate for app shell, network-first for everything else
+// Fetch: network-first for same-origin app shell (so updates appear immediately), cache fallback when offline
 self.addEventListener('fetch', function(e) {
   var url = new URL(e.request.url);
 
   // Skip non-GET requests
   if (e.request.method !== 'GET') return;
 
-  // For same-origin requests: stale-while-revalidate
+  // For same-origin requests: cache-first for icons, network-first for HTML/JS/manifest
   if (url.origin === self.location.origin) {
+    if (url.pathname.indexOf('/icons/') !== -1) {
+      e.respondWith(
+        caches.open(CACHE).then(function(cache) {
+          return cache.match(e.request).then(function(cached) {
+            if (cached) return cached;
+            return fetch(e.request).then(function(res) {
+              if (res.ok) cache.put(e.request, res.clone());
+              return res;
+            });
+          });
+        })
+      );
+      return;
+    }
+
     e.respondWith(
       caches.open(CACHE).then(function(cache) {
-        return cache.match(e.request).then(function(cached) {
-          var fetchPromise = fetch(e.request).then(function(res) {
-            if (res.ok) cache.put(e.request, res.clone());
-            return res;
-          }).catch(function() {
-            return cached;
-          });
-          return cached || fetchPromise;
+        return fetch(e.request.url, { cache: 'no-cache' }).then(function(res) {
+          if (res.ok) cache.put(e.request, res.clone());
+          return res;
+        }).catch(function() {
+          return cache.match(e.request);
         });
       })
     );

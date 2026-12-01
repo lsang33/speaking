@@ -1407,6 +1407,10 @@ input:focus { outline: none; border-color: var(--gold); }
   <div class="mt-auto flex col gap-10">
     <button class="btn btn-gold" onclick="saveSettings()">保存</button>
     <button class="btn btn-ghost" style="color:var(--red);" onclick="confirmClearAll()">清空所有数据</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--divider);font-size:12px;color:var(--muted);">
+      <span id="settings-version-info"></span>
+      <button id="settings-update-btn" onclick="forceCheckUpdate()" style="background:none;border:none;color:var(--gold);font-size:12px;cursor:pointer;padding:2px 4px;">检查更新</button>
+    </div>
   </div>
 </div>
 
@@ -1540,6 +1544,7 @@ input:focus { outline: none; border-color: var(--gold); }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
+const APP_VERSION = '2026-12-01 16:35';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -2683,7 +2688,38 @@ function goSettings() {
   });
   document.getElementById('cfg-think-model').value = S.thinkModel;
   updateTargetDurChips(S.targetDur);
+  renderVersionInfo();
   show('s-settings');
+}
+
+function renderVersionInfo() {
+  const el = document.getElementById('settings-version-info');
+  if (!el) return;
+  let deployStr = '';
+  if (location.protocol.startsWith('http') && document.lastModified) {
+    const d = new Date(document.lastModified);
+    if (!isNaN(d.getTime())) {
+      const fmt = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      deployStr = `部署 ${fmt}`;
+    }
+  }
+  el.textContent = deployStr ? `${deployStr} · v${APP_VERSION}` : `版本 ${APP_VERSION}`;
+}
+
+async function forceCheckUpdate() {
+  const btn = document.getElementById('settings-update-btn');
+  if (btn) { btn.textContent = '更新中…'; btn.disabled = true; }
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+  } catch (e) {}
+  location.reload();
 }
 
 function setApiType(type) {
