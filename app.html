@@ -165,8 +165,8 @@ h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
 }
 .btn:active { transform: translateY(2px); }
 .btn-gold {
-  background: var(--gold); color: var(--on-accent); border-color: transparent;
-  box-shadow: var(--rec-shadow);
+  background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: transparent;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.28);
 }
 .btn-gold:active { box-shadow: 0 0 0 transparent; }
 .btn-ghost {
@@ -175,8 +175,8 @@ h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
 }
 .btn-ghost:active { box-shadow: none; }
 .btn-red {
-  background: var(--red); color: var(--on-accent-inv); border-color: transparent;
-  box-shadow: var(--rec-shadow);
+  background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: transparent;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.28);
 }
 .btn-red:active { box-shadow: 0 0 0 transparent; }
 .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 10px; width: auto; }
@@ -345,13 +345,14 @@ input:focus { outline: none; border-color: var(--gold); }
   border: 1.5px solid var(--border); background: var(--card2);
   color: var(--muted); font-size: 14px; cursor: pointer; transition: all .15s;
 }
-.type-btn.active { background: var(--active-bg); color: var(--active-fg); border-color: var(--active-bg); font-weight: 600; }
+.type-btn.active { background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: var(--key-dark-bg); font-weight: 600; }
 .preset-btn {
   padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--card2); color: var(--text); font-size: 13px; cursor: pointer;
+  background: var(--tape-bg); color: var(--muted); font-size: 13px; cursor: pointer;
+  transition: all .14s;
 }
 .preset-btn:active { opacity: .7; }
-.preset-btn.active { background: var(--active-bg); color: var(--active-fg); border-color: var(--active-bg); font-weight: 600; }
+.preset-btn.active { background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: var(--key-dark-bg); font-weight: 600; }
 .settings-icon {
   background: none; border: none; color: var(--muted);
   font-size: 19px; cursor: pointer; padding: 6px; line-height: 1;
@@ -401,7 +402,7 @@ input:focus { outline: none; border-color: var(--gold); }
   padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--card2); color: var(--muted); font-size: 14px; cursor: pointer; transition: all .15s;
 }
-.wc-btn.active { background: var(--active-bg); color: var(--active-fg); border-color: var(--active-bg); font-weight: 600; }
+.wc-btn.active { background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: var(--key-dark-bg); font-weight: 600; }
 
 /* ── UTILS ── */
 .flex { display: flex; }
@@ -877,6 +878,27 @@ input:focus { outline: none; border-color: var(--gold); }
   background: var(--lcd-bg); border: 1px solid var(--lcd-border);
   border-radius: 10px; overflow: hidden; padding: 2px;
 }
+.rhythm-transport {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 10px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.rhythm-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--lcd-text); border-radius: 7px; padding: 5px 11px;
+  font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background .14s;
+}
+.rhythm-btn:active { background: rgba(255,255,255,0.18); }
+.rhythm-time {
+  font-size: 11px; color: var(--lcd-muted); font-variant-numeric: tabular-nums;
+}
+.rhythm-speed {
+  background: none; border: 1px solid rgba(255,255,255,0.12);
+  color: var(--lcd-muted); border-radius: 6px; padding: 4px 8px;
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  cursor: pointer; min-width: 44px; text-align: center;
+}
+.rhythm-speed.fast { color: var(--lcd-text); border-color: rgba(255,255,255,0.28); }
 
 /* ── DEMO TAB SUB-SWITCHER ── */
 .demo-sub-tabs {
@@ -914,6 +936,30 @@ input:focus { outline: none; border-color: var(--gold); }
 #res-pane-demo .preset-btn.active::before {
   content: ''; width: 5px; height: 5px; border-radius: 50%;
   background: var(--gold2); flex-shrink: 0;
+}
+
+/* ── RECORDING LCD PROGRESS SCALE ── */
+.rec-scale-wrap { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.rec-scale-track {
+  position: relative; height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,0.1); overflow: hidden;
+}
+.rec-scale-zone {
+  position: absolute; top: 0; bottom: 0;
+  background: rgba(110, 214, 146, 0.22);
+  border-left: 1px solid rgba(110, 214, 146, 0.55);
+  border-right: 1px solid rgba(110, 214, 146, 0.55);
+}
+.rec-scale-fill {
+  position: relative; z-index: 1; height: 100%; width: 0%;
+  background: rgba(242, 242, 238, 0.88); border-radius: 3px;
+  transition: width .35s linear, background-color .25s;
+}
+.rec-scale-fill.in-zone { background: #6ed692; }
+.rec-scale-fill.over { background: var(--gold2); }
+.rec-scale-labels {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; color: var(--lcd-muted); font-variant-numeric: tabular-nums;
 }
 
 /* ── EVALUATING VU METER ── */
@@ -1291,7 +1337,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div class="mono-num" style="font-size:52px; font-weight:600; color:var(--gold2); line-height:1;" id="prep-countdown-num">30</div>
       <div style="font-size:11px; color:var(--lcd-muted); margin-top:6px;">倒计时结束后自动开始录音</div>
     </div>
-    <button class="btn btn-gold" id="ready-start-btn" onclick="onReadyStart()">开始录音</button>
+    <button class="btn btn-gold" id="ready-start-btn" onclick="onReadyStart()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
     <button class="btn btn-ghost" id="prep-skip-btn" style="display:none; font-size:14px;" onclick="skipPrepTimer()">跳过准备，直接开始</button>
   </div>
 </div>
@@ -1321,7 +1367,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div class="mono-num" style="font-size:52px; font-weight:600; color:var(--gold2); line-height:1;" id="word-prep-num">30</div>
       <div style="font-size:11px; color:var(--lcd-muted); margin-top:6px;">倒计时结束后自动开始录音</div>
     </div>
-    <button class="btn btn-gold" id="word-start-btn" onclick="startCountdown()">开始录音</button>
+    <button class="btn btn-gold" id="word-start-btn" onclick="startCountdown()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
     <button class="btn btn-ghost" id="word-skip-btn" style="display:none; font-size:14px;" onclick="skipPrepTimer()">跳过准备，直接开始</button>
   </div>
 </div>
@@ -1370,7 +1416,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div class="mono-num" style="font-size:52px; font-weight:600; color:var(--gold2); line-height:1;" id="story-prep-num">30</div>
       <div style="font-size:11px; color:var(--lcd-muted); margin-top:6px;">倒计时结束后自动开始录音</div>
     </div>
-    <button class="btn btn-gold" id="story-start-btn" onclick="startCountdown()">开始录音</button>
+    <button class="btn btn-gold" id="story-start-btn" onclick="startCountdown()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
     <button class="btn btn-ghost" id="story-skip-btn" style="display:none; font-size:14px;" onclick="skipPrepTimer()">跳过准备，直接开始</button>
   </div>
 </div>
@@ -1391,15 +1437,19 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <span style="font-size:12px; color:var(--gold2); font-weight:700; letter-spacing:.04em;">录音中</span>
       <span style="margin-left:auto; font-size:12px; color:var(--lcd-muted);" id="rec-target-hint">目标 2-3 分钟</span>
     </div>
-    <div style="text-align:center; padding:18px 0 10px;">
+    <div style="text-align:center; padding:18px 0 8px;">
       <div id="timer">0:00</div>
     </div>
-    <div class="hw-ruler" aria-hidden="true">
-      <span class="lo"></span><span class="mid"></span><span class="hi"></span><span class="mid"></span>
-      <span class="lo"></span><span class="mid"></span><span class="hi"></span><span class="mid"></span>
-      <span class="lo"></span><span class="hi"></span><span class="mid"></span><span class="lo"></span>
-      <span class="mid"></span><span class="hi"></span><span class="mid"></span><span class="lo"></span>
-      <span class="mid"></span><span class="lo"></span>
+    <div class="rec-scale-wrap">
+      <div class="rec-scale-track">
+        <div id="rec-scale-zone" class="rec-scale-zone" style="left:45%;width:35%;"></div>
+        <div id="rec-scale-fill" class="rec-scale-fill"></div>
+      </div>
+      <div class="rec-scale-labels">
+        <span>0:00</span>
+        <span id="rec-scale-status">进行中</span>
+        <span id="rec-scale-max">3:30</span>
+      </div>
     </div>
   </div>
 
@@ -1415,10 +1465,10 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
     <div class="exp-rec-dir" id="exp-rec-dir"></div>
   </div>
 
-  <!-- 趁热重说：极简提词卡 -->
+  <!-- 提词卡 -->
   <div id="rec-cue-bar">
     <div class="flex between" style="align-items:center;margin-bottom:6px;">
-      <span style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.5px;">重说提词卡</span>
+      <span style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.5px;">提词卡</span>
       <button onclick="toggleRecCueBody(this)" style="background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;padding:0;">收起</button>
     </div>
     <div id="rec-cue-body">
@@ -1440,8 +1490,8 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   </div>
 
   <div class="mt-auto flex col gap-10">
-    <button class="btn btn-red" onclick="stopRec()">完成，获取 AI 评估</button>
-    <button class="btn btn-ghost" onclick="cancelRec()">取消，重新来过</button>
+    <button class="btn btn-red" onclick="stopRec()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span style="width:9px;height:9px;border-radius:2px;background:var(--gold2);display:inline-block;"></span>完成录音</button>
+    <button class="btn btn-ghost" onclick="cancelRec()">取消</button>
   </div>
 </div>
 
@@ -1552,7 +1602,12 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
             <span id="rhythm-meta" class="rhythm-meta"></span>
           </div>
           <div class="rhythm-screen">
-            <canvas id="rhythm-canvas" style="width:100%;height:104px;display:block;"></canvas>
+            <canvas id="rhythm-canvas" onclick="seekRhythmCanvas(event)" style="width:100%;height:104px;display:block;cursor:pointer;"></canvas>
+            <div id="rhythm-transport" class="rhythm-transport" style="display:none;">
+              <button id="rhythm-play-btn" class="rhythm-btn" onclick="toggleRhythmPlay()">▶ 回听</button>
+              <span id="rhythm-time" class="rhythm-time">0:00 / 0:00</span>
+              <button id="rhythm-speed-btn" class="rhythm-speed" onclick="cycleRhythmSpeed()">1.0x</button>
+            </div>
           </div>
           <div id="rhythm-notes" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5;display:none;"></div>
         </div>
@@ -2202,6 +2257,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   <button class="demo-dock-btn exit" onclick="exitDemoMode()">退出</button>
 </div>
 
+<script src="prompts.js"></script>
 <script src="arguments.js"></script>
 <script src="topics.js"></script>
 <script src="words.js"></script>
@@ -2209,7 +2265,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-02 16:00';
+const APP_VERSION = '2026-12-02 17:51';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -2515,6 +2571,7 @@ function todayTopic() {
    SCREENS
 ═══════════════════════════════════════ */
 function show(id) {
+  if (id !== 's-result' && typeof stopRhythmPlayback === 'function') stopRhythmPlayback();
   document.querySelectorAll('.screen').forEach(s => {
     s.classList.remove('on');
     s.style.display = 'none';  // 用行内样式覆盖 .flex 类的 display:flex
@@ -3172,9 +3229,228 @@ function setHistFilter(theme) {
   renderHistList(filtered);
 }
 
+const _rhythmPlayer = {
+  audio: null, url: null, normEnv: null, duration: 0,
+  speed: 1.0, isDemo: false, demoPlaying: false, demoPos: 0, rafId: null, lastTs: 0,
+};
+
+function fmtRecSec(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function stopRhythmPlayback() {
+  if (_rhythmPlayer.rafId) { cancelAnimationFrame(_rhythmPlayer.rafId); _rhythmPlayer.rafId = null; }
+  if (_rhythmPlayer.audio) {
+    try { _rhythmPlayer.audio.pause(); } catch(e) {}
+    _rhythmPlayer.audio = null;
+  }
+  if (_rhythmPlayer.url) {
+    try { URL.revokeObjectURL(_rhythmPlayer.url); } catch(e) {}
+    _rhythmPlayer.url = null;
+  }
+  _rhythmPlayer.demoPlaying = false;
+  _rhythmPlayer.demoPos = 0;
+  updateRhythmTransportUI(false, 0);
+}
+
+function updateRhythmTransportUI(playing, curSec) {
+  const btn = document.getElementById('rhythm-play-btn');
+  const timeEl = document.getElementById('rhythm-time');
+  const spdBtn = document.getElementById('rhythm-speed-btn');
+  if (btn) {
+    btn.innerHTML = playing
+      ? `<span class="res-dot" style="width:6px;height:6px;"></span>暂停`
+      : `▶ 回听`;
+  }
+  if (timeEl) {
+    const suffix = _rhythmPlayer.isDemo ? ' · 演示' : '';
+    timeEl.textContent = `${fmtRecSec(curSec)} / ${fmtRecSec(_rhythmPlayer.duration)}${suffix}`;
+  }
+  if (spdBtn) {
+    spdBtn.textContent = `${_rhythmPlayer.speed.toFixed(_rhythmPlayer.speed === 1.25 ? 2 : 1)}x`;
+    spdBtn.classList.toggle('fast', _rhythmPlayer.speed > 1);
+  }
+}
+
+function drawRhythmWave(progress = 0) {
+  const canvas = document.getElementById('rhythm-canvas');
+  const normEnv = _rhythmPlayer.normEnv;
+  if (!canvas || !normEnv || !normEnv.length) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const cssW = Math.max(240, rect.width || 300), cssH = 104;
+  if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+  }
+  const c = canvas.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = cssW, h = cssH, padX = 12, padTop = 14, padBot = 22;
+  const pw = w - padX * 2, ph = h - padTop - padBot;
+  const midY = padTop + ph / 2;
+
+  const styles = getComputedStyle(document.documentElement);
+  const lcdBg = styles.getPropertyValue('--lcd-bg').trim() || '#111311';
+  const lcdMuted = styles.getPropertyValue('--lcd-muted').trim() || '#808580';
+  const goldColor = styles.getPropertyValue('--gold2').trim() || '#f05032';
+
+  c.fillStyle = lcdBg;
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(255,255,255,0.08)';
+  c.lineWidth = 1;
+  c.beginPath();
+  c.moveTo(padX, midY);
+  c.lineTo(w - padX, midY);
+  c.stroke();
+
+  const p = Math.max(0, Math.min(1, progress || 0));
+  const playX = padX + p * pw;
+  const threshold = 0.03;
+  const barCount = Math.max(36, Math.floor(pw / 4));
+  const step = Math.max(1, normEnv.length / barCount);
+  const barW = Math.max(1.8, (pw / barCount) - 1.4);
+
+  for (let b = 0; b < barCount; b++) {
+    const start = Math.floor(b * step);
+    const end = Math.max(start + 1, Math.floor((b + 1) * step));
+    let sum = 0;
+    for (let i = start; i < end && i < normEnv.length; i++) sum += normEnv[i];
+    const avg = sum / Math.max(1, end - start);
+    const x = padX + (b / barCount) * pw;
+    if (avg > threshold) {
+      const amp = Math.max(4, Math.min(ph, avg * ph * 0.96));
+      c.fillStyle = p > 0
+        ? (x <= playX ? 'rgba(242, 242, 238, 0.94)' : 'rgba(242, 242, 238, 0.36)')
+        : 'rgba(242, 242, 238, 0.82)';
+      c.fillRect(x, midY - amp / 2, barW, amp);
+    } else {
+      c.fillStyle = 'rgba(240, 80, 50, 0.46)';
+      c.fillRect(x, midY - 1.5, barW, 3);
+    }
+  }
+
+  // Playhead line
+  if (p > 0) {
+    c.strokeStyle = goldColor;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(playX, padTop - 4);
+    c.lineTo(playX, h - padBot + 2);
+    c.stroke();
+    c.fillStyle = goldColor;
+    c.beginPath();
+    c.arc(playX, padTop - 4, 2.5, 0, Math.PI * 2);
+    c.fill();
+  }
+
+  // Time axis ticks
+  c.fillStyle = lcdMuted;
+  c.font = '10px -apple-system, system-ui, sans-serif';
+  const totalSec = Math.max(1, _rhythmPlayer.duration || 60);
+  const tickStep = totalSec > 180 ? 60 : 30;
+  for (let t = 0; t <= totalSec; t += tickStep) {
+    const x = padX + (t / totalSec) * pw;
+    c.fillText(t + 's', Math.min(w - padX - 18, Math.max(padX, x - 6)), h - 6);
+  }
+}
+
+function tickRhythmPlay(ts) {
+  if (_rhythmPlayer.audio) {
+    const a = _rhythmPlayer.audio;
+    const dur = (Number.isFinite(a.duration) && a.duration > 0) ? a.duration : (_rhythmPlayer.duration || 1);
+    if (dur !== _rhythmPlayer.duration && Number.isFinite(a.duration) && a.duration > 0) _rhythmPlayer.duration = a.duration;
+    const cur = a.currentTime || 0;
+    drawRhythmWave(cur / dur);
+    updateRhythmTransportUI(!a.paused, cur);
+    if (!a.paused && !a.ended) {
+      _rhythmPlayer.rafId = requestAnimationFrame(tickRhythmPlay);
+    } else {
+      _rhythmPlayer.rafId = null;
+    }
+    return;
+  }
+  if (_rhythmPlayer.isDemo && _rhythmPlayer.demoPlaying) {
+    const dt = _rhythmPlayer.lastTs ? (ts - _rhythmPlayer.lastTs) / 1000 : 0;
+    _rhythmPlayer.lastTs = ts;
+    _rhythmPlayer.demoPos += dt * _rhythmPlayer.speed;
+    if (_rhythmPlayer.demoPos >= _rhythmPlayer.duration) {
+      _rhythmPlayer.demoPos = 0;
+      _rhythmPlayer.demoPlaying = false;
+      _rhythmPlayer.rafId = null;
+      drawRhythmWave(0);
+      updateRhythmTransportUI(false, 0);
+      return;
+    }
+    drawRhythmWave(_rhythmPlayer.demoPos / Math.max(1, _rhythmPlayer.duration));
+    updateRhythmTransportUI(true, _rhythmPlayer.demoPos);
+    _rhythmPlayer.rafId = requestAnimationFrame(tickRhythmPlay);
+  }
+}
+
+function toggleRhythmPlay() {
+  if (_rhythmPlayer.audio) {
+    const a = _rhythmPlayer.audio;
+    if (a.paused) {
+      a.playbackRate = _rhythmPlayer.speed;
+      a.play().then(() => {
+        if (_rhythmPlayer.rafId) cancelAnimationFrame(_rhythmPlayer.rafId);
+        _rhythmPlayer.rafId = requestAnimationFrame(tickRhythmPlay);
+      }).catch(() => {});
+    } else {
+      a.pause();
+      if (_rhythmPlayer.rafId) { cancelAnimationFrame(_rhythmPlayer.rafId); _rhythmPlayer.rafId = null; }
+      updateRhythmTransportUI(false, a.currentTime || 0);
+    }
+    return;
+  }
+  if (_rhythmPlayer.isDemo) {
+    _rhythmPlayer.demoPlaying = !_rhythmPlayer.demoPlaying;
+    if (_rhythmPlayer.demoPlaying) {
+      _rhythmPlayer.lastTs = performance.now();
+      _rhythmPlayer.rafId = requestAnimationFrame(tickRhythmPlay);
+    } else {
+      if (_rhythmPlayer.rafId) { cancelAnimationFrame(_rhythmPlayer.rafId); _rhythmPlayer.rafId = null; }
+      updateRhythmTransportUI(false, _rhythmPlayer.demoPos);
+    }
+  }
+}
+
+function cycleRhythmSpeed() {
+  const speeds = [1.0, 1.25, 1.5];
+  const idx = speeds.indexOf(_rhythmPlayer.speed);
+  _rhythmPlayer.speed = speeds[(idx + 1) % speeds.length];
+  if (_rhythmPlayer.audio) _rhythmPlayer.audio.playbackRate = _rhythmPlayer.speed;
+  const cur = _rhythmPlayer.audio ? (_rhythmPlayer.audio.currentTime || 0) : _rhythmPlayer.demoPos;
+  const playing = _rhythmPlayer.audio ? !_rhythmPlayer.audio.paused : _rhythmPlayer.demoPlaying;
+  updateRhythmTransportUI(playing, cur);
+}
+
+function seekRhythmCanvas(ev) {
+  const canvas = document.getElementById('rhythm-canvas');
+  if (!canvas || !_rhythmPlayer.duration) return;
+  const rect = canvas.getBoundingClientRect();
+  const padX = 12;
+  const pw = Math.max(1, rect.width - padX * 2);
+  const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left - padX) / pw));
+  const targetSec = ratio * _rhythmPlayer.duration;
+  if (_rhythmPlayer.audio) {
+    _rhythmPlayer.audio.currentTime = targetSec;
+    drawRhythmWave(ratio);
+    updateRhythmTransportUI(!_rhythmPlayer.audio.paused, targetSec);
+  } else if (_rhythmPlayer.isDemo) {
+    _rhythmPlayer.demoPos = targetSec;
+    drawRhythmWave(ratio);
+    updateRhythmTransportUI(_rhythmPlayer.demoPlaying, targetSec);
+  }
+}
+
 async function renderRhythm(sessionId, duration, metrics, audioMetrics) {
   const sectionEl = document.getElementById('res-rhythm');
   if (!sectionEl) return;
+  stopRhythmPlayback();
   sectionEl.style.display = 'block';
   try {
     let normEnv = null;
@@ -3196,7 +3472,21 @@ async function renderRhythm(sessionId, duration, metrics, audioMetrics) {
       }
       const maxEnv = Math.max(...envelope) || 1;
       normEnv = envelope.map(v => v / maxEnv);
+      const realDur = buf.duration || duration || 60;
       ctx.close();
+
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.playbackRate = _rhythmPlayer.speed;
+      audio.onended = () => {
+        if (_rhythmPlayer.rafId) { cancelAnimationFrame(_rhythmPlayer.rafId); _rhythmPlayer.rafId = null; }
+        drawRhythmWave(0);
+        updateRhythmTransportUI(false, 0);
+      };
+      _rhythmPlayer.audio = audio;
+      _rhythmPlayer.url = url;
+      _rhythmPlayer.isDemo = false;
+      _rhythmPlayer.duration = realDur;
     } else if (S.demoMode) {
       // 演示模式生成逼真的说话/停顿节奏波形
       const steps = Math.max(60, Math.round((duration || 105) * 2));
@@ -3205,72 +3495,20 @@ async function renderRhythm(sessionId, duration, metrics, audioMetrics) {
         const isPause = (i > 38 && i < 46) || (i > 105 && i < 115) || (i > 165 && i < 171);
         normEnv.push(isPause ? 0.01 : 0.25 + 0.55 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.13)));
       }
+      _rhythmPlayer.isDemo = true;
+      _rhythmPlayer.duration = duration || 98;
+      _rhythmPlayer.demoPos = 0;
     } else {
       sectionEl.style.display = 'none';
       return;
     }
 
-    // ── Draw dark oscilloscope rhythm chart ──
-    const canvas = document.getElementById('rhythm-canvas');
-    if (!canvas) { sectionEl.style.display = 'none'; return; }
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    const cssW = Math.max(240, rect.width || 300), cssH = 104;
-    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
-    canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
-    const c = canvas.getContext('2d');
-    c.scale(dpr, dpr);
-    const w = cssW, h = cssH, padX = 12, padTop = 14, padBot = 22;
-    const pw = w - padX * 2, ph = h - padTop - padBot;
-    const midY = padTop + ph / 2;
+    _rhythmPlayer.normEnv = normEnv;
+    drawRhythmWave(0);
 
-    const styles = getComputedStyle(document.documentElement);
-    const lcdBg = styles.getPropertyValue('--lcd-bg').trim() || '#111311';
-    const lcdText = styles.getPropertyValue('--lcd-text').trim() || '#f2f2ee';
-    const lcdMuted = styles.getPropertyValue('--lcd-muted').trim() || '#808580';
-    const goldColor = styles.getPropertyValue('--gold2').trim() || '#f05032';
-
-    // Dark LCD background + subtle center baseline
-    c.fillStyle = lcdBg;
-    c.fillRect(0, 0, w, h);
-    c.strokeStyle = 'rgba(255,255,255,0.08)';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(padX, midY);
-    c.lineTo(w - padX, midY);
-    c.stroke();
-
-    // Symmetric amplitude bars (speaking = bright off-white, silence = dim tick)
-    const threshold = 0.03;
-    const barCount = Math.max(36, Math.floor(pw / 4));
-    const step = Math.max(1, normEnv.length / barCount);
-    const barW = Math.max(1.8, (pw / barCount) - 1.4);
-    for (let b = 0; b < barCount; b++) {
-      const start = Math.floor(b * step);
-      const end = Math.max(start + 1, Math.floor((b + 1) * step));
-      let sum = 0;
-      for (let i = start; i < end && i < normEnv.length; i++) sum += normEnv[i];
-      const avg = sum / Math.max(1, end - start);
-      const x = padX + (b / barCount) * pw;
-      if (avg > threshold) {
-        const amp = Math.max(4, Math.min(ph, avg * ph * 0.96));
-        c.fillStyle = 'rgba(242, 242, 238, 0.82)';
-        c.fillRect(x, midY - amp / 2, barW, amp);
-      } else {
-        c.fillStyle = 'rgba(240, 80, 50, 0.42)';
-        c.fillRect(x, midY - 1.5, barW, 3);
-      }
-    }
-
-    // Time axis ticks
-    c.fillStyle = lcdMuted;
-    c.font = '10px -apple-system, system-ui, sans-serif';
-    const totalSec = Math.max(1, duration || 60);
-    const tickStep = totalSec > 180 ? 60 : 30;
-    for (let t = 0; t <= totalSec; t += tickStep) {
-      const x = padX + (t / totalSec) * pw;
-      c.fillText(t + 's', Math.min(w - padX - 18, Math.max(padX, x - 6)), h - 6);
-    }
+    const transportEl = document.getElementById('rhythm-transport');
+    if (transportEl) transportEl.style.display = 'flex';
+    updateRhythmTransportUI(false, 0);
 
     const penaltySec = ((parseInt(S.pausePenalty) || 4000) / 1000);
     const longPauses = audioMetrics?.pauses?.filter(p => p >= penaltySec).length || 0;
@@ -3721,6 +3959,7 @@ function demoOpenCueRec() {
   document.getElementById('no-sr-hint').style.display = 'none';
   document.getElementById('timer').textContent = '1:24';
   document.getElementById('rec-target-hint').textContent = '目标 2-3 分钟';
+  updateRecProgress(84, 90, 210);
   document.getElementById('tx-text').textContent = '各位考官好，我觉得各地文旅局拍短视频出圈，问题其实不在搞笑，而在于是不是只有搞笑。比如哈尔滨爆火的时候给游客切冻梨摆盘……';
   document.getElementById('tx-text').style.color = 'var(--text)';
   renderRecCueBar();
@@ -4589,9 +4828,7 @@ async function expSelectTopic(idx, forceRefresh = false) {
   document.getElementById('exp-claims-loading').style.display = 'flex';
   document.getElementById('exp-claim-list').innerHTML = '';
 
-  const prompt = `从以下面试题中提取 2-3 个核心论点。每个论点一句话（15-30字），有观点态度，不是事实陈述。这是面试口头表达用的论点，语言要自然直接，不要申论/公文词汇（如"完善...机制""构建...体系""强化...抓手"）。不要编号，每行一个论点。
-
-题目（${t.subtype}）：${t.text}`;
+  const prompt = PROMPTS.expExtractClaims({ subtype: t.subtype, text: t.text });
 
   try {
     const result = await callLLM(prompt, 800);
@@ -4667,19 +4904,7 @@ async function expRandomGenerate() {
   const diffMap = { easy: '简单（观点直白，容易举例）', medium: '中等（有一定抽象度，需稍加思考）', hard: '困难（需多维度深入展开）' };
   const diffPart = diffMap[_expState.difficulty] || diffMap.medium;
 
-  const prompt = `生成一个${domainPart}的论点句，难度${diffPart}，作为口才展开训练素材。
-
-语言要求：这是面试口头表达用的论点，自然直接，不像在念文件。不要申论/公文词汇（如"完善...机制""构建...体系""强化...抓手"）。
-
-要求：
-- 论点一句话（15-30字），有观点态度，适合展开论述
-- 同时提供 3 条展开方向提示，每条 10-15 字，覆盖不同角度
-
-输出格式（严格按此，不要任何多余文字）：
-论点：xxx
-→ xxx
-→ xxx
-→ xxx`;
+  const prompt = PROMPTS.expRandom({ domainPart, diffPart });
 
   try {
     const result = await callLLM(prompt, 800);
@@ -4704,9 +4929,7 @@ async function expGenerateDirections() {
     ? `原题（${_expState.sourceTopic.subtype}）：${_expState.sourceTopic.text}\n`
     : '';
 
-  const prompt = `以下是面试题和选定的论点，请生成 3 条展开方向提示，每条 10-15 字，覆盖不同角度（如原因分析、案例举例、对策建议、意义升华等）。语言自然直接，不要申论/公文词汇。不要编号，每行以"→"开头。
-
-${topicCtx}论点：${_expState.argument}`;
+  const prompt = PROMPTS.expDirections({ topicCtx, argument: _expState.argument });
 
   try {
     const result = await callLLM(prompt, 600);
@@ -4874,39 +5097,7 @@ async function expThemeGenerate(forceRefresh = false) {
   document.getElementById('exp-theme-gen-btn').style.display = 'none';
   document.getElementById('exp-theme-loading').style.display = 'flex';
   const kwList = theme.kw.split(' ').join('、');
-  const prompt = `你是公务员面试教练。请为"${themeId}"类问题生成一个【可以直接在答题中当做核心论点使用的句子】。
-
-## 语言风格——这是面试口头表达，不是写文章
-- 自然、直接，像在跟考官说话，不像在念文件
-- 有分析框架，但不堆术语
-- 每句话不超过30字，一口气能说完
-
-## 严格禁止
-- 申论/公文词汇："完善...机制""构建...体系""强化...抓手""多维赋能""助推...落地"
-- 政策标语："坚持以人民为中心""深化改革开放""推动高质量发展"
-- "要...""应该...""必须..."式的空洞呼吁
-- 万能套话："这个问题具有重要的现实意义""值得我们深入思考"
-
-## 什么样的论点算好
-- 有一层分析在里头，不是表个态就完了
-- 一句话能当整段论述的起点，往下能展开
-- 同类型的题换一换场景也能用
-
-## 示例
-❌ 完善利益联结机制，让群众在参与中得实效、得实惠
-✅ 让群众参与，先让他看到好处。利益连上了，积极性不用动员
-
-❌ 构建多维评估体系，实现考核从痕迹导向向实绩导向转型
-✅ 考核指什么，干部就干什么。指着实效就奔实效去，改考核比教育人管用
-
-## 要求
-关键词参考：${theme.kw.split(' ').join('、')}
-
-输出格式（严格按此，不要任何多余文字）：
-论点：[一句话，15-35字，有观点态度，自带论证框架]
-→ [展开方向1，10-15字]
-→ [展开方向2，10-15字]
-→ [展开方向3，10-15字]`;
+  const prompt = PROMPTS.expThemeGenerate({ themeId, kwText: kwList });
 
   try {
     const result = await callLLM(prompt, 800);
@@ -4974,11 +5165,13 @@ function expBeginRecording() {
   document.getElementById('exp-rec-dir').textContent = _expState.directions.join(' · ');
   const durSec = _expState.duration;
   document.getElementById('rec-target-hint').textContent = `目标 ${durSec} 秒`;
+  updateRecProgress(0, Math.round(durSec * 0.8), durSec);
   show('s-rec');
 
   S.timerRef = setInterval(() => {
     const sec = Math.floor((Date.now() - S.startTime) / 1000);
     document.getElementById('timer').textContent = `${Math.floor(sec/60)}:${pad(sec%60)}`;
+    updateRecProgress(sec, Math.round(durSec * 0.8), durSec);
     // 到达目标时长时计时器变红提醒
     if (sec >= durSec) {
       document.getElementById('timer').style.color = 'var(--red)';
@@ -5273,12 +5466,19 @@ function beginRecording() {
   renderRecWordChips();
   renderRecCueBar();
   const durLabel = S.mode === 'story' ? '3-5 分钟' : (S.targetDur === '1-2' ? '1-2 分钟' : S.targetDur === '3-4' ? '3-4 分钟' : S.targetDur === '4-5' ? '4-5 分钟' : '2-3 分钟');
+  const [recMinSec, recMaxSec] = S.mode === 'story' ? [120, 300]
+    : S.targetDur === '1-2' ? [60, 120]
+    : S.targetDur === '3-4' ? [180, 240]
+    : S.targetDur === '4-5' ? [240, 300]
+    : [90, 210];
   document.getElementById('rec-target-hint').textContent = `目标 ${durLabel}`;
+  updateRecProgress(0, recMinSec, recMaxSec);
   show('s-rec');
 
   S.timerRef = setInterval(() => {
     const sec = Math.floor((Date.now() - S.startTime) / 1000);
     document.getElementById('timer').textContent = `${Math.floor(sec/60)}:${pad(sec%60)}`;
+    updateRecProgress(sec, recMinSec, recMaxSec);
   }, 500);
 
   // 仅浏览器识别模式启用 Web Speech；API 模式只录音，避免干扰
@@ -5289,6 +5489,31 @@ function beginRecording() {
     document.getElementById('tx-text').style.color = 'var(--muted)';
   }
   startMediaRecorder();
+}
+
+function updateRecProgress(sec, minSec, maxSec) {
+  const fill = document.getElementById('rec-scale-fill');
+  const zone = document.getElementById('rec-scale-zone');
+  const status = document.getElementById('rec-scale-status');
+  const maxEl = document.getElementById('rec-scale-max');
+  if (!fill) return;
+  const totalScale = Math.max(maxSec * 1.15, maxSec + 20);
+  if (zone) {
+    zone.style.left = Math.min(100, (minSec / totalScale) * 100).toFixed(1) + '%';
+    zone.style.width = Math.max(8, ((maxSec - minSec) / totalScale) * 100).toFixed(1) + '%';
+  }
+  if (maxEl) {
+    maxEl.textContent = `${Math.floor(maxSec/60)}:${pad(maxSec%60)}`;
+  }
+  const pct = Math.min(100, (sec / totalScale) * 100);
+  fill.style.width = pct.toFixed(1) + '%';
+  fill.classList.toggle('in-zone', sec >= minSec && sec <= maxSec);
+  fill.classList.toggle('over', sec > maxSec);
+  if (status) {
+    if (sec > maxSec) { status.textContent = '建议收尾'; status.style.color = 'var(--gold2)'; }
+    else if (sec >= minSec) { status.textContent = '达标区间'; status.style.color = '#6ed692'; }
+    else { status.textContent = '进行中'; status.style.color = 'var(--lcd-muted)'; }
+  }
 }
 
 function startSR() {
@@ -5629,61 +5854,19 @@ async function evaluate() {
     : '【发言内容（语音转写，无标点——请根据语义自行断句评估）】';
 
   // 使用高精度 ASR 时，口误/磕巴会被如实记录，需要专项标注
-  const asrAccurateNote = hasPunctuation
-    ? '\n注意：本次转写由高精度 ASR 完成，文本如实记录了口误和磕巴。评估时请严格区分真口误与合法表达——以下不算口误也不应扣分：①汉语正常叠词（往往、常常、件件、生生不息等）；②跨词边界的字重叠（如「便利店」+「店员」）；③成语固定搭配。只有无意义重复（「我我觉得」）、说错自纠、明显磕巴才算口误。'
-    : '';
-  const slipSection = hasPunctuation
-    ? '\n**口误标记**：[只列出真实口误。判断标准——①自我纠正：转写中不会出现箭头，纠正表现为两个相邻词，前者语义不通或发音相近但用错（如「时动生动」中「时动」不是真实词语，紧跟正确词「生动」，说明说错了立刻纠正）；②无意义重复（如「我我觉得」「就是就是」）；③明显磕巴卡壳。绝对不标记：叠词（往往、件件、生生不息）、跨词边界字重叠（便利店+店员）、成语固定搭配。格式：每条单独一行，写「原文片段（至少3字，含前后上下文）」→ 简述；无口误则只写"无"]'
-    : '';
+  const asrAccurateNote = hasPunctuation ? PROMPTS.asrAccurateNote : '';
+  const slipSection = hasPunctuation ? PROMPTS.slipSection : '';
 
   let prompt;
   if (mode === 'expansion') {
     const durTarget = _expState.duration;
     const durNote = duration < durTarget * 0.6 ? '⚠️严重偏短' : duration < durTarget * 0.85 ? '略短' : duration > durTarget * 1.5 ? '明显超时' : duration > durTarget * 1.2 ? '略长' : '✓达标';
-
-    prompt = `你是口才训练教练，正在评估学员的「论点展开」专项训练。${asrAccurateNote}
-
-【论点】「${_expState.argument}」
-
-【参考展开方向】
-${_expState.directions.map((d,i) => `${i+1}. ${d}`).join('\n')}
-
-【客观数据——评分必须与之一致】
-- 发言时长：${dur}（${durNote}，目标 ${durTarget} 秒）
-- 有效字数：${tm.chars} 字
-- 语速：${tm.pace} 字/分钟（${paceNote}，正常范围 200-270）
-- 口头禅次数：${tm.totalFillers} 次（${fillerDetail}）
-- 重复词次数：${tm.totalRepeats} 次（${repeatDetail}）
-${audioSection}
-
-${transcriptLabel}
-「${transcript || '（未能获取转写内容）'}」
-
-【评分标准——聚焦展开能力，严格参照，不得虚高】
-9-10分：多角度展开，每个角度深入有料，举例具体，语言流畅有感染力，词汇专业丰富，时长达标
-7-8分：覆盖2个以上角度，论证较充分，有具体举例，词汇较丰富，口头禅≤2次
-5-6分：仅1-2个角度，论证偏浅，举例空洞或不具体，词汇单调，或时长明显偏短
-3-4分：基本只是重复论点本身，没有展开，或逻辑混乱，口头禅≥6次
-1-2分：内容极少或完全偏离论点
-
-【输出格式——严格按此】
-
-**展开诊断**：[综合评估4个维度：展开完整度/词汇丰富度/论证说服力/衔接自然度，每项一两句，标注强弱项]
-
-**词汇升级**：[列出3-5个可升级词汇，每行格式：原文词 → 建议词 | 理由]
-
-**展开示范**：[为同一论点写一段高质量的展开示范，200-300字，有逻辑层次，有具体举例，有专业词汇，让学员可以对比学习]
-
-**分项评分**
-展开深度：X/10 [一句理由]
-论证说服力：X/10 [一句理由]
-词汇丰富：X/10 [一句理由]
-衔接自然：X/10 [一句理由]
-**综合评分**：X/10（各维度平均分）
-**评分**：[同上，必须一致]
-**评分理由**：[一句话点明得这个分的最主要原因]
-**鼓励**：[一句话，不超过15字]
-**明日聚焦**：[最应改进的一点，给出具体做法]${slipSection}\n**可引用案例**：[根据本题论点推荐2-3个真实案例或数据，每条不超过40字。不确定真实性的不要推荐。格式：- 案例名：一句话说明]`;
+    prompt = PROMPTS.evaluateExpansion({
+      asrAccurateNote, argument: _expState.argument,
+      directionsText: _expState.directions.map((d,i) => `${i+1}. ${d}`).join('\n'),
+      dur, durNote, durTarget, tm, paceNote, fillerDetail, repeatDetail,
+      audioSection, transcriptLabel, transcript, slipSection,
+    });
   } else if (mode === 'word') {
     // ── 词语串联模式 ──
     const wordList = words.join('、');
@@ -5691,222 +5874,42 @@ ${transcriptLabel}
     const missedWords = words.filter(w => !transcript.includes(w));
     const coverRate = words.length ? Math.round(coveredWords.length / words.length * 100) : 0;
     const coverNote = missedWords.length === 0 ? '✓全部覆盖' : `⚠️未覆盖：${missedWords.join('、')}`;
-
-    prompt = `你是口才训练教练，正在评估一位以央视主持人大赛为目标的学员。本次为【词语串联】专项训练。${asrAccurateNote}
-
-【指定词语】${wordList}（共${words.length}个）
-
-【客观数据——评分必须与之一致】
-- 发言时长：${dur}（${durationNote}，目标 ${durMin}-${durMax} 秒）
-- 有效字数：${tm.chars} 字
-- 语速：${tm.pace} 字/分钟（${paceNote}，正常范围 200-270）
-- 口头禅次数：${tm.totalFillers} 次（${fillerDetail}）
-- 重复词次数：${tm.totalRepeats} 次（${repeatDetail}）
-- 词语覆盖率：${coverRate}%（${coverNote}）
-${audioSection}
-
-${transcriptLabel}
-「${transcript || '（未能获取转写内容）'}」
-
-【评分标准——严格参照，不得虚高】
-9-10分：所有词语自然融入，逻辑完整，语言流畅，无明显口头禅，无卡顿停顿，时长达标
-7-8分：词语全部覆盖，逻辑基本清晰，口头禅≤2次，卡顿停顿≤1次
-5-6分：覆盖≥60%词语，有基本逻辑，或时长不足90秒，或卡顿停顿2次
-3-4分：覆盖＜60%词语，或逻辑混乱，口头禅≥6次，或卡顿停顿≥3次
-1-2分：基本未覆盖词语，或内容极少
-
-【输出格式——严格按此，每项不超过2句】
-
-**词语串联**：[哪些词语用得自然？哪些生硬或遗漏？]
-**逻辑结构**：[有无完整的观点-论据-升华，衔接是否流畅]
-**语言流畅度**：[结合口头禅和停顿数据评价，停顿过多或有长停顿须指出]
-
-**明日聚焦**：[下次串联可尝试的一个具体技巧]${slipSection}
-**分项评分**
-词语运用：X/10 [一句理由]
-逻辑连贯：X/10 [一句理由]
-语言流畅：X/10 [一句理由]
-创意发挥：X/10 [一句理由]
-**综合评分**：X/10（各维度平均分）
-**评分**：[同上，必须一致]
-**评分理由**：[一句话点明得这个分的最主要原因，直接说核心扣分或加分项]
-**鼓励**：[一句话，不超过15字]
-**提词骨架**：[给学员趁热重说一遍用的极简提词卡，3-4行，每行≤18字，只写关键词不写完整句子。格式：
-· 破题：...
-· 串联主线：...
-· 画面细节：...
-· 升华收尾：...]
-**可引用案例**：[根据指定词语主题推荐2-3个可引用的真实案例或数据，每条不超过40字。格式：- 案例名：一句话说明]
-`;
+    prompt = PROMPTS.evaluateWord({
+      asrAccurateNote, wordList, wordCount: words.length,
+      dur, durationNote, durMin, durMax, tm, paceNote, fillerDetail, repeatDetail,
+      coverRate, coverNote, audioSection, transcriptLabel, transcript, slipSection,
+    });
   } else if (mode === 'story') {
     // ── 讲述模式模式 ──
     const catNameMap = { movie: '电影', book: '书籍', experience: '亲身经历', news: '新闻事件' };
     const catName = catNameMap[S.storyCategory] || '故事';
     const titlePart = S.storyTitle ? `《${S.storyTitle}》` : '（未指定名称）';
     const storyDurationNote = duration < 120 ? '⚠️偏短' : duration > 360 ? '略长' : '✓达标';
-
-    prompt = `你是口才训练教练，正在评估一位学员的「讲述模式」口头表达能力。本次学员讲述的是一个${catName}故事：${titlePart}。${asrAccurateNote}
-
-【客观数据——评分必须与之一致】
-- 发言时长：${dur}（${storyDurationNote}，目标 120-300 秒）
-- 有效字数：${tm.chars} 字
-- 语速：${tm.pace} 字/分钟（${paceNote}，正常范围 200-270）
-- 口头禅次数：${tm.totalFillers} 次（${fillerDetail}）
-- 重复词次数：${tm.totalRepeats} 次（${repeatDetail}）
-${audioSection}
-
-${transcriptLabel}
-「${transcript || '（未能获取转写内容）'}」
-
-【评分标准——聚焦叙事能力，严格参照，不得虚高】
-9-10分：叙事四要素完整（背景/冲突/转折/结局），有具体细节和画面感，情节有起伏，语言流畅自然，时长达标
-7-8分：结构基本完整，有一定细节，情节能讲清楚，口头禅≤2次，无明显卡顿
-5-6分：能讲完故事但偏流水账，缺少转折或细节描写，或时长不足120秒，或口头禅3-5次
-3-4分：结构混乱，情节不完整，细节极少，或口头禅≥6次，或卡顿严重
-1-2分：内容极少，无法形成完整故事
-
-【输出格式——严格按此，每项不超过2句】
-
-**叙事结构**：[背景/冲突/转折/结局四要素是否完整？哪个环节最弱]
-**细节生动性**：[有无具体画面、细节或情感描写？是否流于抽象概括]
-**语言流畅度**：[结合口头禅和停顿数据评价，节奏是否自然]
-**明日聚焦**：[下次讲述模式最应加强的一点，给出具体做法]${slipSection}
-**分项评分**
-结构完整：X/10 [一句理由]
-细节生动：X/10 [一句理由]
-语言表达：X/10 [一句理由]
-情感感染力：X/10 [一句理由]
-**综合评分**：X/10（各维度平均分）
-**评分**：[同上，必须一致]
-**评分理由**：[一句话点明得这个分的最主要原因]
-**鼓励**：[一句话，不超过15字]
-**提词骨架**：[给学员趁热重讲一遍用的极简提词卡，3-4行，每行≤18字，只写关键词。格式：
-· 开场钩子：...
-· 冲突转折：...
-· 关键画面：...
-· 情感落点：...]
-**可引用案例**：[根据故事主题推荐2-3个可引用的真实案例或数据，每条不超过40字。格式：- 案例名：一句话说明]
-`;
+    prompt = PROMPTS.evaluateStory({
+      catName, titlePart, asrAccurateNote, dur, storyDurationNote,
+      tm, paceNote, fillerDetail, repeatDetail, audioSection, transcriptLabel, transcript, slipSection,
+    });
   } else if (topic.theme === '结构化面试') {
     // ── 结构化面试模式 ──
-    prompt = `你是一名资深结构化面试考官，正在为考生评估一道结构化面试题的回答。${asrAccurateNote}
-
-【题目】「${topic.text}」
-
-【客观数据——这是精确统计值，评分必须与之一致】
-- 发言时长：${dur}（${durationNote}，目标 ${durMin}-${durMax} 秒）
-- 有效字数：${tm.chars} 字
-- 语速：${tm.pace} 字/分钟（${paceNote}，正常范围 200-270）
-- 口头禅次数：${tm.totalFillers} 次（${fillerDetail}）
-- 重复词次数：${tm.totalRepeats} 次（${repeatDetail}）
-- 句子数：${tm.sentences} 句
-${audioSection}
-
-${transcriptLabel}
-「${transcript || '（未能获取转写内容）'}」
-
-评分参照公务员面试考官评分表：
-- 逻辑结构（权重30%）：框架完整、层次清晰、有观点有论据
-- 政策站位（权重25%）：体现政治素养、时政热点积累、政策理解准确
-- 对策具体性（权重25%）：有可行做法、具体案例支撑、而非空话套话
-- 语言表达（权重20%）：规范流畅、口头禅少、语速自然、逻辑词使用得当
-
-9-10分：四维全面优秀，作答如面试高分考生
-7-8分：框架正确，论证较充分，有一两处亮点
-5-6分：框架基本完整但内容偏空，或某维度明显短板
-3-4分：框架混乱，内容空洞，或口头禅极多
-1-2分：内容极少，无关题目
-
-【题目标签参考——判断本题最匹配的标签，每类别选一个】
-问题性质：形式主义/懒政怠政/脱离群众/本领恐慌/政绩观偏差/制度滞后
-价值导向：人民至上/实事求是/系统思维/守正创新/共建共治共享/公平正义
-逻辑关系：活力与秩序/发展与安全/效率与公平/短期与长远/整体与个体/传统与现代
-
-【输出格式——严格按此】
-
-**题目标签**：[问题性质] | [价值导向] | [逻辑关系]
-
-**逻辑结构**：[框架是否完整，层次是否清晰，有无观点-论据-升华]
-**语言流畅度**：[结合口头禅和停顿数据评价，口头禅点名，长停顿须指出]
-
-**明日聚焦**：[最应改进的一点，给出具体做法]${slipSection}
-
-**分项评分**
-逻辑结构：X/10 [一句理由]
-政策站位：X/10 [一句理由]
-对策具体性：X/10 [一句理由]
-语言表达：X/10 [一句理由]
-**综合评分**：X/10（各维度加权平均，权重：逻辑30%/站位25%/对策25%/表达20%）
-
-**评分理由**：[一句话点明得这个分的最主要原因，直接说核心扣分或加分项]
-**鼓励**：[一句话，不超过15字]
-**提词骨架**：[给考生趁热重说一遍用的极简考场草稿纸，3-4行，每行≤18字，只写关键词不写完整句子。格式：
-· 破题：...
-· 原因/核心：...
-· 对策：...
-· 收尾：...]
-**可引用案例**：[根据题目主题推荐2-3个可引用的真实案例或数据，每条不超过40字。格式：- 案例名：一句话说明]
-`;
+    prompt = PROMPTS.evaluateInterview({
+      asrAccurateNote, topicText: topic.text, dur, durationNote, durMin, durMax,
+      tm, paceNote, fillerDetail, repeatDetail, audioSection, transcriptLabel, transcript, slipSection,
+    });
   } else {
     // ── 普通（口才）模式 ──
-    prompt = `你是口才教练，正在评估一位以央视主持人大赛为目标的学员。${asrAccurateNote}
-
-【题目】「${topic.text}」（主题：${topic.theme}）
-
-【客观数据——这是精确统计值，评分必须与之一致】
-- 发言时长：${dur}（${durationNote}，目标 ${durMin}-${durMax} 秒）
-- 有效字数：${tm.chars} 字
-- 语速：${tm.pace} 字/分钟（${paceNote}，正常范围 200-270）
-- 口头禅次数：${tm.totalFillers} 次（${fillerDetail}）
-- 重复词次数：${tm.totalRepeats} 次（${repeatDetail}）
-- 句子数：${tm.sentences} 句
-${audioSection}
-
-${transcriptLabel}
-「${transcript || '（未能获取转写内容）'}」
-
-评分维度：
-- 语言表达（权重30%）：词汇丰富度、句式多样性、修辞运用
-- 流畅度（权重25%）：口头禅频率、语速稳定性、停顿自然度
-- 结构清晰（权重25%）：起承转合、逻辑连贯、观点明确
-- 感染力（权重20%）：生动性、画面感、情感传递
-
-9-10分：语言丰富有感染力，结构完整，流畅自然，时长达标
-7-8分：语言较好，结构清晰，口头禅≤2次，无明显卡顿
-5-6分：有基本结构但表达偏平淡，口头禅3-5次
-3-4分：思路混乱，口头禅≥6次，或卡顿严重
-1-2分：内容极少
-
-【输出格式——严格按此】
-
-**逻辑结构**：[有无观点-论据-升华层次，结构是否完整]
-**语言流畅度**：[结合口头禅和停顿数据评价，口头禅点名，长停顿须指出]
-
-**明日聚焦**：[最应改进的一点，给出具体做法]${slipSection}
-
-**分项评分**
-语言表达：X/10 [一句理由]
-流畅度：X/10 [一句理由]
-结构清晰：X/10 [一句理由]
-感染力：X/10 [一句理由]
-**综合评分**：X/10（各维度平均分）
-
-**评分理由**：[一句话点明得这个分的最主要原因，直接说核心扣分或加分项]
-**鼓励**：[一句话，不超过15字]
-**提词骨架**：[给学员趁热重说一遍用的极简提词卡，3-4行，每行≤18字，只写关键词不写完整句子。格式：
-· 破题切入：...
-· 核心展开：...
-· 画面细节：...
-· 升华收尾：...]
-**可引用案例**：[根据题目主题推荐2-3个可引用的真实案例或数据，每条不超过40字。格式：- 案例名：一句话说明]
-`;
+    prompt = PROMPTS.evaluateGeneral({
+      asrAccurateNote, topicText: topic.text, topicTheme: topic.theme, dur, durationNote, durMin, durMax,
+      tm, paceNote, fillerDetail, repeatDetail, audioSection, transcriptLabel, transcript, slipSection,
+    });
   }
 
   // ── 上下文：同一道题的再次练习 ──
   if (S.lastFeedback || S.prevAttempt) {
     const prevScoreHint = S.prevAttempt?.score ? `上一遍得分：${S.prevAttempt.score}/10；` : '';
     const pinnedHint = S.cueCard?.pinnedCases?.length ? `\n用户本遍计划融入的案例：${S.cueCard.pinnedCases.join('、')}` : '';
-    prompt += `\n\n## ⚠️ 注意：用户这是对同一道题的第${S.retryCount + 1}遍趁热重说\n${prevScoreHint}上一遍反馈：${S.lastFeedback || '无'}${pinnedHint}\n请在输出末尾额外增加一项：\n**进步对比**：[先用一句话明确指出这一遍相比上一遍具体进步在哪（是否落实了聚焦点/自然融入了案例），再用一句话指出下次还可微调之处]`;
+    prompt += PROMPTS.evaluateRetrySuffix({
+      retryCount: S.retryCount, prevScoreHint, lastFeedback: S.lastFeedback, pinnedHint,
+    });
   }
 
   try {
@@ -6055,13 +6058,7 @@ async function generateVariant() {
     ? `\n标签约束：新题必须与以下标签一致——${session.labels.problem}、${session.labels.value}、${session.labels.logic}。在"联系"中说明标签如何共通。`
     : '';
 
-  const prompt = `根据以下公务员结构化面试原题，生成一道【${targetType}】类型的相关面试题。直接输出下面三行，不要任何多余文字：
-题型：${targetType}
-题目：[新题目，1-2句话，公务员考试风格，必须是${targetType}]
-联系：[一句话，说明和原题共同考查的能力以及新考查点]
-
-原题（${subtype}）：${topicText}
-要求：属于同一政策领域或相近领域，场景与原题不同${labelConstraint}`;
+  const prompt = PROMPTS.variant({ targetType, subtype, topicText, labelConstraint });
 
   try {
     const result = await callLLM(prompt, 4000);
@@ -6141,10 +6138,7 @@ async function generateOptimized(session) {
   const actualMins = Math.round(session.duration / 60);
   const targetChars = Math.max(200, actualMins * 250);
   const charRange = `${Math.round(targetChars * 0.8)}-${targetChars}字`;
-  const optimizePrompt = `以下是一段口语发言的转写内容，请在保留说话者全部观点和思路的前提下，将表达优化到最佳水准：有清晰的开头点题、中间有层次的展开、结尾有力收束；去除口头禅和冗余，语言简洁有感染力，逻辑连贯自然；保持口语化风格。允许补充具体例子加强论证，但不得引入说话者完全未提及的全新论点。字数目标${charRange}（与原发言时长匹配）。直接输出改写内容，不加任何标题或说明。
-
-【原始发言】
-${session.transcript}`;
+  const optimizePrompt = PROMPTS.optimize({ charRange, transcript: session.transcript });
   try {
     const el = document.getElementById('optimize-text');
     enableDemoSubTab('optimize', true);
@@ -6227,61 +6221,7 @@ async function generateHighScoreWithStyle(style) {
 
   const durTarget = S.targetDur === '1-2' ? '1-2分钟（250-350字）' : S.targetDur === '3-4' ? '3-4分钟（600-680字）' : S.targetDur === '4-5' ? '4-5分钟（750-850字）' : '2-3分钟（450-550字）';
 
-  let stylePrompt;
-  if (style === 'speech') {
-    stylePrompt = `按演讲/口才比赛85分以上标准改写：
-- 开头：引用金句、反问或故事引入，制造吸引力，不直接平铺题目
-- 结构：总-分-总，分论点之间有清晰层次，逻辑递进
-- 语言：有感染力，排比/对仗适度使用，保持口语节奏
-- 引用：自然嵌入1-2句名言或领导人语录
-- 结尾：升华到时代/社会/人生意义层面，留有余韵
-- 每句话不超过30字，确保一口气能说完，不堆砌长从句
-- 避免过于书面的词汇（如同频共振、社会镜像等）`;
-  } else {
-    stylePrompt = `以考生已有思路为基础，提升到面试高分水准。这是口头表达，语言要自然直接，不像在念文章。
-
-严格禁止：
-- 创造抽象概念词，如"围墙思维"、"二元对立"、"同频共振"
-- 用引号给段落命名，如"内容上要做'翻译'"、"形式上'破圈'"
-- 开头说"我将从X个维度来分析"
-- 结尾强行拔高"唯有如此，方能实现..."
-- 用考试比喻收尾（如"这是一道必答题"）
-- 长句堆叠，一句话塞多个从句
-
-判断题型后按对应结构重组，只输出答案内容：
-
-综合分析题：若题目有做法或政策先一句话肯定出发点再转折；原因2个压缩在一段，不举例子；对策与原因数量对应，每条严格按模板：首先是[做什么]，[具体怎么做1-2句]。比如[一个真实案例带细节1句]。这是解决[XX]的问题。每条不超过4句，不细分子要点，不追加第二例子；结尾2-3句，回扣核心观点后自然引到更高层面（如群众路线、为民服务、基层治理），从内容自然生长，不强行套词，禁止引号对仗句。
-计划组织题：按步骤展开，前期→实施→跟进，每步有实质内容。
-人际关系题：理解各方处境，给出具体处理步骤，态度诚恳，方向明确。
-应急处置题：按轻重缓急，控制局面→处理问题→事后复盘，每步具体。
-自我认知题：真实具体，结合经历举例，不说套话。
-
-格式：
-- 开头：各位考官好，考生开始答题
-- 不加粗，不用任何标题格式
-- 首先/其次/最后等过渡词正常用
-- 结尾2-3句，回扣观点后自然升华，禁止引号对仗句（"从'A'变成'B'"这类）
-- 禁止捏造第一人称亲身经历（"我有一个亲身经历"、"我曾经"等）
-- 字数：${durTarget}`;
-  }
-
-  const hsPrompt = style === 'interview'
-    ? `你是公务员面试教练。以下是考生的原始发言，请以此为基础，提升到高分水准。允许补强论据、完善结构，但保留考生的核心观点方向。直接输出答案，不加任何说明。
-
-${stylePrompt}
-
-【考生原始发言】
-${session.transcript}
-
-【题目】${session.topic}`
-    : `以下是说话者的原始发言思路，请以此为基础（保留核心观点方向），按高分标准大幅提升表达质量。允许补强论据、提升站位、加入引用、重构结构。目标时长${durTarget}。直接输出改写内容，不加标题。
-
-${stylePrompt}
-
-【说话者原始思路】
-${session.transcript}
-
-【题目】${session.topic}`;
+  const hsPrompt = PROMPTS.highScore({ style, durTarget, transcript: session.transcript, topic: session.topic });
 
   try {
     const text = await callLLM(hsPrompt, 4000, true);
@@ -6302,6 +6242,7 @@ ${session.transcript}
    RESULT
 ═══════════════════════════════════════ */
 function showResult(session, evalText) {
+  stopRhythmPlayback();
   S.currentSession = session;
   S._pinnedCases = [];
   S._resCases = [];
@@ -7013,40 +6954,7 @@ let _exStyle = 'natural';
 
 // INTERVIEW_TOPICS 已移至 topics.js
 
-const EXAMPLE_STYLES = {
-  natural: {
-    label: '自然对话',
-    desc: `语言自然随意，像跟朋友聊天；短句为主，多用"你有没有发现…""说真的，我觉得…"等口语过渡；
-有真实的个人感受，不说套话；结构自然流动，不刻意。`,
-  },
-  story: {
-    label: '故事引入',
-    desc: `开头用一个具体的个人场景或经历引入，有时间、地点、细节；
-从故事中自然引出观点；中间展开时保持叙述感；结尾落回观点，简洁有力。`,
-  },
-  opinion: {
-    label: '观点鲜明',
-    desc: `开头直接亮出一个有点反常规、出人意料的核心立场；
-用清晰的逻辑逐层论证，有例子支撑；语气自信，敢于表达判断；
-结尾强化立场，不模糊收尾。`,
-  },
-  speech: {
-    label: '演讲风范',
-    desc: `开头引用一句古诗、名言或历史典故切入，建立格调；
-语言有质感，适当使用排比、对仗，但保持口语节奏；
-情感层层递进，从个人/小事延伸到普遍规律或时代意义；
-结尾升华，留有余韵，让人回味。`,
-  },
-  interview: {
-    label: '考公面试',
-    desc: `按考公结构化面试85分以上标准作答：
-开头：一句话点明核心立场或破题角度，不绕弯子，不重复题目；
-展开：辩证分析（一分为二，承认复杂性），分2-3个层次递进，每层有"论点+论据+落地举措"，论据要具体（政策/案例/数据），举措要可操作；
-引用：自然嵌入1-2句领导人语录或古典名句，不生硬堆砌；
-结尾：简短有力，升华到为民服务/社会发展/时代责任层面，留有余韵；
-语言：规范有层次，口语化，避免空话套话，每句话都在推进论点。`,
-  },
-};
+// EXAMPLE_STYLES 已提取至 prompts.js
 
 function getSavedTopicExamples() {
   try { return JSON.parse(localStorage.getItem('topic_saved_examples') || '{}'); } catch { return {}; }
@@ -7181,70 +7089,18 @@ async function generateExample() {
   // 面试模式：使用全新 prompt，只根据题目生成
   if (_exStyle === 'civil') {
     const durTarget = S.targetDur === '1-2' ? '约250-350字（1-2分钟）' : S.targetDur === '3-4' ? '约600-680字（3-4分钟）' : S.targetDur === '4-5' ? '约750-850字（4-5分钟）' : '约450-550字（2-3分钟）';
-    const civilPrompt = `请根据以下面试题目，模拟真实考生在面试现场口头作答。
-
-这是口头表达，语言要自然直接，不像在念文章。
-禁止：创造抽象概念词（如围墙思维、同频共振、二元对立）；用引号给段落命名（如内容上要做"翻译"、形式上"破圈"）；开头说"我将从X个维度来分析"；长句堆叠；用考试比喻收尾（如"这是一道必答题"、"这是一道必须答好的题"）。
-
-请严格模仿以下示例的语言风格、句子长度和对策结构，不要比示例更复杂：
-
-【风格示例】
-各位考官好，考生开始答题：题干中提到的政务账号入驻，这个出发点本身是顺应新媒体发展的好探索，但却出现了内容同质化、形式化，粉丝少，互动低的问题，深挖其原因，在我看来核心就是运营与考评机制不够完善，很多政务账号的设立是为了应付上级的要求，定期照搬政策文件，内容枯燥，形式化严重，群众自然不喜欢看；其次是考核机制往往只看粉丝量、播放量这些表面数据，所以运营人员自然也忽视了与群众的互动。为此，我认为可以从以下几个方面来解决。首先是开展深入调研，在网上发问卷、留言收集等方式，了解当下群众关注的实时热点，了解群众对我们政务账号有什么样的内容需求，想获取哪方面的信息、解决什么问题，同时也要创新发布的形式，可以通过视频剪辑转场等等。比如说近期的宿迁文旅主打"听劝"，邀请"项羽"前往苏超开幕式，发布的视频点赞过百万，不仅促进了文旅融合，也得到了网友的一致好评，这是解决内容同质化和形式化的问题。其次是要优化考核机制，不能只看粉丝量播放量就定优劣，要把内容实用度、群众留言回复率纳入考核标准，同时邀请一些有运营经验的网络运营公司对我们的政务工作人员进行指导，让他们有能力做好服务，这是解决互动低的问题。最后，只有解决了同质化、形式化和互动低的问题，粉丝才会慢慢的积累，政务账号才会越做越好。综上所述，只要把群众需求放在第一位去做内容、做运营，自然就能接地气，真正走进群众心里。
-
-判断题型后按对应结构作答，只输出答案内容：
-
-综合分析题：若题目有做法或政策先一句话肯定出发点再转折；原因2个压缩在一段，不举例；对策与原因数量对应，每条：首先是[做什么+怎么做]，比如[真实案例+细节]，这是解决[XX]的问题；结尾2-3句，先回扣核心观点，再自然引到更高层面（如群众路线、为民服务的本质、基层治理），从内容里自然生长出来，不强行套词。
-计划组织题：按步骤，前期准备→具体实施→跟进落实，每步有实质内容。
-人际关系题：理解各方处境，给出具体处理步骤，态度诚恳，方向明确。
-应急处置题：按轻重缓急，控制局面→处理问题→事后复盘，每步具体。
-自我认知题：真实具体，结合经历举例，不说套话。
-
-输出格式：先写提纲，再写正文，严格按以下结构，不要省略标记：
-【提纲】
-题型：[题型名称]
-① [要点，不超过20字]
-② [要点]
-③ [要点]
-（3-5条，覆盖定性/原因/对策/收尾）
-【正文】
-各位考官好，考生开始答题…（正文内容，${durTarget}，不加粗不用标题，原因段、每条对策、结尾各为独立段落，段落之间空一行）
-
-禁止：捏造第一人称亲身经历（"我有一个亲身经历"、"我曾经"等）；结尾禁止引号对仗句（"从'A'变成'B'"这类）
-
-【题目】${topic}`;
+    const civilPrompt = PROMPTS.exampleCivil({ durTarget, topic });
     try {
       let result;
       if (S.interviewTwoStage) {
         // 第一段：生成骨架
         document.querySelector('#example-loading span').textContent = '生成答题骨架…';
-        const skeletonPrompt = `根据以下面试题目，生成简洁的答题骨架，不要展开，只列要点：
-
-判断题型，然后输出：
-题型：[题型名称]
-原因①：[一句话]
-原因②：[一句话]
-对策①：做什么 + 可以用什么例子（只列举，不展开）
-对策②：做什么 + 可以用什么例子
-结尾方向：[引到哪个层面，一句话]
-
-【题目】${topic}`;
+        const skeletonPrompt = PROMPTS.exampleCivilSkeleton({ topic });
         const skeleton = await callLLM(skeletonPrompt, 400);
 
         // 第二段：口语化展开
         document.querySelector('#example-loading span').textContent = '口语化展开…';
-        const expandPrompt = `请把以下答题骨架，展开成面试现场口头作答的完整答案。
-
-要求：
-- 开头：各位考官好，考生开始答题
-- 语言像人在说话，自然直接，不像在念文章
-- 严格按骨架的结构，不增加新的原因或对策
-- 每条对策：说做什么+怎么做+一个真实案例细节，结尾说"这是解决XX的问题"
-- 不加粗，不用标题格式
-- 结尾2-3句，自然升华，不用引号对仗句
-- 字数：${durTarget}
-
-【骨架】
-${skeleton}`;
+        const expandPrompt = PROMPTS.exampleCivilExpand({ durTarget, skeleton });
         const expanded = await callLLM(expandPrompt, 2000, true);
         result = expanded.includes('【正文】') ? expanded : `【提纲】\n${skeleton}\n【正文】\n${expanded}`;
       } else {
@@ -7269,15 +7125,9 @@ ${skeleton}`;
   const tokenLimit = isInterview ? 1800 : 1200;
   const structureNote = isInterview ? '' : '\n【结构要求】\n分三段，开头、展开、收尾各一段，段落之间空一行，不要加任何标签或编号。\n';
   const subtypeNote = isInterview && S.topic?.subtype ? `\n【题型】${S.topic.subtype}` : '';
-  const prompt = `你是口语表达教练。请为以下话题写一段口语示范稿，供练习者参考学习。
-${structureNote}
-【风格要求】
-${style.desc}
-
-【话题】${topic}
-【主题】${theme}${subtypeNote}${wordLine}
-
-注意：写的是口头表达，不是书面文章；字数必须在${wordCount}之间，不得明显偏少。`;
+  const prompt = PROMPTS.exampleGeneral({
+    structureNote, styleDesc: style.desc, topic, theme, subtypeNote, wordLine, wordCount,
+  });
 
   try {
     const result = await callLLM(prompt, tokenLimit);
