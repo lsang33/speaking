@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>每日说</title>
+<script>try{var _t=localStorage.getItem('ks_theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <style>
 :root {
   /* ── Acoustic Hardware · Dark Console ── */
@@ -1165,48 +1166,70 @@ input:focus { outline: none; border-color: var(--gold); }
   font-size: 11px; color: var(--muted); margin-bottom: 6px;
 }
 .coach-summary {
-  font-size: 12.5px; line-height: 1.62; color: var(--text); opacity: .9;
-  padding: 4px 0 12px; border-bottom: 1px solid var(--divider);
+  font-size: 12.5px; line-height: 1.65; color: var(--text); opacity: .88;
+  padding: 2px 0 12px; border-bottom: 1px solid var(--divider);
 }
-.coach-cut { padding: 14px 0; border-bottom: 1px dashed var(--divider); display: flex; flex-direction: column; gap: 9px; }
+.coach-cut {
+  padding: 16px 0; border-bottom: 1px solid var(--divider);
+  display: flex; flex-direction: column; gap: 9px;
+}
 .coach-cut:last-of-type { border-bottom: none; padding-bottom: 4px; }
-.coach-tag { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-.coach-row { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: baseline; }
-.coach-k { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
-.coach-k.issue { color: var(--gold); }
-.coach-orig { font-size: 12px; color: var(--muted); line-height: 1.6; }
-.coach-issue { font-size: 12.5px; color: var(--text); line-height: 1.55; }
+.coach-tag {
+  font-size: 12.5px; font-weight: 700; color: var(--text); letter-spacing: .01em;
+}
+.coach-orig {
+  border-left: 2px solid var(--divider); padding-left: 9px;
+  font-size: 12px; color: var(--muted); line-height: 1.58;
+}
+.coach-issue {
+  font-size: 12.5px; color: var(--text); line-height: 1.55;
+}
+.coach-issue-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--gold);
+  margin-right: 6px; letter-spacing: .02em;
+}
 .coach-rewrite-box {
   background: var(--tape-bg); border: 1px solid var(--divider);
-  border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
 }
-.coach-arch { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.55; }
-.coach-rewrite-sep { height: 1px; background: var(--divider); }
-.coach-rewrite { font-size: 13.5px; color: var(--text); line-height: 1.75; }
+.coach-arch-bar {
+  padding: 9px 13px; border-bottom: 1px solid var(--divider);
+  font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.55;
+}
+.coach-arch-k {
+  display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--muted);
+  margin-right: 6px; letter-spacing: .04em;
+}
+.coach-rewrite {
+  padding: 12px 13px; font-size: 14px; color: var(--text); line-height: 1.78;
+}
 .coach-prac-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding-top: 2px;
+  padding: 8px 13px; border-top: 1px solid var(--divider);
 }
 .coach-prac-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 12px; font-weight: 600;
   cursor: pointer; transition: all .14s; white-space: nowrap;
 }
 .coach-prac-btn.active {
   background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: transparent;
 }
+.coach-idle-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+}
 .coach-prac-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--gold2);
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold2); flex-shrink: 0;
   animation: pulse 1s ease-in-out infinite;
 }
-.coach-prac-hint { font-size: 11px; color: var(--muted); text-align: right; }
+.coach-prac-hint { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .coach-empty {
   padding: 18px 6px 8px; display: flex; flex-direction: column; align-items: center;
   gap: 10px; text-align: center;
 }
 .coach-footer {
-  display: flex; justify-content: flex-end; padding-top: 8px;
+  display: flex; justify-content: flex-end; padding-top: 10px;
   border-top: 1px solid var(--divider); margin-top: 4px;
 }
 .coach-regen-btn {
@@ -1283,7 +1306,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 <body>
 
 <!-- ═══ SETUP ═══ -->
-<div id="s-setup" class="screen on flex col gap-20">
+<div id="s-setup" class="screen flex col gap-20">
   <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:20px;">
     <div>
       <div class="label">口才训练助手</div>
@@ -2162,7 +2185,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">关闭后评分更快，细节略少</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-eval-thinking" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-eval-thinking" onchange="onSettingToggle('evalThinking','eval_thinking',this.checked)" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
         </label>
       </div>
@@ -2174,11 +2197,11 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
             <div class="cfg-desc">用于结构化示范与高分示范，关闭则用主模型</div>
           </div>
           <label class="toggle-wrap">
-            <input type="checkbox" id="cfg-enable-think-model" style="opacity:0; width:0; height:0;">
+            <input type="checkbox" id="cfg-enable-think-model" onchange="onSettingToggle('enableThinkModel','enable_think_model',this.checked,'cfg-think-model')" style="opacity:0; width:0; height:0;">
             <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="think-model-toggle-track"></span>
           </label>
         </div>
-        <input type="text" id="cfg-think-model" placeholder="如 deepseek-v4-pro" autocomplete="off"/>
+        <input type="text" id="cfg-think-model" placeholder="如 deepseek-v4-pro" autocomplete="off" style="display:none;"/>
       </div>
     </div>
   </div>
@@ -2219,7 +2242,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">结果页可听优化版本朗读</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-tts-enabled" onchange="document.getElementById('tts-fields').style.display=this.checked?'':'none'" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-tts-enabled" onchange="onSettingToggle('ttsEnabled','tts_enabled',this.checked,'tts-fields')" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
         </label>
       </div>
@@ -2334,7 +2357,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">关闭可加快评分速度</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-enable-optimize" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-enable-optimize" onchange="onSettingToggle('enableOptimize','enable_optimize',this.checked)" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="optimize-toggle-track"></span>
         </label>
       </div>
@@ -2345,7 +2368,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">85 分水准，按需点击风格生成</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-enable-highscore" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-enable-highscore" onchange="onSettingToggle('enableHighScore','enable_highscore',this.checked)" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="highscore-toggle-track"></span>
         </label>
       </div>
@@ -2356,7 +2379,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">先出骨架再口语化展开，质量更高耗时翻倍</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-interview-twostage" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-interview-twostage" onchange="onSettingToggle('interviewTwoStage','interview_twostage',this.checked)" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="twostage-toggle-track"></span>
         </label>
       </div>
@@ -2367,7 +2390,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <div class="cfg-desc">少于 5 秒的不写入历史记录</div>
         </div>
         <label class="toggle-wrap">
-          <input type="checkbox" id="cfg-filter-low-scores" style="opacity:0; width:0; height:0;">
+          <input type="checkbox" id="cfg-filter-low-scores" onchange="onSettingToggle('filterLowScores','filter_low_scores',this.checked)" style="opacity:0; width:0; height:0;">
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
         </label>
       </div>
@@ -2616,7 +2639,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 16:15';
+const APP_VERSION = '2026-12-03 17:02';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -4192,12 +4215,18 @@ async function init() {
   const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!isSecure) document.getElementById('https-hint').style.display = 'block';
 
+  const isDemo = new URLSearchParams(location.search).get('demo') === '1';
+  if (!isDemo) {
+    if (S.apiKey) goHome();
+    else show('s-setup');
+  }
+
   await migrateFromLocalStorage();
   allSessions = await getAllSessions();
   S.history = allSessions;
   computeStreak();
 
-  if (new URLSearchParams(location.search).get('demo') === '1') {
+  if (isDemo) {
     enterDemoMode();
     return;
   }
@@ -4570,6 +4599,7 @@ function goSettings() {
     b.classList.toggle('active', b.dataset.voice === S.ttsVoice);
   });
   document.getElementById('cfg-think-model').value = S.thinkModel;
+  document.getElementById('cfg-think-model').style.display = S.enableThinkModel ? '' : 'none';
   updateTargetDurChips(S.targetDur);
   renderVersionInfo();
   show('s-settings');
@@ -4803,6 +4833,15 @@ function fillPreset(name) {
   }
 }
 
+function onSettingToggle(stateKey, lsKey, checked, revealId) {
+  S[stateKey] = Boolean(checked);
+  ls(lsKey, checked ? '1' : '0');
+  if (revealId) {
+    const el = document.getElementById(revealId);
+    if (el) el.style.display = checked ? '' : 'none';
+  }
+}
+
 function saveSettings() {
   const key = document.getElementById('cfg-key').value.trim();
   const model = document.getElementById('cfg-model').value.trim();
@@ -4867,7 +4906,7 @@ function updateTargetDurChips(val) {
 /* ═══════════════════════════════════════
    LLM CALL
 ═══════════════════════════════════════ */
-async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableThinking = false) {
+async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableThinking = false, signal = null) {
   const type = S.apiType || 'anthropic';
   const key = S.apiKey;
   const baseModel = S.apiModel || (type === 'anthropic' ? 'claude-haiku-4-5' : '');
@@ -4883,6 +4922,7 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
       try {
         res = await fetch(`${baseUrl}/v1/chat/completions`, {
           method: 'POST',
+          ...(signal ? { signal } : {}),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${key}`,
@@ -4895,6 +4935,7 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
           }),
         });
       } catch (e) {
+        if (e?.name === 'AbortError') throw e;
         lastErr = e;
         if (attempt < maxRetries && (e instanceof TypeError)) {
           await new Promise(r => setTimeout(r, 1500));
@@ -4923,7 +4964,7 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
       // 2. Fallback: extract formatted answer from reasoning_content
       const reasoning = msg?.reasoning_content || '';
       if (reasoning) {
-        const m = reasoning.search(/\*\*(逻辑结构|叙事结构|词语串联|语言流畅度)[：:]/);
+        const m = reasoning.search(/\*\*(逻辑结构|叙事结构|词语串联|语言流畅度)[：:]|【总评】|【精改1】/);
         if (m !== -1) return reasoning.slice(m).trim();
       }
       return '';
@@ -4936,6 +4977,7 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
       try {
         res = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
+          ...(signal ? { signal } : {}),
           headers: {
             'Content-Type': 'application/json',
             'x-api-key': key,
@@ -4949,6 +4991,7 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
           }),
         });
       } catch (e) {
+        if (e?.name === 'AbortError') throw e;
         lastErr = e;
         if (attempt < maxRetries && (e instanceof TypeError)) {
           await new Promise(r => setTimeout(r, 1500));
@@ -7162,6 +7205,12 @@ function switchResTab(tab) {
 ═══════════════════════════════════════ */
 let _coachStyle = 'plain';
 let _coachLoading = false;
+let _coachReqId = 0;
+let _coachAbortCtrl = null;
+let _coachWaitTimer = null;
+let _coachWaitSec = 0;
+let _coachWaitModel = '';
+let _coachTimedOut = false;
 const _coachPrac = {
   activeIdx: null,
   recorder: null,
@@ -7174,6 +7223,23 @@ const _coachPrac = {
   playingIdx: null,
 };
 
+function stopCoachingWait(abortReq = false) {
+  if (_coachWaitTimer) { clearInterval(_coachWaitTimer); _coachWaitTimer = null; }
+  if (abortReq && _coachAbortCtrl) {
+    try { _coachAbortCtrl.abort(); } catch {}
+  }
+  _coachAbortCtrl = null;
+  _coachLoading = false;
+  _coachWaitSec = 0;
+  _coachTimedOut = false;
+}
+
+function cancelCoachingRequest() {
+  _coachReqId++;
+  stopCoachingWait(true);
+  renderCoachingBody();
+}
+
 function getDefaultCoachingStyle(session) {
   if (!session) return 'plain';
   if (isStructuredTheme(session.theme)) return 'plain';
@@ -7183,6 +7249,8 @@ function getDefaultCoachingStyle(session) {
 }
 
 function cleanupCoachingPractice() {
+  _coachReqId++;
+  stopCoachingWait(true);
   if (_coachPrac.timer) { clearInterval(_coachPrac.timer); _coachPrac.timer = null; }
   if (_coachPrac.recorder && _coachPrac.recorder.state !== 'inactive') {
     try { _coachPrac.recorder.stop(); } catch {}
@@ -7364,7 +7432,17 @@ function renderCoachingBody() {
   }
   if (_coachLoading) {
     const label = (typeof COACHING_STYLES !== 'undefined' && COACHING_STYLES[_coachStyle]?.label) || '';
-    box.innerHTML = `<div class="example-spin" style="padding:20px 0;"><div class="spin" style="width:18px;height:18px;border-width:2px;"></div><span class="muted" style="font-size:13px;">正在按「${escapeHtml(label)}」逐段精改…</span></div>`;
+    const subHint = _coachWaitSec >= 30
+      ? '响应偏慢，可继续等待或取消重试'
+      : (_coachWaitModel ? `模型：${_coachWaitModel} · 深度思考约需 15–45 秒` : '深度思考约需 15–45 秒');
+    box.innerHTML = `<div class="coach-empty" style="padding:20px 6px 10px;">
+      <div class="example-spin" style="padding:0;justify-content:center;">
+        <div class="spin" style="width:16px;height:16px;border-width:2px;"></div>
+        <span style="font-size:13px;color:var(--text);">正在按「${escapeHtml(label)}」逐段精改… <span id="coach-wait-sec" class="mono-num" style="color:var(--muted);">${_coachWaitSec}s</span></span>
+      </div>
+      <div id="coach-wait-sub" class="muted" style="font-size:11px;line-height:1.5;">${escapeHtml(subHint)}</div>
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 14px;font-size:12px;" onclick="cancelCoachingRequest()">取消</button>
+    </div>`;
     return;
   }
   const cached = session.coaching && typeof session.coaching === 'object' ? session.coaching[_coachStyle] : '';
@@ -7388,33 +7466,34 @@ function renderCoachingBody() {
     const isRec = _coachPrac.activeIdx === idx;
     const clip = _coachPrac.clips[idx];
     const isPlay = _coachPrac.playingIdx === idx;
+    const charCnt = (b.rewrite || '').replace(/\s+/g, '').length;
     let pracHtml = '';
     if (isRec) {
       pracHtml = `
         <button type="button" class="coach-prac-btn active" onclick="toggleCoachPracticeRec(${idx})">
           <span class="coach-prac-dot"></span>停止 <span id="coach-rec-sec-${idx}" class="mono-num">0:${pad(_coachPrac.sec)}</span>
         </button>
-        <span class="coach-prac-hint">照着架构顺嘴说一遍</span>`;
+        <span class="coach-prac-hint">录音中</span>`;
     } else if (clip) {
       pracHtml = `
         <div class="flex gap-6" style="align-items:center;">
           <button type="button" class="coach-prac-btn active" onclick="playCoachPracticeAudio(${idx})">${isPlay ? '⏸ 播放中' : `▶ 回听 0:${pad(clip.sec)}`}</button>
           <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})">重录</button>
         </div>
-        <span class="coach-prac-hint">本地回听 · 不存历史</span>`;
+        <span class="coach-prac-hint">本地回听</span>`;
     } else {
       pracHtml = `
-        <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})">🎙 试说这句</button>
-        <span class="coach-prac-hint">照着架构用自己的话说一遍</span>`;
+        <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})"><span class="coach-idle-dot"></span>试说这句</button>
+        <span class="coach-prac-hint">${charCnt ? `${charCnt} 字` : ''}</span>`;
     }
 
     return `<div class="coach-cut">
       ${b.tag ? `<div class="coach-tag">${escapeHtml(b.tag)}</div>` : ''}
-      ${b.orig ? `<div class="coach-row"><span class="coach-k">原话</span><div class="coach-orig">${escapeHtml(b.orig)}</div></div>` : ''}
-      ${b.issue ? `<div class="coach-row"><span class="coach-k issue">问题</span><div class="coach-issue">${escapeHtml(b.issue)}</div></div>` : ''}
+      ${b.orig ? `<div class="coach-orig">${escapeHtml(b.orig)}</div>` : ''}
+      ${b.issue ? `<div class="coach-issue"><span class="coach-issue-tag">问题</span>${escapeHtml(b.issue)}</div>` : ''}
       <div class="coach-rewrite-box">
-        ${b.arch ? `<div class="coach-row"><span class="coach-k">架构</span><div class="coach-arch">${escapeHtml(b.arch)}</div></div><div class="coach-rewrite-sep"></div>` : ''}
-        <div class="coach-row"><span class="coach-k">改写</span><div class="coach-rewrite">${escapeHtml(b.rewrite).replace(/\n/g, '<br>')}</div></div>
+        ${b.arch ? `<div class="coach-arch-bar"><span class="coach-arch-k">架构</span>${escapeHtml(b.arch)}</div>` : ''}
+        <div class="coach-rewrite">${escapeHtml(b.rewrite).replace(/\n/g, '<br>')}</div>
         <div class="coach-prac-bar">${pracHtml}</div>
       </div>
     </div>`;
@@ -7462,10 +7541,34 @@ async function generateCoaching(force = false) {
     transcript: session.transcript || '',
   });
 
+  const reqId = ++_coachReqId;
+  const baseModel = S.apiModel || (S.apiType === 'anthropic' ? 'claude-haiku-4-5' : '');
+  _coachWaitModel = (S.enableThinkModel && S.thinkModel) ? S.thinkModel : baseModel;
   _coachLoading = true;
+  _coachWaitSec = 0;
+  _coachTimedOut = false;
+  const ctrl = new AbortController();
+  _coachAbortCtrl = ctrl;
   renderCoachingBody();
+
+  _coachWaitTimer = setInterval(() => {
+    if (reqId !== _coachReqId) return;
+    _coachWaitSec++;
+    const secEl = document.getElementById('coach-wait-sec');
+    if (secEl) secEl.textContent = `${_coachWaitSec}s`;
+    if (_coachWaitSec === 30) {
+      const subEl = document.getElementById('coach-wait-sub');
+      if (subEl) subEl.textContent = `模型：${_coachWaitModel} · 响应偏慢，可继续等待或取消重试`;
+    }
+    if (_coachWaitSec >= 90) {
+      _coachTimedOut = true;
+      try { ctrl.abort(); } catch {}
+    }
+  }, 1000);
+
   try {
-    const text = await callLLM(prompt, 16000, true);
+    const text = await callLLM(prompt, 16000, true, false, ctrl.signal);
+    if (reqId !== _coachReqId) return;
     if (!text || !text.trim()) {
       const diag = S.debugLastDiag ? `（${S.debugLastDiag.finish_reason} / 思考${S.debugLastDiag.reasoningLen}字 / 正文${S.debugLastDiag.contentLen}字）` : '';
       throw new Error(`模型返回空内容${diag}`);
@@ -7477,12 +7580,21 @@ async function generateCoaching(force = false) {
       allSessions[idx] = session;
       await saveSession(session);
     }
-    _coachLoading = false;
+    stopCoachingWait(false);
     renderCoachingBody();
   } catch (e) {
-    _coachLoading = false;
+    if (reqId !== _coachReqId) return;
+    const wasTimeout = _coachTimedOut;
+    stopCoachingWait(false);
+    if (e?.name === 'AbortError' && !wasTimeout) {
+      renderCoachingBody();
+      return;
+    }
+    const errMsg = wasTimeout
+      ? '请求超时（90秒未返回，可能是网络波动或模型思考过久）'
+      : (e?.message || '请稍后重试');
     const box = document.getElementById('coaching-body');
-    if (box) box.innerHTML = `<div class="coach-empty"><div class="muted" style="font-size:12.5px;">精改生成失败：${escapeHtml(e.message || '请稍后重试')}</div><button type="button" class="btn btn-ghost btn-sm" onclick="generateCoaching(true)">重试</button></div>`;
+    if (box) box.innerHTML = `<div class="coach-empty"><div class="muted" style="font-size:12.5px;line-height:1.6;">精改生成失败：${escapeHtml(errMsg)}</div><button type="button" class="btn btn-ghost btn-sm" onclick="generateCoaching(true)">重试</button></div>`;
   }
 }
 
