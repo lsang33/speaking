@@ -939,14 +939,31 @@ input:focus { outline: none; border-color: var(--gold); }
 .diag-dim-row.weak .diag-dim-left,
 .diag-dim-row.weak .diag-dim-left span { color: var(--gold); }
 .diag-dim-right { flex: 1; min-width: 0; color: var(--muted); }
-.diag-slip-list { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
-.diag-slip-item {
-  background: var(--tape-bg); border-left: 2px solid var(--gold);
-  border-radius: 0 8px 8px 0; padding: 7px 10px;
-  display: flex; flex-direction: column; gap: 2px;
+.diag-slip-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
 }
+.diag-slip-head .diag-k { margin-bottom: 0; }
+.diag-slip-cnt { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.diag-slip-list {
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 10px; overflow: hidden;
+}
+.diag-slip-item {
+  padding: 8px 12px; display: flex; flex-direction: column; gap: 2px;
+  border-bottom: 1px solid var(--divider);
+}
+.diag-slip-item:last-of-type { border-bottom: none; }
+.diag-slip-item.extra { display: none; }
+.diag-slip-list.expanded .diag-slip-item.extra { display: flex; }
+.diag-slip-list:not(.expanded) .diag-slip-item.fold-edge { border-bottom: none; }
 .diag-slip-quote { font-size: 12px; color: var(--muted); line-height: 1.5; }
 .diag-slip-note { font-size: 12.5px; color: var(--text); line-height: 1.55; opacity: .9; }
+.diag-slip-more {
+  width: 100%; background: transparent; border: none; border-top: 1px solid var(--divider);
+  padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted);
+  cursor: pointer; text-align: center; transition: color .14s;
+}
+.diag-slip-more:active { color: var(--text); }
 .rhythm-screen {
   border-top: 1px solid var(--divider);
 }
@@ -1098,13 +1115,14 @@ input:focus { outline: none; border-color: var(--gold); }
 
 /* ── DEMO TAB SUB-SWITCHER ── */
 .demo-sub-tabs {
-  display: flex; gap: 16px; border-bottom: 1px solid var(--divider);
-  margin-bottom: 2px;
+  display: flex; gap: 14px; border-bottom: 1px solid var(--divider);
+  margin-bottom: 2px; overflow-x: auto; scrollbar-width: none;
 }
+.demo-sub-tabs::-webkit-scrollbar { display: none; }
 .demo-sub-btn {
   background: none; border: none; padding: 4px 0 9px; cursor: pointer;
   font-size: 13px; font-weight: 600; color: var(--muted); position: relative;
-  transition: color .14s;
+  transition: color .14s; white-space: nowrap; flex-shrink: 0;
 }
 .demo-sub-btn.active { color: var(--text); }
 .demo-sub-btn.active::after {
@@ -1128,6 +1146,69 @@ input:focus { outline: none; border-color: var(--gold); }
   background: var(--key-dark-bg); color: var(--key-dark-fg);
   border-color: var(--key-dark-bg); font-weight: 600;
   box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+#res-pane-demo .cfg-seg .preset-btn {
+  padding: 7px 3px; font-size: 12px; font-weight: 600; border-radius: 7px;
+  background: transparent; border: none; box-shadow: none;
+}
+#res-pane-demo .cfg-seg .preset-btn.active {
+  background: var(--key-dark-bg); color: var(--key-dark-fg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+
+/* ── LINE-BY-LINE COACHING (精改) ── */
+.coach-style-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11px; color: var(--muted); margin-bottom: 6px;
+}
+.coach-summary {
+  font-size: 12.5px; line-height: 1.62; color: var(--text); opacity: .9;
+  padding: 4px 0 12px; border-bottom: 1px solid var(--divider);
+}
+.coach-cut { padding: 14px 0; border-bottom: 1px dashed var(--divider); display: flex; flex-direction: column; gap: 9px; }
+.coach-cut:last-of-type { border-bottom: none; padding-bottom: 4px; }
+.coach-tag { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.coach-row { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: baseline; }
+.coach-k { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.coach-k.issue { color: var(--gold); }
+.coach-orig { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.coach-issue { font-size: 12.5px; color: var(--text); line-height: 1.55; }
+.coach-rewrite-box {
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.coach-arch { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.55; }
+.coach-rewrite-sep { height: 1px; background: var(--divider); }
+.coach-rewrite { font-size: 13.5px; color: var(--text); line-height: 1.75; }
+.coach-prac-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 2px;
+}
+.coach-prac-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; transition: all .14s; white-space: nowrap;
+}
+.coach-prac-btn.active {
+  background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: transparent;
+}
+.coach-prac-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold2);
+  animation: pulse 1s ease-in-out infinite;
+}
+.coach-prac-hint { font-size: 11px; color: var(--muted); text-align: right; }
+.coach-empty {
+  padding: 18px 6px 8px; display: flex; flex-direction: column; align-items: center;
+  gap: 10px; text-align: center;
+}
+.coach-footer {
+  display: flex; justify-content: flex-end; padding-top: 8px;
+  border-top: 1px solid var(--divider); margin-top: 4px;
+}
+.coach-regen-btn {
+  background: none; border: none; color: var(--muted); font-size: 11.5px;
+  font-weight: 600; cursor: pointer; padding: 2px 4px;
 }
 #res-pane-demo .preset-btn.active::before {
   content: ''; width: 5px; height: 5px; border-radius: 50%;
@@ -1807,12 +1888,28 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       </div>
     </div>
 
-    <!-- Tab 3: 优化版本 / 生成示范 / 高分示范 / 换个角度练 -->
+    <!-- Tab 3: 精改 / 优化版本 / 生成示范 / 高分示范 / 换个角度练 -->
     <div id="res-pane-demo" class="res-pane">
       <div id="demo-sub-tabs" class="demo-sub-tabs">
+        <button class="demo-sub-btn" data-dsub="coaching" onclick="switchDemoSubTab('coaching')">精改</button>
         <button class="demo-sub-btn" data-dsub="optimize" onclick="switchDemoSubTab('optimize')">优化版本</button>
         <button class="demo-sub-btn" data-dsub="example" onclick="switchDemoSubTab('example')">生成示范</button>
         <button class="demo-sub-btn" data-dsub="highscore" onclick="switchDemoSubTab('highscore')">高分示范</button>
+      </div>
+
+      <!-- 逐段精改（4 风格按需生成 + 10秒试说） -->
+      <div id="coaching-section" style="display:none;">
+        <div class="coach-style-meta">
+          <span>改写风格</span>
+          <span id="coaching-style-hint"></span>
+        </div>
+        <div class="cfg-seg" id="coaching-style-bar" style="margin-bottom:10px;">
+          <button type="button" class="preset-btn" data-cstyle="plain" onclick="selectCoachingStyle('plain')">务实平实</button>
+          <button type="button" class="preset-btn" data-cstyle="casual" onclick="selectCoachingStyle('casual')">自然松弛</button>
+          <button type="button" class="preset-btn" data-cstyle="vivid" onclick="selectCoachingStyle('vivid')">画面共情</button>
+          <button type="button" class="preset-btn" data-cstyle="stage" onclick="selectCoachingStyle('stage')">文采舞台</button>
+        </div>
+        <div id="coaching-body"></div>
       </div>
 
       <!-- 优化发言 -->
@@ -2516,7 +2613,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 12:15';
+const APP_VERSION = '2026-12-03 15:56';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -2824,6 +2921,7 @@ function todayTopic() {
 ═══════════════════════════════════════ */
 function show(id) {
   if (id !== 's-result' && typeof stopRhythmPlayback === 'function') stopRhythmPlayback();
+  if (id !== 's-result' && typeof cleanupCoachingPractice === 'function') cleanupCoachingPractice();
   document.querySelectorAll('.screen').forEach(s => {
     s.classList.remove('on');
     s.style.display = 'none';  // 用行内样式覆盖 .flex 类的 display:flex
@@ -3375,28 +3473,44 @@ function goReady() {
   show('s-ready');
 }
 
+function getCurrentDebugData() {
+  const cur = S.currentSession;
+  if (cur && S._fromHistory) {
+    return {
+      diag: null,
+      prompt: cur.debugPrompt || '（该历史记录未保存原始 Prompt，下方为本条完整 AI 评估输出）',
+      response: cur.evaluation || '（无评估数据）',
+    };
+  }
+  return {
+    diag: S.debugLastDiag,
+    prompt: cur?.debugPrompt || S.debugLastPrompt || '（无数据）',
+    response: cur?.evaluation || S.debugLastResponse || '（无数据）',
+  };
+}
+
 function toggleDebugPanel() {
   const panel = document.getElementById('debug-panel');
   const btn = document.getElementById('debug-btn');
   const open = panel.style.display === 'none';
   if (open) {
-    const d = S.debugLastDiag;
-    document.getElementById('debug-diag').textContent = d
-      ? `finish_reason: ${d.finish_reason}  |  content: ${d.contentLen} chars  |  reasoning: ${d.reasoningLen} chars`
-      : '（仅 OpenAI 路径有诊断数据）';
-    document.getElementById('debug-prompt').textContent = S.debugLastPrompt || '（无数据）';
-    document.getElementById('debug-response').textContent = S.debugLastResponse || '（无数据）';
+    const { diag, prompt, response } = getCurrentDebugData();
+    document.getElementById('debug-diag').textContent = diag
+      ? `finish_reason: ${diag.finish_reason}  |  content: ${diag.contentLen} chars  |  reasoning: ${diag.reasoningLen} chars`
+      : S._fromHistory ? '（历史记录查看模式）' : '（仅 OpenAI 路径有诊断数据）';
+    document.getElementById('debug-prompt').textContent = prompt;
+    document.getElementById('debug-response').textContent = response;
   }
   panel.style.display = open ? 'block' : 'none';
   btn.style.color = open ? 'var(--gold)' : 'var(--muted)';
 }
 
 function copyDebugPrompt() {
-  navigator.clipboard.writeText(S.debugLastPrompt || '').catch(() => {});
+  navigator.clipboard.writeText(getCurrentDebugData().prompt || '').catch(() => {});
 }
 
 function copyDebugResponse() {
-  navigator.clipboard.writeText(S.debugLastResponse || '').catch(() => {});
+  navigator.clipboard.writeText(getCurrentDebugData().response || '').catch(() => {});
 }
 
 let histSearch = '';
@@ -6289,6 +6403,7 @@ async function evaluate() {
       duration,
       transcript: S.transcript,
       evaluation: evalText,
+      debugPrompt: prompt,
       score,
       prevScore: S.prevAttempt?.score || null,
       cueLines,
@@ -6528,6 +6643,14 @@ function playOptimizeTTS() {
   });
 }
 
+function toggleDiagSlips(btn) {
+  const list = btn?.closest('.diag-slip-list');
+  if (!list) return;
+  const open = list.classList.toggle('expanded');
+  const extra = btn.dataset.extra || '';
+  btn.textContent = open ? '收起 ▴' : `展开其余 ${extra} 处 ▾`;
+}
+
 async function generateHighScore(session) {
   const section = document.getElementById('highscore-section');
   if (!section) return;
@@ -6569,6 +6692,7 @@ async function generateHighScoreWithStyle(style) {
 ═══════════════════════════════════════ */
 function showResult(session, evalText) {
   stopRhythmPlayback();
+  cleanupCoachingPractice();
   S.currentSession = session;
   S._pinnedCases = [];
   S._resCases = [];
@@ -6804,14 +6928,24 @@ function showResult(session, evalText) {
       if (!items.length) {
         sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><p style="color:var(--muted);">无明显口误</p></div>`;
       } else {
-        const slipCards = items.map(item => {
+        const previewLimit = 2;
+        const extraCnt = Math.max(0, items.length - previewLimit);
+        const slipCards = items.map((item, idx) => {
+          const cls = [
+            'diag-slip-item',
+            idx >= previewLimit ? 'extra' : '',
+            extraCnt > 0 && idx === previewLimit - 1 ? 'fold-edge' : '',
+          ].filter(Boolean).join(' ');
           const arrowM = item.match(/^(.*?)\s*(?:→|->|=>)\s*(.+)$/);
           if (arrowM) {
-            return `<div class="diag-slip-item"><div class="diag-slip-quote">${escapeHtml(arrowM[1].trim())}</div><div class="diag-slip-note">${escapeHtml(arrowM[2].trim())}</div></div>`;
+            return `<div class="${cls}"><div class="diag-slip-quote">${escapeHtml(arrowM[1].trim())}</div><div class="diag-slip-note">${escapeHtml(arrowM[2].trim())}</div></div>`;
           }
-          return `<div class="diag-slip-item"><div class="diag-slip-note">${escapeHtml(item)}</div></div>`;
+          return `<div class="${cls}"><div class="diag-slip-note">${escapeHtml(item)}</div></div>`;
         }).join('');
-        sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><div class="diag-slip-list">${slipCards}</div></div>`;
+        const moreBtn = extraCnt > 0
+          ? `<button type="button" class="diag-slip-more" data-extra="${extraCnt}" onclick="toggleDiagSlips(this)">展开其余 ${extraCnt} 处 ▾</button>`
+          : '';
+        sectHtml += `<div class="eval-sect"><div class="diag-slip-head"><span class="diag-k">${k}</span><span class="diag-slip-cnt">${items.length} 处</span></div><div class="diag-slip-list">${slipCards}${moreBtn}</div></div>`;
       }
       return;
     }
@@ -7020,11 +7154,460 @@ function switchResTab(tab) {
   }
 }
 
+/* ═══════════════════════════════════════
+   LINE-BY-LINE COACHING (精改) & 10s PRACTICE
+═══════════════════════════════════════ */
+let _coachStyle = 'plain';
+let _coachLoading = false;
+const _coachPrac = {
+  activeIdx: null,
+  recorder: null,
+  stream: null,
+  chunks: [],
+  timer: null,
+  sec: 0,
+  clips: {}, // idx -> { url, sec }
+  audio: null,
+  playingIdx: null,
+};
+
+function getDefaultCoachingStyle(session) {
+  if (!session) return 'plain';
+  if (isStructuredTheme(session.theme)) return 'plain';
+  if (session.theme === '主持人大赛') return 'stage';
+  if (session.mode === 'story') return 'vivid';
+  return 'casual';
+}
+
+function cleanupCoachingPractice() {
+  if (_coachPrac.timer) { clearInterval(_coachPrac.timer); _coachPrac.timer = null; }
+  if (_coachPrac.recorder && _coachPrac.recorder.state !== 'inactive') {
+    try { _coachPrac.recorder.stop(); } catch {}
+  }
+  if (_coachPrac.stream) {
+    _coachPrac.stream.getTracks().forEach(t => t.stop());
+    _coachPrac.stream = null;
+  }
+  if (_coachPrac.audio) {
+    try { _coachPrac.audio.pause(); } catch {}
+    _coachPrac.audio = null;
+  }
+  Object.values(_coachPrac.clips).forEach(c => {
+    if (c && c.url) URL.revokeObjectURL(c.url);
+  });
+  _coachPrac.clips = {};
+  _coachPrac.activeIdx = null;
+  _coachPrac.playingIdx = null;
+  _coachPrac.recorder = null;
+  _coachPrac.chunks = [];
+  _coachPrac.sec = 0;
+}
+
+function initCoachingPanel(session) {
+  const cachedKeys = session?.coaching && typeof session.coaching === 'object' ? Object.keys(session.coaching) : [];
+  _coachStyle = cachedKeys.length ? cachedKeys[0] : getDefaultCoachingStyle(session);
+  _coachLoading = false;
+  renderCoachingStyleBar();
+  renderCoachingBody();
+}
+
+function renderCoachingStyleBar() {
+  document.querySelectorAll('#coaching-style-bar .preset-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cstyle === _coachStyle);
+  });
+  const hint = document.getElementById('coaching-style-hint');
+  if (hint && typeof COACHING_STYLES !== 'undefined' && COACHING_STYLES[_coachStyle]) {
+    hint.textContent = COACHING_STYLES[_coachStyle].shortDesc;
+  }
+}
+
+function selectCoachingStyle(style) {
+  if (_coachLoading) return;
+  _coachStyle = style;
+  renderCoachingStyleBar();
+  renderCoachingBody();
+}
+
+function parseCoachingText(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return null;
+  const sumM = text.match(/【总评】\s*([\s\S]*?)(?=【精改|$)/);
+  const summary = sumM ? sumM[1].trim() : '';
+  const blocks = [];
+  const regex = /【精改\d+】\s*([\s\S]*?)(?=【精改\d+】|$)/g;
+  let m;
+  while ((m = regex.exec(text)) !== null) {
+    const body = m[1].trim();
+    const grab = (k, nextKeys) => {
+      const re = new RegExp(`${k}[：:]\\s*([\\s\\S]*?)(?=(?:${nextKeys.join('|')})[：:]|$)`);
+      const mm = body.match(re);
+      return mm ? mm[1].trim() : '';
+    };
+    const tag = grab('段落', ['原话', '问题', '架构', '改写']);
+    const orig = grab('原话', ['问题', '架构', '改写']);
+    const issue = grab('问题', ['架构', '改写']);
+    const arch = grab('架构', ['改写']);
+    const rewrite = grab('改写', ['段落']);
+    if (orig || rewrite) blocks.push({ tag, orig, issue, arch, rewrite });
+  }
+  return { summary, blocks, raw: text };
+}
+
+function getDemoCoachingSample(style) {
+  const samples = {
+    plain: `【总评】
+整体态度稳、不偏激，主要问题在于原因分析偏散、对策停留在“提高服务质量”的口号层。顺着你的思路改这 3 处：
+
+【精改1】
+段落：01 · 开场破题
+原话：我觉得文旅局拍短视频这个事出发点肯定是好的，现在大家都在看短视频，宣传家乡也正常……
+问题：前面铺垫太碎，前 15 秒还没亮明核心辩证判断。
+架构：肯定顺应传播的出发点 → 转折点出隐忧 → 亮明“不能只靠流量”的核心判断
+改写：各位考官好，文旅局通过短视频甚至局长亲自出镜宣传家乡，这个出发点本身是积极的，顺应了当下的传播规律，也能帮一些小众地方快速打破知名度瓶颈。但热闹背后确实存在隐忧，如果把出圈当成终点，忽略了线下服务和治理底子，流量来得快、退得也快，甚至可能反噬城市口碑。
+
+【精改2】
+段落：02 · 对策具体化
+原话：后续还是要提高服务质量，加强监管，让游客来了之后觉得体验不错，这样才能留住人。
+问题：“提高服务质量”太虚，缺少具体抓手和真实案例支撑。
+架构：明确线上线下衔接动作 → 举宿迁或哈尔滨细节案例 → 点出解决什么问题
+改写：要把短期热度变成长期口碑，关键是线上造势和线下承接同步走。具体来说，文旅部门在发视频引流之前，可以先联合交通、市场监管做一次全链条排查，把景区接驳、餐饮明码标价、投诉快速响应这些基础环节打通。比如哈尔滨走红时，除了冰雪景观本身，更打动游客的是冻梨摆盘、地铁摆渡车、市民自发顺风车这些实实在在的细节服务。这是解决“线上热闹、线下落差大”的问题。
+
+【精改3】
+段落：03 · 结尾收束
+原话：所以说我觉得还是要脚踏实地，把文旅工作做好，真正让老百姓和游客都满意。
+问题：收尾偏泛，缺少回扣政务分寸与长效机制的落点。
+架构：回扣流量与内功的关系 → 点出政务宣传的底线 → 自然平实收尾
+改写：说到底，短视频只是放大镜，不是遮羞布。政府部门做文旅推广，既要敢于创新方式拉近距离，更要守住政务分寸、把功夫下在日常服务和长效管理上。只有游客来过一次还愿意再来，流量才算真正留了下来。`,
+    casual: `【总评】
+聊得挺顺，但中段讲对策有点像念口号。去掉客套话、顺着你自己的话往下聊实一点，听感会舒服很多：
+
+【精改1】
+段落：01 · 开场破题
+原话：我觉得文旅局拍短视频这个事出发点肯定是好的，现在大家都在看短视频，宣传家乡也正常……
+问题：绕了两句常识才进观点，直接说出你的真实判断更抓人。
+架构：直接肯定热度 → 顺口转折到隐忧 → 点破流量反噬
+改写：说真的，文旅局长亲自拍短视频替家乡吆喝，我一开始看也觉得挺新鲜、挺接地气的，毕竟酒香也怕巷子深嘛。但看多了之后，我反而有点担心——如果大家一窝蜂只顾着拍段子抢流量，游客真买了票跑过去，发现吃住行处处踩坑，那这波热度反而是给城市招黑。
+
+【精改2】
+段落：02 · 对策具体化
+原话：后续还是要提高服务质量，加强监管，让游客来了之后觉得体验不错，这样才能留住人。
+问题：说“提高服务质量”太笼统，讲两个大家能感知到的具体细节才实在。
+架构：拆解游客最在意的痛点 → 拿哈尔滨/宿迁举例 → 点出真心换口碑
+改写：其实游客出去玩图什么？无非就是交通别折腾、吃饭别被宰、出了事有人管。与其天天琢磨下一个爆款段子怎么拍，不如先把景区摆渡车、明码标价、24小时投诉响应这些基本功做扎实。你看哈尔滨为什么能火一整个冬天？不是因为冰雕头一年建，而是人家把冻梨切片摆盘、路边搭温暖驿站这些小细节做到了游客心坎里。
+
+【精改3】
+段落：03 · 结尾收束
+原话：所以说我觉得还是要脚踏实地，把文旅工作做好，真正让老百姓和游客都满意。
+问题：结尾有点仓促平淡，用一句大白话点透宣传和服务的轻重更利落。
+架构：对比短期热闹与长期回头客 → 简洁收尾
+改写：说白了，视频拍得再好玩，顶多骗来一次好奇心；真正能让人发朋友圈安利、下次还想带家人来的，永远是踏踏实实的体验。流量是敲门砖，服务才是留客的本事。`,
+    vivid: `【总评】
+观点很正，但全程缺少让人有代入感的画面。把空泛道理换成游客真实遇到的场景，感染力会强很多：
+
+【精改1】
+段落：01 · 开场破题
+原话：我觉得文旅局拍短视频这个事出发点肯定是好的，现在大家都在看短视频，宣传家乡也正常……
+问题：平铺直叙缺少画面，从手机屏幕与现实景区的反差切入更吸睛。
+架构：描绘爆火短视频的画面 → 切回景区现实体验 → 引出核心思考
+改写：刷手机的时候，我们常能看到各地文旅局长骑马、变装、喊麦，一条视频动辄几十万点赞，让原本默默无闻的小城一夜之间冲上热搜。这份放下身段推介家乡的热情值得肯定，但屏幕里的热闹散去之后，更考验人的，是游客拖着行李箱真正踏上这片土地时的第一眼感受。
+
+【精改2】
+段落：02 · 对策具体化
+原话：后续还是要提高服务质量，加强监管，让游客来了之后觉得体验不错，这样才能留住人。
+问题：只说“体验不错”太抽象，换成具体可见的服务瞬间更有温度。
+架构：描绘游客真实痛点场景 → 对比哈尔滨细微温暖瞬间 → 点出服务本质
+改写：一个远道而来的游客，记住一座城往往不是因为哪条剪辑炫酷的视频，而是深夜走出车站时还有亮着灯的接驳车，是走进饭馆时菜单明明白白不宰客，是冻得发抖时有人递来一杯热姜茶。就像哈尔滨把冻梨切成小块摆上盘，这些看似微小的心意，恰恰最能消解陌生感，把一次冲动打卡变成发自内心的惦记。
+
+【精改3】
+段落：03 · 结尾收束
+原话：所以说我觉得还是要脚踏实地，把文旅工作做好，真正让老百姓和游客都满意。
+问题：结尾缺少呼应，拉回开头“屏幕里的热闹”形成闭环更有余韵。
+架构：呼应屏幕热闹与街头烟火 → 温润落点收尾
+改写：屏幕里的风景可以靠剪辑惊艳一时，但街巷里的真诚才经得起长久回味。把线上吸引来的目光，稳稳接住在线下每一处踏实的细节里，一座城才算真正走进了人心。`,
+    stage: `【总评】
+立场辩证稳健，但在节奏和格局上偏平。收紧句式、强化对比张力并补实案例，气场会立刻起来：
+
+【精改1】
+段落：01 · 开场破题
+原话：我觉得文旅局拍短视频这个事出发点肯定是好的，现在大家都在看短视频，宣传家乡也正常……
+问题：开场偏平缓，用凝练反差 3 秒定调更有评述气场。
+架构：抛出现象热度 → 反问流量之后靠什么 → 亮明“破圈易、留客难”判断
+改写：从变装出镜到花式喊麦，各地文旅局在短视频赛道上卷出了前所未有的热度。敢于走出会议室、拥抱新传播，这份破局意识值得掌声；可掌声之外我们更要冷静追问：当流量潮水涌来，一座城靠什么接住这份沉甸甸的期待？破圈或许只需一条爆款视频，留客却要靠经年累月的硬实力。
+
+【精改2】
+段落：02 · 对策具体化
+原话：后续还是要提高服务质量，加强监管，让游客来了之后觉得体验不错，这样才能留住人。
+问题：对策流于泛泛，用“流量—留量”的扎实动作与具体案例撑起厚度。
+架构：点明流量只是入口 → 给出监管与细节双动作 → 嵌入宿迁/哈尔滨实例
+改写：文旅出圈不能止步于屏幕里的惊鸿一瞥，必须把功夫下在聚光灯照不到的地方。一方面，把交通接驳、价格监管、快速维权织成严密的保障网，让游客来得放心；另一方面，深挖本土文化、打磨服务细节——你看宿迁文旅懂得借本土文化巧破圈，哈尔滨用冻梨摆盘和暖心驿站把真诚落到毫厘之间，赢下的才不只是点击量，更是口口相传的城市口碑。
+
+【精改3】
+段落：03 · 结尾收束
+原话：所以说我觉得还是要脚踏实地，把文旅工作做好，真正让老百姓和游客都满意。
+问题：收尾偏淡，用有节奏的短句回扣政务初心更有记忆点。
+架构：凝练对比线上声量与线下功底 → 落回为民服务的长期主义
+改写：镜头前的创意，打开的是一座城的知名度；镜头后的担当，撑起的是一座城的美誉度。守住政务分寸、做实民生细节，让每一次奔赴都不被辜负，文旅热潮才能真正走过四季、长红不衰。`,
+  };
+  return samples[style] || samples.plain;
+}
+
+function renderCoachingBody() {
+  const box = document.getElementById('coaching-body');
+  if (!box) return;
+  const session = S.currentSession;
+  if (!session || !session.transcript || session.transcript.trim().length < 15) {
+    box.innerHTML = '<div class="muted" style="font-size:12.5px;text-align:center;padding:18px 0;">本次录音转写内容较短，无法进行逐段精改</div>';
+    return;
+  }
+  if (_coachLoading) {
+    const label = (typeof COACHING_STYLES !== 'undefined' && COACHING_STYLES[_coachStyle]?.label) || '';
+    box.innerHTML = `<div class="example-spin" style="padding:20px 0;"><div class="spin" style="width:18px;height:18px;border-width:2px;"></div><span class="muted" style="font-size:13px;">正在按「${escapeHtml(label)}」逐段精改…</span></div>`;
+    return;
+  }
+  const cached = session.coaching && typeof session.coaching === 'object' ? session.coaching[_coachStyle] : '';
+  if (!cached) {
+    const label = (typeof COACHING_STYLES !== 'undefined' && COACHING_STYLES[_coachStyle]?.label) || '';
+    box.innerHTML = `<div class="coach-empty">
+      <div class="muted" style="font-size:12.5px;line-height:1.6;">针对本次发言挑出最值得改的 3 处<br>给出 <strong style="color:var(--text);">原话 · 问题 · 架构 · 改写</strong></div>
+      <button type="button" class="btn btn-gold btn-sm" style="padding:10px 20px;" onclick="generateCoaching()">生成「${escapeHtml(label)}」精改</button>
+    </div>`;
+    return;
+  }
+
+  const parsed = parseCoachingText(cached);
+  if (!parsed || !parsed.blocks.length) {
+    box.innerHTML = `<div class="example-body">${formatExample(cached)}</div>
+      <div class="coach-footer"><button type="button" class="coach-regen-btn" onclick="generateCoaching(true)">↻ 重新生成</button></div>`;
+    return;
+  }
+
+  const cutsHtml = parsed.blocks.map((b, idx) => {
+    const isRec = _coachPrac.activeIdx === idx;
+    const clip = _coachPrac.clips[idx];
+    const isPlay = _coachPrac.playingIdx === idx;
+    let pracHtml = '';
+    if (isRec) {
+      pracHtml = `
+        <button type="button" class="coach-prac-btn active" onclick="toggleCoachPracticeRec(${idx})">
+          <span class="coach-prac-dot"></span>停止 <span id="coach-rec-sec-${idx}" class="mono-num">0:${pad(_coachPrac.sec)}</span>
+        </button>
+        <span class="coach-prac-hint">照着架构顺嘴说一遍</span>`;
+    } else if (clip) {
+      pracHtml = `
+        <div class="flex gap-6" style="align-items:center;">
+          <button type="button" class="coach-prac-btn active" onclick="playCoachPracticeAudio(${idx})">${isPlay ? '⏸ 播放中' : `▶ 回听 0:${pad(clip.sec)}`}</button>
+          <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})">重录</button>
+        </div>
+        <span class="coach-prac-hint">本地回听 · 不存历史</span>`;
+    } else {
+      pracHtml = `
+        <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})">🎙 试说这句</button>
+        <span class="coach-prac-hint">照着架构用自己的话说一遍</span>`;
+    }
+
+    return `<div class="coach-cut">
+      ${b.tag ? `<div class="coach-tag">${escapeHtml(b.tag)}</div>` : ''}
+      ${b.orig ? `<div class="coach-row"><span class="coach-k">原话</span><div class="coach-orig">${escapeHtml(b.orig)}</div></div>` : ''}
+      ${b.issue ? `<div class="coach-row"><span class="coach-k issue">问题</span><div class="coach-issue">${escapeHtml(b.issue)}</div></div>` : ''}
+      <div class="coach-rewrite-box">
+        ${b.arch ? `<div class="coach-row"><span class="coach-k">架构</span><div class="coach-arch">${escapeHtml(b.arch)}</div></div><div class="coach-rewrite-sep"></div>` : ''}
+        <div class="coach-row"><span class="coach-k">改写</span><div class="coach-rewrite">${escapeHtml(b.rewrite).replace(/\n/g, '<br>')}</div></div>
+        <div class="coach-prac-bar">${pracHtml}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    ${parsed.summary ? `<div class="coach-summary">${escapeHtml(parsed.summary)}</div>` : ''}
+    ${cutsHtml}
+    <div class="coach-footer"><button type="button" class="coach-regen-btn" onclick="generateCoaching(true)">↻ 重新生成</button></div>`;
+}
+
+async function generateCoaching(force = false) {
+  const session = S.currentSession;
+  if (!session || _coachLoading) return;
+  if (!force && session.coaching && session.coaching[_coachStyle]) {
+    renderCoachingBody();
+    return;
+  }
+
+  // 演示模式直接返回对应风格的本地精改样例
+  if (S._demoMode) {
+    _coachLoading = true;
+    renderCoachingBody();
+    setTimeout(() => {
+      session.coaching = session.coaching || {};
+      session.coaching[_coachStyle] = getDemoCoachingSample(_coachStyle);
+      _coachLoading = false;
+      renderCoachingBody();
+    }, 350);
+    return;
+  }
+
+  const durTarget = S.targetDur === '1-2' ? '1-2分钟（250-350字）'
+    : S.targetDur === '3-4' ? '3-4分钟（600-680字）'
+    : S.targetDur === '4-5' ? '4-5分钟（750-850字）'
+    : '2-3分钟（450-550字）';
+
+  const prompt = PROMPTS.coaching({
+    style: _coachStyle,
+    topic: session.topic || '',
+    theme: session.theme || '',
+    mode: session.mode || 'topic',
+    words: session.words || [],
+    durTarget,
+    transcript: session.transcript || '',
+  });
+
+  _coachLoading = true;
+  renderCoachingBody();
+  try {
+    const text = await callLLM(prompt, 3200, true);
+    session.coaching = session.coaching || {};
+    session.coaching[_coachStyle] = text;
+    const idx = allSessions.findIndex(s => s.id === session.id);
+    if (idx >= 0) {
+      allSessions[idx] = session;
+      await saveSession(session);
+    }
+    _coachLoading = false;
+    renderCoachingBody();
+  } catch (e) {
+    _coachLoading = false;
+    const box = document.getElementById('coaching-body');
+    if (box) box.innerHTML = `<div class="coach-empty"><div class="muted" style="font-size:12.5px;">精改生成失败：${escapeHtml(e.message || '请稍后重试')}</div><button type="button" class="btn btn-ghost btn-sm" onclick="generateCoaching(true)">重试</button></div>`;
+  }
+}
+
+async function toggleCoachPracticeRec(idx) {
+  // 停止正在播放的回听
+  if (_coachPrac.audio) {
+    try { _coachPrac.audio.pause(); } catch {}
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+  }
+
+  // 如果正在录这一条，则停止并保存本地临时回听
+  if (_coachPrac.activeIdx === idx) {
+    if (_coachPrac.timer) { clearInterval(_coachPrac.timer); _coachPrac.timer = null; }
+    if (_coachPrac.recorder && _coachPrac.recorder.state !== 'inactive') {
+      _coachPrac.recorder.stop();
+    } else {
+      // 演示模式或降级计时模式
+      const sec = Math.max(2, _coachPrac.sec);
+      _coachPrac.clips[idx] = { url: '', sec, isSim: true };
+      _coachPrac.activeIdx = null;
+      renderCoachingBody();
+    }
+    return;
+  }
+
+  // 若正在录别的条，先停掉
+  if (_coachPrac.activeIdx !== null) {
+    if (_coachPrac.timer) { clearInterval(_coachPrac.timer); _coachPrac.timer = null; }
+    if (_coachPrac.recorder && _coachPrac.recorder.state !== 'inactive') {
+      try { _coachPrac.recorder.stop(); } catch {}
+    }
+    if (_coachPrac.stream) {
+      _coachPrac.stream.getTracks().forEach(t => t.stop());
+      _coachPrac.stream = null;
+    }
+  }
+
+  _coachPrac.activeIdx = idx;
+  _coachPrac.sec = 0;
+  _coachPrac.chunks = [];
+
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error('no-mic');
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    _coachPrac.stream = stream;
+    const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+    const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    _coachPrac.recorder = rec;
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) _coachPrac.chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(_coachPrac.chunks, { type: rec.mimeType || 'audio/webm' });
+      if (_coachPrac.clips[idx]?.url) URL.revokeObjectURL(_coachPrac.clips[idx].url);
+      _coachPrac.clips[idx] = { url: URL.createObjectURL(blob), sec: Math.max(1, _coachPrac.sec) };
+      if (_coachPrac.stream) {
+        _coachPrac.stream.getTracks().forEach(t => t.stop());
+        _coachPrac.stream = null;
+      }
+      _coachPrac.recorder = null;
+      _coachPrac.activeIdx = null;
+      renderCoachingBody();
+    };
+    rec.start();
+  } catch (e) {
+    // 演示模式或无麦克风权限时降级为模拟试说计时
+    if (!S._demoMode) {
+      _coachPrac.activeIdx = null;
+      alert('无法启动麦克风，请检查浏览器录音权限');
+      renderCoachingBody();
+      return;
+    }
+  }
+
+  renderCoachingBody();
+  _coachPrac.timer = setInterval(() => {
+    _coachPrac.sec++;
+    const el = document.getElementById(`coach-rec-sec-${idx}`);
+    if (el) el.textContent = `0:${pad(_coachPrac.sec)}`;
+    if (_coachPrac.sec >= 45) toggleCoachPracticeRec(idx);
+  }, 1000);
+}
+
+function playCoachPracticeAudio(idx) {
+  const clip = _coachPrac.clips[idx];
+  if (!clip) return;
+  if (_coachPrac.playingIdx === idx && _coachPrac.audio) {
+    _coachPrac.audio.pause();
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+    renderCoachingBody();
+    return;
+  }
+  if (_coachPrac.audio) {
+    try { _coachPrac.audio.pause(); } catch {}
+    _coachPrac.audio = null;
+  }
+  if (clip.isSim || !clip.url) {
+    _coachPrac.playingIdx = idx;
+    renderCoachingBody();
+    setTimeout(() => {
+      if (_coachPrac.playingIdx === idx) {
+        _coachPrac.playingIdx = null;
+        renderCoachingBody();
+      }
+    }, Math.min(2500, clip.sec * 400));
+    return;
+  }
+  const a = new Audio(clip.url);
+  _coachPrac.audio = a;
+  _coachPrac.playingIdx = idx;
+  a.onended = () => {
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+    renderCoachingBody();
+  };
+  a.play().catch(() => {
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+    renderCoachingBody();
+  });
+  renderCoachingBody();
+}
+
 function initDemoSubTabs(session) {
+  const hasCoach = Boolean(session.transcript && session.transcript.trim().length >= 15);
   const hasOpt = Boolean(session.optimized);
   const hasEx = session.mode !== 'story';
   const hasHs = Boolean(session.highScore || (S.enableHighScore && session.mode !== 'expansion'));
-  const map = { optimize: hasOpt, example: hasEx, highscore: hasHs };
+  const hasCachedCoach = Boolean(session.coaching && typeof session.coaching === 'object' && Object.keys(session.coaching).length);
+  const map = { coaching: hasCoach, optimize: hasOpt, example: hasEx, highscore: hasHs };
   const tabBar = document.getElementById('demo-sub-tabs');
   let visibleCount = 0;
   document.querySelectorAll('#demo-sub-tabs .demo-sub-btn').forEach(b => {
@@ -7033,7 +7616,9 @@ function initDemoSubTabs(session) {
     if (ok) visibleCount++;
   });
   if (tabBar) tabBar.style.display = visibleCount > 0 ? 'flex' : 'none';
-  const first = hasOpt ? 'optimize' : hasEx ? 'example' : hasHs ? 'highscore' : '';
+  if (hasCoach) initCoachingPanel(session);
+  // 选项 A：优先展示已生成的精改或优化版本；未生成时落到精改按需触发
+  const first = hasCachedCoach ? 'coaching' : hasOpt ? 'optimize' : hasCoach ? 'coaching' : hasEx ? 'example' : hasHs ? 'highscore' : '';
   switchDemoSubTab(first);
 }
 
@@ -7049,9 +7634,11 @@ function switchDemoSubTab(sub) {
   document.querySelectorAll('#demo-sub-tabs .demo-sub-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.dsub === sub);
   });
+  const coachEl = document.getElementById('coaching-section');
   const optEl = document.getElementById('optimize-section');
   const exEl = document.getElementById('example-section');
   const hsEl = document.getElementById('highscore-section');
+  if (coachEl) coachEl.style.display = sub === 'coaching' ? 'block' : 'none';
   if (optEl) optEl.style.display = sub === 'optimize' ? 'block' : 'none';
   if (exEl) exEl.style.display = sub === 'example' ? 'block' : 'none';
   if (hsEl) hsEl.style.display = sub === 'highscore' ? 'block' : 'none';
