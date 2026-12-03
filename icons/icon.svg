@@ -1,0 +1,66 @@
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F5F0"/>
+      <stop offset="100%" stop-color="#E7E6DF"/>
+    </linearGradient>
+    <radialGradient id="dotA" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2B2E29"/>
+      <stop offset="100%" stop-color="#141614"/>
+    </radialGradient>
+    <radialGradient id="recA" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F86648"/>
+      <stop offset="100%" stop-color="#D9381C"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgA)"/>
+  <g fill="url(#dotA)">
+    <!-- Row -3 (y=130) -->
+    <circle cx="214" cy="130" r="8.5"/>
+    <circle cx="256" cy="130" r="8.5"/>
+    <circle cx="298" cy="130" r="8.5"/>
+    <!-- Row -2 (y=172) -->
+    <circle cx="172" cy="172" r="8.5"/>
+    <circle cx="214" cy="172" r="10"/>
+    <circle cx="256" cy="172" r="10"/>
+    <circle cx="298" cy="172" r="10"/>
+    <circle cx="340" cy="172" r="8.5"/>
+    <!-- Row -1 (y=214) -->
+    <circle cx="130" cy="214" r="8.5"/>
+    <circle cx="172" cy="214" r="10"/>
+    <circle cx="214" cy="214" r="10"/>
+    <circle cx="256" cy="214" r="11.5"/>
+    <circle cx="298" cy="214" r="10"/>
+    <circle cx="340" cy="214" r="10"/>
+    <circle cx="382" cy="214" r="8.5"/>
+    <!-- Row 0 (y=256) -->
+    <circle cx="130" cy="256" r="8.5"/>
+    <circle cx="172" cy="256" r="10"/>
+    <circle cx="214" cy="256" r="11.5"/>
+    <circle cx="256" cy="256" r="11.5"/>
+    <circle cx="298" cy="256" r="11.5"/>
+    <circle cx="340" cy="256" r="10"/>
+    <circle cx="382" cy="256" r="8.5"/>
+    <!-- Row +1 (y=298) -->
+    <circle cx="130" cy="298" r="8.5"/>
+    <circle cx="172" cy="298" r="10"/>
+    <circle cx="214" cy="298" r="10"/>
+    <circle cx="256" cy="298" r="11.5"/>
+    <circle cx="298" cy="298" r="10"/>
+    <circle cx="340" cy="298" r="10"/>
+    <circle cx="382" cy="298" r="8.5"/>
+    <!-- Row +2 (y=340) -->
+    <circle cx="172" cy="340" r="8.5"/>
+    <circle cx="214" cy="340" r="10"/>
+    <circle cx="256" cy="340" r="10"/>
+    <circle cx="298" cy="340" r="10"/>
+    <circle cx="340" cy="340" r="8.5"/>
+    <!-- Row +3 (y=382) -->
+    <circle cx="214" cy="382" r="8.5"/>
+    <circle cx="256" cy="382" r="8.5"/>
+    <circle cx="298" cy="382" r="8.5"/>
+  </g>
+  <!-- Signature Orange REC dot top-right -->
+  <circle cx="390" cy="122" r="25" fill="url(#recA)"/>
+  <circle cx="390" cy="122" r="24" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="2"/>
+</svg>

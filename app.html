@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日说">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>每日说</title>
 <style>
@@ -2267,6 +2271,17 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
           <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
         </label>
       </div>
+
+      <div class="cfg-item">
+        <div>
+          <div class="cfg-title">数据备份与恢复</div>
+          <div class="cfg-desc">含全部历史记录、评分、收藏、题库、示范与设置（不含录音）</div>
+        </div>
+        <div class="flex gap-8">
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;padding:9px 10px;" onclick="exportAllBackup()">导出备份</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;padding:9px 10px;" onclick="importAllBackup()">导入恢复</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2501,7 +2516,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 12:03';
+const APP_VERSION = '2026-12-03 12:15';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -7134,6 +7149,131 @@ function downloadBlob(blob, filename) {
 
 function audioExt(blob) {
   return blob.type.includes('mp4') ? 'mp4' : 'webm';
+}
+
+async function exportAllBackup() {
+  if (S._demoMode) {
+    alert('当前为演示模式，请先退出演示模式再导出真实数据');
+    return;
+  }
+  try {
+    const sessions = await loadAllSessions();
+    const lsData = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k) lsData[k] = localStorage.getItem(k);
+    }
+    const payload = {
+      app: 'meirishuo',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      appVersion: APP_VERSION,
+      sessions,
+      localStorage: lsData,
+    };
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const filename = `每日说_备份_${today()}.json`;
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+
+    // iOS 独立 PWA 优先走系统分享面板（可直接「存储到文件」），桌面或不支持则直接下载
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && navigator.share && typeof File !== 'undefined') {
+      try {
+        const file = new File([blob], filename, { type: 'application/json' });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: filename, files: [file] });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    downloadBlob(blob, filename);
+    alert(`已导出备份（${sessions.length} 条记录）\n文件名：${filename}`);
+  } catch (e) {
+    alert('导出备份失败：' + (e?.message || e));
+  }
+}
+
+function importAllBackup() {
+  if (S._demoMode) {
+    alert('当前为演示模式，请先退出演示模式再导入恢复');
+    return;
+  }
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.style.display = 'none';
+  document.body.appendChild(input);
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    document.body.removeChild(input);
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || data.app !== 'meirishuo' || !Array.isArray(data.sessions)) {
+        alert('文件格式无效，请选择「每日说」导出的 JSON 备份文件');
+        return;
+      }
+      const expDate = data.exportedAt ? String(data.exportedAt).slice(0, 10) : '未知时间';
+      const ok = confirm(
+        `备份时间：${expDate}\n包含 ${data.sessions.length} 条练习记录及题库、笔记、设置。\n\n导入将合并历史记录并恢复设置，是否继续？`
+      );
+      if (!ok) return;
+
+      let restoredCnt = 0;
+      for (const s of data.sessions) {
+        if (!s || !s.id) continue;
+        await saveSession(s);
+        restoredCnt++;
+      }
+
+      if (data.localStorage && typeof data.localStorage === 'object') {
+        const arrayMergeKeys = new Set(['favs', 'favorites', 'custom_topics', 'materials']);
+        const objMergeKeys = new Set(['topic_notes', 'topic_saved_examples']);
+        for (const [k, rawVal] of Object.entries(data.localStorage)) {
+          if (typeof rawVal !== 'string') continue;
+          const baseKey = k.replace(/^ks_/, '');
+          const curRaw = localStorage.getItem(k);
+          if (curRaw && arrayMergeKeys.has(baseKey)) {
+            try {
+              const curArr = JSON.parse(curRaw);
+              const inArr = JSON.parse(rawVal);
+              if (Array.isArray(curArr) && Array.isArray(inArr)) {
+                const seen = new Set(curArr.map(x => typeof x === 'string' ? x : JSON.stringify(x)));
+                const merged = [...curArr];
+                inArr.forEach(x => {
+                  const sig = typeof x === 'string' ? x : JSON.stringify(x);
+                  if (!seen.has(sig)) { seen.add(sig); merged.push(x); }
+                });
+                localStorage.setItem(k, JSON.stringify(merged));
+                continue;
+              }
+            } catch {}
+          }
+          if (curRaw && objMergeKeys.has(baseKey)) {
+            try {
+              const curObj = JSON.parse(curRaw);
+              const inObj = JSON.parse(rawVal);
+              if (curObj && inObj && typeof curObj === 'object' && typeof inObj === 'object' && !Array.isArray(curObj)) {
+                localStorage.setItem(k, JSON.stringify({ ...curObj, ...inObj }));
+                continue;
+              }
+            } catch {}
+          }
+          localStorage.setItem(k, rawVal);
+        }
+      }
+
+      alert(`导入成功！已恢复 ${restoredCnt} 条练习记录及全部设置，即将刷新页面。`);
+      location.reload();
+    } catch (e) {
+      alert('导入失败：' + (e?.message || '文件解析错误'));
+    }
+  };
+  input.click();
 }
 
 async function exportSingleAudio(session) {

@@ -1,12 +1,12 @@
 {
   "name": "每日说 - 口才训练助手",
   "short_name": "每日说",
-  "description": "每天一题，AI评估，结构化面试口才练习",
+  "description": "每天一题，AI评估，结构化与表达口才训练",
   "start_url": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c0c0e",
-  "theme_color": "#0c0c0e",
+  "background_color": "#F3F2EC",
+  "theme_color": "#F3F2EC",
   "icons": [
     {
       "src": "icons/icon-192.png",

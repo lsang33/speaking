@@ -1,5 +1,5 @@
 // Service Worker for 每日说 PWA
-const CACHE = 'meirishuo-v10';
+const CACHE = 'meirishuo-v11';
 const PRECACHE = [
   '.',
   'app.html',
@@ -8,6 +8,8 @@ const PRECACHE = [
   'topics.js',
   'arguments.js',
   'words.js',
+  'icons/icon.svg',
+  'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];
