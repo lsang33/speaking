@@ -839,14 +839,14 @@ input:focus { outline: none; border-color: var(--gold); }
 .res-inspector .eval-sect p { font-size: 13px; line-height: 1.72; color: var(--text); opacity: .88; }
 .res-action-card {
   background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-  border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 10px;
 }
 .res-cue-section {
-  padding-top: 14px; border-top: 1px solid var(--divider);
-  display: flex; flex-direction: column; gap: 8px;
+  padding-top: 10px; border-top: 1px solid var(--divider);
+  display: flex; flex-direction: column; gap: 5px;
 }
 .res-cue-row {
-  display: flex; align-items: baseline; gap: 10px; font-size: 13px; line-height: 1.55;
+  display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; line-height: 1.44;
 }
 .res-cue-key {
   flex-shrink: 0; min-width: 34px; font-size: 11px; font-weight: 600;
@@ -1154,6 +1154,9 @@ input:focus { outline: none; border-color: var(--gold); }
 #res-pane-demo .cfg-seg .preset-btn.active {
   background: var(--key-dark-bg); color: var(--key-dark-fg);
   box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+#res-pane-demo .cfg-seg .preset-btn.active::before {
+  content: none !important; display: none !important;
 }
 
 /* ── LINE-BY-LINE COACHING (精改) ── */
@@ -1827,19 +1830,19 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div id="res-progress-text" style="font-size:13px;line-height:1.6;color:var(--text);"></div>
     </div>
 
-    <div id="res-core-focus-body" style="font-size:14.5px;font-weight:500;line-height:1.6;color:var(--text);"></div>
+    <div id="res-core-focus-body" style="font-size:13.5px;font-weight:500;line-height:1.52;color:var(--text);"></div>
 
-    <div id="res-cue-card" style="display:none;" class="flex col gap-14">
+    <div id="res-cue-card" style="display:none;" class="flex col gap-10">
       <div class="res-cue-section">
         <div class="hw-tag" style="font-size:10px;">提词骨架</div>
-        <div id="res-cue-lines" class="flex col gap-6"></div>
+        <div id="res-cue-lines" class="flex col" style="gap:3px;"></div>
         <div id="res-cue-pinned" style="display:none;flex-wrap:wrap;gap:6px;margin-top:2px;"></div>
       </div>
       <div class="flex gap-8">
-        <button class="hw-key-dark" onclick="retryWithCueCard()" style="flex:1.5;padding:12px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;">
+        <button class="hw-key-dark" onclick="retryWithCueCard()" style="flex:1.5;padding:9px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">
           <span class="res-dot"></span>再来一次
         </button>
-        <button class="btn btn-ghost" onclick="retryTopic(false)" style="flex:1;padding:12px 10px;font-size:14px;">无提词</button>
+        <button class="btn btn-ghost" onclick="retryTopic(false)" style="flex:1;padding:9px 10px;font-size:13px;">无提词</button>
       </div>
     </div>
   </div>
@@ -2613,7 +2616,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 15:56';
+const APP_VERSION = '2026-12-03 16:15';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -6737,7 +6740,7 @@ function showResult(session, evalText) {
   const focusText = (fM && fM[1].trim()) || (rM && rM[1].trim()) || '';
   if (coreBody) {
     if (focusText) {
-      coreBody.innerHTML = `<div class="hw-tag" style="margin-bottom:6px;">改进重点</div><div>${escapeHtml(focusText)}</div>`;
+      coreBody.innerHTML = `<div class="hw-tag" style="margin-bottom:3px;">改进重点</div><div>${escapeHtml(focusText)}</div>`;
       coreBody.style.display = 'block';
     } else {
       coreBody.innerHTML = '';
@@ -7462,9 +7465,13 @@ async function generateCoaching(force = false) {
   _coachLoading = true;
   renderCoachingBody();
   try {
-    const text = await callLLM(prompt, 3200, true);
+    const text = await callLLM(prompt, 16000, true);
+    if (!text || !text.trim()) {
+      const diag = S.debugLastDiag ? `（${S.debugLastDiag.finish_reason} / 思考${S.debugLastDiag.reasoningLen}字 / 正文${S.debugLastDiag.contentLen}字）` : '';
+      throw new Error(`模型返回空内容${diag}`);
+    }
     session.coaching = session.coaching || {};
-    session.coaching[_coachStyle] = text;
+    session.coaching[_coachStyle] = text.trim();
     const idx = allSessions.findIndex(s => s.id === session.id);
     if (idx >= 0) {
       allSessions[idx] = session;
