@@ -337,9 +337,72 @@ input:focus { outline: none; border-color: var(--gold); }
 
 /* ── SETTINGS ── */
 /* toggle switches */
-.toggle-wrap input[type="checkbox"] + span::after { content:''; position:absolute; left:4px; top:50%; transform:translateY(-50%); width:18px; height:18px; border-radius:50%; background:var(--toggle-thumb); transition:.2s; }
-.toggle-wrap input[type="checkbox"]:checked + span { background: var(--active-bg) !important; }
+.toggle-wrap { position: relative; display: inline-block; width: 40px !important; height: 22px !important; flex-shrink: 0; }
+.toggle-wrap input[type="checkbox"] + span { border-radius: 11px !important; }
+.toggle-wrap input[type="checkbox"] + span::after { content:''; position:absolute; left:3px; top:50%; transform:translateY(-50%); width:16px; height:16px; border-radius:50%; background:var(--toggle-thumb); box-shadow: 0 1px 2px rgba(0,0,0,.18); transition:.18s; }
+.toggle-wrap input[type="checkbox"]:checked + span { background: var(--key-dark-bg) !important; }
 .toggle-wrap input[type="checkbox"]:checked + span::after { transform: translateY(-50%) translateX(18px); }
+
+/* ── SETTINGS HARDWARE PRECISION ── */
+.cfg-group { display: flex; flex-direction: column; gap: 0; }
+.cfg-item { padding: 12px 0; border-bottom: 1px solid var(--divider); display: flex; flex-direction: column; gap: 8px; }
+.cfg-item:first-child { padding-top: 2px; }
+.cfg-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.cfg-toggle-row {
+  padding: 12px 0; border-bottom: 1px solid var(--divider);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.cfg-toggle-row:first-child { padding-top: 2px; }
+.cfg-toggle-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.cfg-title { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.cfg-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.cfg-param-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cfg-inline-box {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 7px; padding: 2px 7px 2px 4px;
+}
+.cfg-inline-box input[type="number"] {
+  width: 48px !important; padding: 3px 2px !important; border: none !important;
+  background: transparent !important; text-align: right; font-size: 12px !important;
+  font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums;
+  box-shadow: none !important; border-radius: 0 !important;
+}
+.cfg-inline-unit { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cfg-seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px;
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 10px; padding: 3px;
+}
+.cfg-seg .preset-btn,
+.cfg-seg .type-btn {
+  margin: 0; padding: 7px 3px; border: none; border-radius: 7px;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+  text-align: center; white-space: nowrap; box-shadow: none;
+  font-variant-numeric: tabular-nums; transition: all .14s;
+}
+.cfg-seg .preset-btn.active,
+.cfg-seg .type-btn.active {
+  background: var(--key-dark-bg); color: var(--key-dark-fg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+.cfg-footer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--divider);
+  font-size: 11.5px; color: var(--muted);
+}
+.cfg-footer-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cfg-footer-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.cfg-footer-actions button {
+  background: none; border: none; font-size: 11.5px; font-weight: 600;
+  cursor: pointer; padding: 2px 0; white-space: nowrap;
+}
+.cfg-danger-btn {
+  width: 100%; background: transparent; border: 1px solid var(--divider);
+  color: var(--red); border-radius: 12px; padding: 11px 14px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .15s;
+}
+.cfg-danger-btn:active { opacity: .65; }
 .type-btn {
   flex: 1; padding: 11px; border-radius: 10px;
   border: 1.5px solid var(--border); background: var(--card2);
@@ -768,8 +831,8 @@ input:focus { outline: none; border-color: var(--gold); }
 .res-topic-line #res-labels { display: none; }
 .res-topic-line.open #res-labels { display: block; }
 .res-inspector .eval-merged { background: transparent; border: none; box-shadow: none; padding: 0; border-radius: 0; }
-.res-inspector .eval-sect + .eval-sect { border-top: none; margin-top: 14px; padding-top: 0; }
-.res-inspector .eval-sect p { font-size: 13.5px; line-height: 1.72; color: var(--text); opacity: .9; }
+.res-inspector .eval-sect + .eval-sect { border-top: 1px dashed var(--divider); margin-top: 13px; padding-top: 13px; }
+.res-inspector .eval-sect p { font-size: 13px; line-height: 1.72; color: var(--text); opacity: .88; }
 .res-action-card {
   background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
   border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
@@ -853,23 +916,33 @@ input:focus { outline: none; border-color: var(--gold); }
 .diag-unit { font-size: 10px; font-weight: 500; color: var(--muted); }
 .diag-meta-line {
   font-size: 11px; color: var(--muted); line-height: 1.6;
-  display: flex; flex-direction: column; gap: 3px; padding: 0 2px;
+  display: flex; flex-direction: column; gap: 3px; padding: 0 2px; margin-top: -6px;
 }
 .diag-k {
-  font-size: 11px; font-weight: 600; color: var(--muted);
+  font-size: 11px; font-weight: 700; color: var(--muted);
   letter-spacing: .04em; margin-bottom: 6px; display: block;
 }
 .diag-dim-row {
-  display: flex; align-items: baseline; gap: 12px; font-size: 12.5px; line-height: 1.6;
+  display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; line-height: 1.56;
+  padding: 6px 0; border-bottom: 1px solid var(--divider);
 }
+.diag-dim-row:last-child { border-bottom: none; padding-bottom: 2px; }
 .diag-dim-left {
-  flex: 0 0 100px; display: flex; align-items: baseline; justify-content: space-between;
+  flex: 0 0 86px; display: flex; align-items: baseline; justify-content: space-between; gap: 4px;
   color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums;
 }
-.diag-dim-left span { color: var(--muted); font-weight: 500; font-size: 12px; }
+.diag-dim-left span { color: var(--muted); font-weight: 600; font-size: 12px; }
 .diag-dim-row.weak .diag-dim-left,
 .diag-dim-row.weak .diag-dim-left span { color: var(--gold); }
 .diag-dim-right { flex: 1; min-width: 0; color: var(--muted); }
+.diag-slip-list { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+.diag-slip-item {
+  background: var(--tape-bg); border-left: 2px solid var(--gold);
+  border-radius: 0 8px 8px 0; padding: 7px 10px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.diag-slip-quote { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.diag-slip-note { font-size: 12.5px; color: var(--text); line-height: 1.55; opacity: .9; }
 .rhythm-screen {
   border-top: 1px solid var(--divider);
 }
@@ -1704,10 +1777,10 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div id="res-cases-empty" class="muted" style="display:none;text-align:center;padding:18px 0;font-size:13px;">本次无推荐案例</div>
     </div>
 
-    <!-- Tab 1: 极简 3 段式诊断（评语短板 → 一体化声学面板 → 精炼底注） -->
+    <!-- Tab 1: 极简 3 段式诊断（分项说明 → 详细点评 → 声学回听） -->
     <div id="res-pane-diag" class="res-pane on">
       <div id="res-detail-body" class="flex col gap-14">
-        <div id="res-dim-reasons" style="display:none;" class="flex col gap-6"></div>
+        <div id="res-dim-reasons" style="display:none;" class="flex col"></div>
         <div id="res-evals" class="flex col gap-10"></div>
         <div id="res-acoustic-box" class="diag-acoustic-box">
           <div id="res-metrics"></div>
@@ -1939,30 +2012,30 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   </div>
 
   <!-- 01 大模型与思考 -->
-  <div class="card flex col gap-14">
+  <div class="card flex col gap-12">
     <div class="hw-tag">01 · 大模型与思考</div>
 
-    <div class="flex col gap-8">
+    <div class="flex col gap-6">
       <div class="label">API 类型</div>
-      <div class="flex gap-8">
+      <div class="cfg-seg">
         <button id="type-anthropic" class="type-btn" onclick="setApiType('anthropic')">Anthropic</button>
         <button id="type-openai" class="type-btn" onclick="setApiType('openai')">OpenAI 兼容</button>
       </div>
     </div>
 
-    <div id="openai-fields" class="flex col gap-12" style="display:none;">
-      <div class="flex col gap-6">
-        <div class="label">API 地址</div>
-        <input type="text" id="cfg-url" placeholder="https://api.openai.com" autocomplete="off"/>
-      </div>
+    <div id="openai-fields" class="flex col gap-10" style="display:none;">
       <div class="flex col gap-6">
         <div class="label">快速填写</div>
-        <div class="flex gap-6" style="flex-wrap:wrap;">
+        <div class="cfg-seg">
           <button class="preset-btn" onclick="fillPreset('moonshot')">Moonshot</button>
           <button class="preset-btn" onclick="fillPreset('deepseek')">DeepSeek</button>
           <button class="preset-btn" onclick="fillPreset('openrouter')">OpenRouter</button>
           <button class="preset-btn" onclick="fillPreset('openai')">OpenAI</button>
         </div>
+      </div>
+      <div class="flex col gap-6">
+        <div class="label">API 地址</div>
+        <input type="text" id="cfg-url" placeholder="https://api.openai.com" autocomplete="off"/>
       </div>
     </div>
 
@@ -1978,41 +2051,41 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div class="muted" id="model-hint" style="font-size:11px; line-height:1.5; white-space:pre-line;"></div>
     </div>
 
-    <div style="height:1px;background:var(--divider);"></div>
-
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">评分时使用思考模式</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">关闭后评分不等待思考过程，更快但细节略少</div>
-      </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-eval-thinking" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;"></span>
-      </label>
-    </div>
-
-    <div class="flex col gap-8">
-      <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
+    <div class="cfg-group" style="border-top:1px solid var(--divider);margin-top:2px;">
+      <div class="cfg-toggle-row" style="padding-top:12px;">
         <div>
-          <div style="font-size:13px;font-weight:600;">进阶模型</div>
-          <div class="muted" style="font-size:11px; margin-top:2px;">用于结构化示范与高分示范；关闭则用主模型</div>
+          <div class="cfg-title">评分时使用思考模式</div>
+          <div class="cfg-desc">关闭后评分更快，细节略少</div>
         </div>
-        <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-          <input type="checkbox" id="cfg-enable-think-model" style="opacity:0; width:0; height:0;">
-          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;" id="think-model-toggle-track"></span>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-eval-thinking" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
         </label>
       </div>
-      <input type="text" id="cfg-think-model" placeholder="如 deepseek-v4-pro" autocomplete="off"/>
+
+      <div class="cfg-item" style="padding-bottom:2px;">
+        <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="cfg-title">进阶模型</div>
+            <div class="cfg-desc">用于结构化示范与高分示范，关闭则用主模型</div>
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="cfg-enable-think-model" style="opacity:0; width:0; height:0;">
+            <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="think-model-toggle-track"></span>
+          </label>
+        </div>
+        <input type="text" id="cfg-think-model" placeholder="如 deepseek-v4-pro" autocomplete="off"/>
+      </div>
     </div>
   </div>
 
   <!-- 02 语音识别与朗读 -->
-  <div class="card flex col gap-14">
+  <div class="card flex col gap-12">
     <div class="hw-tag">02 · 语音识别与朗读</div>
 
     <div class="flex col gap-8">
       <div class="label">语音识别方式</div>
-      <div class="flex gap-8">
+      <div class="cfg-seg">
         <button id="asr-type-browser" class="type-btn" onclick="setAsrType('browser')">浏览器内置</button>
         <button id="asr-type-api" class="type-btn" onclick="setAsrType('api')">API 识别（更准）</button>
       </div>
@@ -2035,157 +2108,176 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       </div>
     </div>
 
-    <div style="height:1px;background:var(--divider);"></div>
-
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">示范朗读（TTS）</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">结果页可听优化版本朗读</div>
+    <div class="cfg-group" style="border-top:1px solid var(--divider);margin-top:2px;">
+      <div class="cfg-toggle-row" style="padding-top:12px;border-bottom:none;padding-bottom:2px;">
+        <div>
+          <div class="cfg-title">示范朗读（TTS）</div>
+          <div class="cfg-desc">结果页可听优化版本朗读</div>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-tts-enabled" onchange="document.getElementById('tts-fields').style.display=this.checked?'':'none'" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
+        </label>
       </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-tts-enabled" onchange="document.getElementById('tts-fields').style.display=this.checked?'':'none'" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;"></span>
-      </label>
     </div>
     <div id="tts-fields" class="flex col gap-8" style="display:none;">
       <div class="label" style="font-size:10px;">TTS 地址</div>
       <input type="text" id="cfg-tts-url" placeholder="留空默认 SiliconFlow" autocomplete="off"/>
       <div class="label" style="font-size:10px;">发音人</div>
-      <div class="flex gap-6" id="tts-voice-chips">
-        <button class="preset-btn" data-voice="FunAudioLLM/CosyVoice2-0.5B:david" onclick="setTtsVoice('FunAudioLLM/CosyVoice2-0.5B:david',this)" style="flex:1;">男声(david)</button>
-        <button class="preset-btn" data-voice="FunAudioLLM/CosyVoice2-0.5B:anna" onclick="setTtsVoice('FunAudioLLM/CosyVoice2-0.5B:anna',this)" style="flex:1;">女声(anna)</button>
-        <button class="preset-btn" data-voice="fishaudio/fish-speech-1.5:default" onclick="setTtsVoice('fishaudio/fish-speech-1.5:default',this)" style="flex:1;">fish-speech</button>
+      <div class="cfg-seg" id="tts-voice-chips">
+        <button class="preset-btn" data-voice="FunAudioLLM/CosyVoice2-0.5B:david" onclick="setTtsVoice('FunAudioLLM/CosyVoice2-0.5B:david',this)">男声</button>
+        <button class="preset-btn" data-voice="FunAudioLLM/CosyVoice2-0.5B:anna" onclick="setTtsVoice('FunAudioLLM/CosyVoice2-0.5B:anna',this)">女声</button>
+        <button class="preset-btn" data-voice="fishaudio/fish-speech-1.5:default" onclick="setTtsVoice('fishaudio/fish-speech-1.5:default',this)">Fish</button>
       </div>
       <div class="muted" style="font-size:11px;">默认复用 SiliconFlow Key</div>
     </div>
   </div>
 
   <!-- 03 练习与停顿参数 -->
-  <div class="card flex col gap-14">
+  <div class="card flex col gap-8">
     <div class="hw-tag">03 · 练习与停顿参数</div>
 
-    <div class="flex col gap-8">
-      <div class="label">目标发言时长</div>
-      <div class="flex gap-6" id="target-dur-chips" style="flex-wrap:wrap;">
-        <button class="preset-btn" onclick="setTargetDur('1-2',this)">1-2 分钟</button>
-        <button class="preset-btn" onclick="setTargetDur('2-3',this)">2-3 分钟</button>
-        <button class="preset-btn" onclick="setTargetDur('3-4',this)">3-4 分钟</button>
-        <button class="preset-btn" onclick="setTargetDur('4-5',this)">4-5 分钟</button>
+    <div class="cfg-group">
+      <div class="cfg-item">
+        <div class="cfg-title">目标发言时长</div>
+        <div class="cfg-seg" id="target-dur-chips">
+          <button class="preset-btn" onclick="setTargetDur('1-2',this)">1-2分</button>
+          <button class="preset-btn" onclick="setTargetDur('2-3',this)">2-3分</button>
+          <button class="preset-btn" onclick="setTargetDur('3-4',this)">3-4分</button>
+          <button class="preset-btn" onclick="setTargetDur('4-5',this)">4-5分</button>
+        </div>
       </div>
-    </div>
 
-    <div class="flex col gap-8">
-      <div class="label">题目准备时间</div>
-      <div class="flex gap-6" style="flex-wrap:wrap;" id="prep-time-chips">
-        <button class="preset-btn" onclick="setPrepTimeChip(0)">不限时</button>
-        <button class="preset-btn" onclick="setPrepTimeChip(15)">15秒</button>
-        <button class="preset-btn" onclick="setPrepTimeChip(30)">30秒</button>
-        <button class="preset-btn" onclick="setPrepTimeChip(60)">1分钟</button>
-        <button class="preset-btn" onclick="setPrepTimeChip(120)">2分钟</button>
+      <div class="cfg-item">
+        <div class="cfg-param-head">
+          <div>
+            <div class="cfg-title">题目准备时间</div>
+            <div class="cfg-desc">0 秒表示不倒计时</div>
+          </div>
+          <label class="cfg-inline-box">
+            <input type="number" id="cfg-prep-time" min="0" max="600" placeholder="30" oninput="updatePrepTimeChips(parseInt(this.value,10))"/>
+            <span class="cfg-inline-unit">秒</span>
+          </label>
+        </div>
+        <div class="cfg-seg" id="prep-time-chips">
+          <button class="preset-btn" onclick="setPrepTimeChip(0)">不限</button>
+          <button class="preset-btn" onclick="setPrepTimeChip(15)">15s</button>
+          <button class="preset-btn" onclick="setPrepTimeChip(30)">30s</button>
+          <button class="preset-btn" onclick="setPrepTimeChip(60)">1分</button>
+          <button class="preset-btn" onclick="setPrepTimeChip(120)">2分</button>
+        </div>
       </div>
-      <div class="flex gap-8" style="align-items:center;">
-        <input type="number" id="cfg-prep-time" min="0" max="600" style="width:92px; padding:9px 10px;" placeholder="秒"/>
-        <span class="muted" style="font-size:12px;">秒（0 = 不倒计时）</span>
-      </div>
-    </div>
 
-    <div class="flex col gap-8">
-      <div class="label">词语串联默认词数</div>
-      <div class="flex gap-6" id="settings-wc-chips">
-        <button class="preset-btn" onclick="setSettingsWC(2)">2个</button>
-        <button class="preset-btn" onclick="setSettingsWC(3)">3个</button>
-        <button class="preset-btn" onclick="setSettingsWC(4)">4个</button>
-        <button class="preset-btn" onclick="setSettingsWC(5)">5个</button>
+      <div class="cfg-item">
+        <div class="cfg-title">词语串联默认词数</div>
+        <div class="cfg-seg" id="settings-wc-chips">
+          <button class="preset-btn" onclick="setSettingsWC(2)">2词</button>
+          <button class="preset-btn" onclick="setSettingsWC(3)">3词</button>
+          <button class="preset-btn" onclick="setSettingsWC(4)">4词</button>
+          <button class="preset-btn" onclick="setSettingsWC(5)">5词</button>
+        </div>
+        <input type="hidden" id="cfg-word-count" value="3"/>
       </div>
-      <input type="hidden" id="cfg-word-count" value="3"/>
-    </div>
 
-    <div class="flex col gap-8">
-      <div class="label">停顿计入时长</div>
-      <div class="flex gap-6" style="flex-wrap:wrap;" id="pause-thresh-chips">
-        <button class="preset-btn" onclick="setPauseThreshChip(500)">0.5秒</button>
-        <button class="preset-btn" onclick="setPauseThreshChip(1000)">1秒</button>
-        <button class="preset-btn" onclick="setPauseThreshChip(1500)">1.5秒</button>
-        <button class="preset-btn" onclick="setPauseThreshChip(2000)">2秒</button>
+      <div class="cfg-item">
+        <div class="cfg-param-head">
+          <div>
+            <div class="cfg-title">思考停顿阈值</div>
+            <div class="cfg-desc">超过此时长计为思考停顿</div>
+          </div>
+          <label class="cfg-inline-box">
+            <input type="number" id="cfg-pause-thresh" min="300" max="5000" step="100" placeholder="1000" oninput="updatePauseThreshChips(parseInt(this.value,10))"/>
+            <span class="cfg-inline-unit">ms</span>
+          </label>
+        </div>
+        <div class="cfg-seg" id="pause-thresh-chips">
+          <button class="preset-btn" onclick="setPauseThreshChip(500)">0.5s</button>
+          <button class="preset-btn" onclick="setPauseThreshChip(1000)">1s</button>
+          <button class="preset-btn" onclick="setPauseThreshChip(1500)">1.5s</button>
+          <button class="preset-btn" onclick="setPauseThreshChip(2000)">2s</button>
+        </div>
       </div>
-      <div class="flex gap-8" style="align-items:center;">
-        <input type="number" id="cfg-pause-thresh" min="300" max="5000" step="100" style="width:92px; padding:9px 10px;" placeholder="毫秒"/>
-        <span class="muted" style="font-size:12px;">毫秒（超过计为思考停顿）</span>
-      </div>
-    </div>
 
-    <div class="flex col gap-8">
-      <div class="label">卡顿扣分阈值</div>
-      <div class="flex gap-6" style="flex-wrap:wrap;" id="pause-penalty-chips">
-        <button class="preset-btn" onclick="setPausePenaltyChip(2000)">2秒</button>
-        <button class="preset-btn" onclick="setPausePenaltyChip(3000)">3秒</button>
-        <button class="preset-btn" onclick="setPausePenaltyChip(4000)">4秒</button>
-        <button class="preset-btn" onclick="setPausePenaltyChip(5000)">5秒</button>
-      </div>
-      <div class="flex gap-8" style="align-items:center;">
-        <input type="number" id="cfg-pause-penalty" min="1000" max="10000" step="500" style="width:92px; padding:9px 10px;" placeholder="毫秒"/>
-        <span class="muted" style="font-size:12px;">毫秒（超过影响流畅度评分）</span>
+      <div class="cfg-item">
+        <div class="cfg-param-head">
+          <div>
+            <div class="cfg-title">卡顿扣分阈值</div>
+            <div class="cfg-desc">超过此时长影响流畅度评分</div>
+          </div>
+          <label class="cfg-inline-box">
+            <input type="number" id="cfg-pause-penalty" min="1000" max="10000" step="500" placeholder="4000" oninput="updatePausePenaltyChips(parseInt(this.value,10))"/>
+            <span class="cfg-inline-unit">ms</span>
+          </label>
+        </div>
+        <div class="cfg-seg" id="pause-penalty-chips">
+          <button class="preset-btn" onclick="setPausePenaltyChip(2000)">2s</button>
+          <button class="preset-btn" onclick="setPausePenaltyChip(3000)">3s</button>
+          <button class="preset-btn" onclick="setPausePenaltyChip(4000)">4s</button>
+          <button class="preset-btn" onclick="setPausePenaltyChip(5000)">5s</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 04 评估输出与数据 -->
-  <div class="card flex col gap-14">
+  <div class="card flex col gap-8">
     <div class="hw-tag">04 · 评估输出与数据</div>
 
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">评分后生成优化版本</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">关闭可加快评分速度</div>
+    <div class="cfg-group">
+      <div class="cfg-toggle-row">
+        <div>
+          <div class="cfg-title">评分后生成优化版本</div>
+          <div class="cfg-desc">关闭可加快评分速度</div>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-enable-optimize" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="optimize-toggle-track"></span>
+        </label>
       </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-enable-optimize" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;" id="optimize-toggle-track"></span>
-      </label>
-    </div>
 
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">评分后显示高分示范</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">85 分水准，按需点击风格生成</div>
+      <div class="cfg-toggle-row">
+        <div>
+          <div class="cfg-title">评分后显示高分示范</div>
+          <div class="cfg-desc">85 分水准，按需点击风格生成</div>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-enable-highscore" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="highscore-toggle-track"></span>
+        </label>
       </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-enable-highscore" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;" id="highscore-toggle-track"></span>
-      </label>
-    </div>
 
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">结构化示范两段式生成</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">先出骨架再口语化展开，质量更高耗时翻倍</div>
+      <div class="cfg-toggle-row">
+        <div>
+          <div class="cfg-title">结构化示范两段式生成</div>
+          <div class="cfg-desc">先出骨架再口语化展开，质量更高耗时翻倍</div>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-interview-twostage" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;" id="twostage-toggle-track"></span>
+        </label>
       </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-interview-twostage" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;" id="twostage-toggle-track"></span>
-      </label>
-    </div>
 
-    <div class="flex" style="align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <div style="font-size:13px;font-weight:600;">过滤短发言测试</div>
-        <div class="muted" style="font-size:11px; margin-top:2px;">少于 5 秒的不写入历史记录</div>
+      <div class="cfg-toggle-row">
+        <div>
+          <div class="cfg-title">过滤短发言测试</div>
+          <div class="cfg-desc">少于 5 秒的不写入历史记录</div>
+        </div>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="cfg-filter-low-scores" style="opacity:0; width:0; height:0;">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:11px;transition:.2s;"></span>
+        </label>
       </div>
-      <label class="toggle-wrap" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-        <input type="checkbox" id="cfg-filter-low-scores" style="opacity:0; width:0; height:0;">
-        <span style="position:absolute;cursor:pointer;inset:0;background:var(--toggle-track);border-radius:13px;transition:.2s;"></span>
-      </label>
     </div>
   </div>
 
   <div class="flex col gap-10">
     <button class="btn btn-gold" onclick="saveSettings()">保存设置</button>
-    <button class="btn btn-ghost" style="color:var(--red);" onclick="confirmClearAll()">清空所有数据</button>
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--divider);font-size:12px;color:var(--muted);">
+    <button class="cfg-danger-btn" onclick="confirmClearAll()">清空所有数据</button>
+    <div class="cfg-footer-bar">
       <span id="settings-version-info" class="mono-num"></span>
-      <div class="flex gap-12">
-        <button id="settings-demo-btn" onclick="toggleDemoMode()" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;padding:2px 4px;">演示模式</button>
-        <button id="settings-update-btn" onclick="forceCheckUpdate()" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:600;cursor:pointer;padding:2px 4px;">检查更新</button>
+      <div class="cfg-footer-actions">
+        <button id="settings-demo-btn" onclick="toggleDemoMode()" style="color:var(--muted);">演示模式</button>
+        <button id="settings-update-btn" onclick="forceCheckUpdate()" style="color:var(--gold);">检查更新</button>
       </div>
     </div>
   </div>
@@ -2409,7 +2501,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 10:54';
+const APP_VERSION = '2026-12-03 12:03';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -2659,7 +2751,7 @@ function pad(n) { return String(n).padStart(2, '0'); }
 
 function computeStreak() {
   const dates = [...new Set(S.history.map(h => h.date))].sort().reverse();
-  if (!dates.length) { S.streak = 0; return; }
+  if (!dates.length) { S.streak = 0; return 0; }
   const td = today();
   let streak = dates[0] === td ? 1 : 0;
   const base = new Date();
@@ -2670,6 +2762,7 @@ function computeStreak() {
     else break;
   }
   S.streak = streak;
+  return streak;
 }
 
 function computeLongestStreak() {
@@ -4353,15 +4446,8 @@ function goSettings() {
 function renderVersionInfo() {
   const el = document.getElementById('settings-version-info');
   if (!el) return;
-  let deployStr = '';
-  if (location.protocol.startsWith('http') && document.lastModified) {
-    const d = new Date(document.lastModified);
-    if (!isNaN(d.getTime())) {
-      const fmt = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      deployStr = `部署 ${fmt}`;
-    }
-  }
-  el.textContent = deployStr ? `${deployStr} · v${APP_VERSION}` : `版本 ${APP_VERSION}`;
+  const shortVer = String(APP_VERSION || '').replace(/^\d{4}-/, '');
+  el.textContent = `v${shortVer}`;
 }
 
 async function forceCheckUpdate() {
@@ -6576,8 +6662,9 @@ function showResult(session, evalText) {
           withReasons.map(([name, d]) => {
             const sNum = Number(d.score);
             const sStr = Number.isFinite(sNum) ? sNum.toFixed(1) : escapeHtml(String(d.score));
-            const isWeak = Number.isFinite(sNum) && (sNum < 6.5 || (sNum === minScore && minScore < maxScore && sNum < 8));
-            return `<div class="diag-dim-row ${isWeak ? 'weak' : ''}"><span class="diag-dim-left">${escapeHtml(name)}<span>${sStr}</span></span><span class="diag-dim-right">${escapeHtml(d.reason)}</span></div>`;
+            const cleanReason = String(d.reason || '').trim().replace(/^[\[【]\s*/, '').replace(/\s*[\]】]$/, '').trim();
+            const isWeak = Number.isFinite(sNum) && sNum === minScore && minScore < maxScore && sNum < 8;
+            return `<div class="diag-dim-row ${isWeak ? 'weak' : ''}"><span class="diag-dim-left">${escapeHtml(name)}<span>${sStr}</span></span><span class="diag-dim-right">${escapeHtml(cleanReason)}</span></div>`;
           }).join('');
         dimReasonsEl.style.display = 'flex';
       } else {
@@ -6695,10 +6782,25 @@ function showResult(session, evalText) {
     const m = evalText.match(new RegExp(`\\*\\*${k}\\*\\*[：:]([\\s\\S]*?)(?=\\*\\*|$)`));
     if (!m) return;
     const rawText = m[1].trim();
-    const formatted = k === '口误标记'
-      ? rawText.split(/[；;\n]/).map(s => s.replace(/^[\s·•\-\*\d]+[.、\s]*/, '').trim()).filter(s => s && s !== '无').map(s => `· ${s}`).join('<br>') || '无'
-      : rawText;
-    sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><p>${formatted}</p></div>`;
+    if (k === '口误标记') {
+      const items = rawText.split(/[；;\n]/)
+        .map(s => s.replace(/^[\s·•\-\*\d]+[.、\s]*/, '').trim())
+        .filter(s => s && s !== '无');
+      if (!items.length) {
+        sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><p style="color:var(--muted);">无明显口误</p></div>`;
+      } else {
+        const slipCards = items.map(item => {
+          const arrowM = item.match(/^(.*?)\s*(?:→|->|=>)\s*(.+)$/);
+          if (arrowM) {
+            return `<div class="diag-slip-item"><div class="diag-slip-quote">${escapeHtml(arrowM[1].trim())}</div><div class="diag-slip-note">${escapeHtml(arrowM[2].trim())}</div></div>`;
+          }
+          return `<div class="diag-slip-item"><div class="diag-slip-note">${escapeHtml(item)}</div></div>`;
+        }).join('');
+        sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><div class="diag-slip-list">${slipCards}</div></div>`;
+      }
+      return;
+    }
+    sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><p>${escapeHtml(rawText).replace(/\n/g, '<br>')}</p></div>`;
   });
 
   // 若已有分项说明则省略高度重复的评分理由，否则保留兜底
@@ -6706,7 +6808,7 @@ function showResult(session, evalText) {
   if (!hasDimReasons) {
     const reasonM = evalText.match(/\*\*评分理由\*\*[：:]([\s\S]*?)(?=\*\*|$)/);
     if (reasonM) {
-      sectHtml += `<div class="eval-sect"><span class="diag-k">评分理由</span><p style="color:var(--muted);">${reasonM[1].trim()}</p></div>`;
+      sectHtml += `<div class="eval-sect"><span class="diag-k">评分理由</span><p style="color:var(--muted);">${escapeHtml(reasonM[1].trim())}</p></div>`;
     }
   }
 
@@ -7735,7 +7837,7 @@ function renderArchiveDims() {
   const minAvg = Math.min(...rows.map(r => r.avg));
   const maxAvg = Math.max(...rows.map(r => r.avg));
   el.innerHTML = rows.map(r => {
-    const isWeak = r.avg < 6.5 || (rows.length >= 2 && r.avg === minAvg && minAvg < maxAvg && r.avg < 8);
+    const isWeak = rows.length >= 2 && r.avg === minAvg && minAvg < maxAvg && r.avg < 8;
     const pct = Math.min(100, Math.max(4, Math.round((r.avg / 10) * 100)));
     return `<div class="arc-dim-row ${isWeak ? 'weak' : ''}">
       <span class="arc-dim-name">${escapeHtml(r.name)}</span>
