@@ -688,7 +688,7 @@ input:focus { outline: none; border-color: var(--gold); }
   margin: auto -20px calc(-24px - env(safe-area-inset-bottom, 0px));
   padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border); background: var(--dock-bg);
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
 }
 @media (min-width: 500px) {
   body {
@@ -746,14 +746,14 @@ input:focus { outline: none; border-color: var(--gold); }
 
 /* ── RESULT LCD DIMENSIONS & TABBED INSPECTOR ── */
 .res-dims-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 18px;
-  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
 }
-.res-dim-cell { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.res-dim-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; }
+.res-dim-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.res-dim-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 11px; }
 .res-dim-name { color: var(--lcd-muted); }
 .res-dim-val { color: var(--lcd-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.res-dim-track { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; }
+.res-dim-track { height: 3px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; }
 .res-dim-fill { height: 100%; background: var(--gold2); border-radius: 2px; }
 .res-topic-line {
   padding: 2px 2px; cursor: pointer;
@@ -768,7 +768,8 @@ input:focus { outline: none; border-color: var(--gold); }
 .res-topic-line #res-labels { display: none; }
 .res-topic-line.open #res-labels { display: block; }
 .res-inspector .eval-merged { background: transparent; border: none; box-shadow: none; padding: 0; border-radius: 0; }
-.res-inspector .eval-sect p { font-size: 13.5px; line-height: 1.7; }
+.res-inspector .eval-sect + .eval-sect { border-top: none; margin-top: 14px; padding-top: 0; }
+.res-inspector .eval-sect p { font-size: 13.5px; line-height: 1.72; color: var(--text); opacity: .9; }
 .res-action-card {
   background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
   border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
@@ -791,7 +792,7 @@ input:focus { outline: none; border-color: var(--gold); }
 }
 .res-inspector {
   background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-  border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px;
+  border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px;
 }
 .res-tabs {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
@@ -831,74 +832,70 @@ input:focus { outline: none; border-color: var(--gold); }
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 
-/* ── DIAGNOSTICS TAB (INSTRUMENT TELEMETRY) ── */
+/* ── DIAGNOSTICS TAB (REFINED MICRO-CRAFT LAYOUT) ── */
+.diag-acoustic-box {
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 12px; overflow: hidden;
+}
 .diag-telemetry {
-  border: 1px solid var(--divider); border-radius: 11px; overflow: hidden;
-  background: var(--tape-bg);
+  padding: 13px 14px 11px;
 }
-.diag-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 1px; background: var(--divider);
+.diag-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px;
 }
-.diag-cell {
-  background: var(--tape-bg); padding: 10px 8px; text-align: center;
-  display: flex; flex-direction: column; gap: 2px;
-}
+.diag-stat { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.diag-lbl { font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
 .diag-val {
-  font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.15;
-  font-variant-numeric: tabular-nums;
+  font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.1;
+  font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 2px;
 }
-.diag-val.warn, .diag-val.bad { color: var(--gold); }
-.diag-lbl { font-size: 10px; color: var(--muted); }
-.diag-sub { font-size: 10px; color: var(--muted-extra); }
-.diag-foot {
-  padding: 8px 12px; border-top: 1px solid var(--divider);
-  font-size: 11px; color: var(--muted); line-height: 1.55;
-  display: flex; flex-direction: column; gap: 2px;
+.diag-val.bad { color: var(--gold); }
+.diag-unit { font-size: 10px; font-weight: 500; color: var(--muted); }
+.diag-meta-line {
+  font-size: 11px; color: var(--muted); line-height: 1.6;
+  display: flex; flex-direction: column; gap: 3px; padding: 0 2px;
 }
 .diag-k {
   font-size: 11px; font-weight: 600; color: var(--muted);
   letter-spacing: .04em; margin-bottom: 6px; display: block;
 }
 .diag-dim-row {
-  display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; line-height: 1.55;
+  display: flex; align-items: baseline; gap: 12px; font-size: 12.5px; line-height: 1.6;
 }
 .diag-dim-left {
-  flex-shrink: 0; min-width: 86px; color: var(--text); font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  flex: 0 0 100px; display: flex; align-items: baseline; justify-content: space-between;
+  color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums;
 }
-.diag-dim-left span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.diag-dim-left span { color: var(--muted); font-weight: 500; font-size: 12px; }
+.diag-dim-row.weak .diag-dim-left,
+.diag-dim-row.weak .diag-dim-left span { color: var(--gold); }
 .diag-dim-right { flex: 1; min-width: 0; color: var(--muted); }
-.rhythm-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  margin-bottom: 6px; gap: 8px;
-}
-.rhythm-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rhythm-screen {
-  background: var(--lcd-bg); border: 1px solid var(--lcd-border);
-  border-radius: 10px; overflow: hidden; padding: 2px;
+  border-top: 1px solid var(--divider);
 }
 .rhythm-transport {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 7px 10px; border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 12px; border-top: 1px solid var(--divider);
 }
 .rhythm-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12);
-  color: var(--lcd-text); border-radius: 7px; padding: 5px 11px;
-  font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background .14s;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--key-dark-bg); border: none; padding: 0;
+  color: var(--key-dark-fg); font-size: 10px; cursor: pointer;
+  transition: transform .1s, opacity .14s; flex-shrink: 0;
 }
-.rhythm-btn:active { background: rgba(255,255,255,0.18); }
+.rhythm-btn:active { transform: scale(.93); opacity: .85; }
 .rhythm-time {
-  font-size: 11px; color: var(--lcd-muted); font-variant-numeric: tabular-nums;
+  font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
 }
 .rhythm-speed {
-  background: none; border: 1px solid rgba(255,255,255,0.12);
-  color: var(--lcd-muted); border-radius: 6px; padding: 4px 8px;
-  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
-  cursor: pointer; min-width: 44px; text-align: center;
+  background: none; border: none; padding: 4px 6px;
+  color: var(--muted); font-size: 11.5px; font-weight: 600;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  min-width: 36px; text-align: right;
 }
-.rhythm-speed.fast { color: var(--lcd-text); border-color: rgba(255,255,255,0.28); }
+.rhythm-speed.fast { color: var(--gold); }
 
 /* ── DEMO TAB SUB-SWITCHER ── */
 .demo-sub-tabs {
@@ -1132,7 +1129,6 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   <div class="hw-dock">
     <button class="hw-dock-btn" onclick="goHistory()">历史</button>
     <button class="hw-dock-btn" onclick="goTopics()">题库</button>
-    <button class="hw-dock-btn" onclick="goMaterials()">素材<span id="h-mat-cnt" class="mono-num" style="margin-left:3px;font-size:11px;color:var(--gold);"></span></button>
     <button class="hw-dock-btn" onclick="goArchive()">档案</button>
   </div>
 </div>
@@ -1313,12 +1309,6 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   <div class="card" id="r-hint" style="line-height:1.8;font-size:13px;color:var(--muted);">
     <div class="label" style="margin-bottom:6px;">思路参考</div>
     <span id="r-hint-text" style="color:var(--text);"></span>
-  </div>
-
-  <!-- 素材本可用参考 -->
-  <div id="ready-materials-card" style="display:none;background:var(--card);border:1px solid var(--card-border);box-shadow:var(--card-shadow);border-radius:var(--r);padding:12px 16px;">
-    <button onclick="var b=document.getElementById('ready-materials-body');var o=b.style.display==='none';b.style.display=o?'block':'none';this.textContent=this.textContent.replace(o?'▶':'▼',o?'▼':'▶');" id="ready-materials-toggle" style="background:none;border:none;color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;padding:0;width:100%;text-align:left;">素材本可用参考 ▶</button>
-    <div id="ready-materials-body" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;color:var(--text);"></div>
   </div>
 
   <!-- 已保存示范 -->
@@ -1521,16 +1511,16 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
     <button id="debug-btn" onclick="toggleDebugPanel()" class="btn btn-ghost btn-sm" style="color:var(--muted);">原始</button>
   </div>
 
-  <!-- 块 1：纯净黑屏 LCD 仪表（仅大数字 + 4 根极简电平条） -->
-  <div class="hw-lcd" style="padding:18px 20px;">
+  <!-- 块 1：紧凑黑屏 LCD 仪表（总分 + 4 根极简电平条） -->
+  <div class="hw-lcd" style="padding:13px 16px;">
     <div class="flex between" style="align-items:center;">
       <div style="min-width:0;flex:1;">
-        <div id="res-meta" class="mono-num" style="font-size:12px;color:var(--lcd-muted);"></div>
-        <div id="res-delta-badge" style="display:none;margin-top:8px;"></div>
+        <div id="res-meta" class="mono-num" style="font-size:11.5px;color:var(--lcd-muted);"></div>
+        <div id="res-delta-badge" style="display:none;margin-top:4px;"></div>
       </div>
-      <div style="display:flex;align-items:baseline;gap:4px;flex-shrink:0;margin-left:12px;">
-        <span class="mono-num" id="res-score" style="font-size:46px;font-weight:700;line-height:1;color:var(--gold2);">—</span>
-        <span class="mono-num" style="font-size:13px;color:var(--lcd-muted);">/10</span>
+      <div style="display:flex;align-items:baseline;gap:3px;flex-shrink:0;margin-left:10px;">
+        <span class="mono-num" id="res-score" style="font-size:34px;font-weight:700;line-height:1;color:var(--gold2);">—</span>
+        <span class="mono-num" style="font-size:12px;color:var(--lcd-muted);">/10</span>
       </div>
     </div>
     <div id="res-dim-scores" class="res-dims-grid" style="display:none;"></div>
@@ -1574,17 +1564,17 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
     </div>
   </div>
 
-  <!-- 块 3：4 Tab 硬件检视面板（案例 / 诊断 / 示范 / 原文） -->
+  <!-- 块 3：4 Tab 硬件检视面板（诊断 / 案例 / 示范 / 原文） -->
   <div class="res-inspector">
     <div class="res-tabs" id="res-tabs">
-      <button class="res-tab-btn active" data-rtab="cases" onclick="switchResTab('cases')">案例</button>
-      <button class="res-tab-btn" data-rtab="diag" onclick="switchResTab('diag')">诊断</button>
+      <button class="res-tab-btn active" data-rtab="diag" onclick="switchResTab('diag')">诊断</button>
+      <button class="res-tab-btn" data-rtab="cases" onclick="switchResTab('cases')">案例</button>
       <button class="res-tab-btn" data-rtab="demo" onclick="switchResTab('demo')">示范</button>
       <button class="res-tab-btn" data-rtab="text" onclick="switchResTab('text')">原文</button>
     </div>
 
     <!-- Tab 1: 可引用案例 -->
-    <div id="res-pane-cases" class="res-pane on">
+    <div id="res-pane-cases" class="res-pane">
       <div id="res-cases" style="display:none;">
         <button onclick="toggleCasesBody()" id="cases-toggle-btn" style="display:none;"></button>
         <div id="res-cases-body"></div>
@@ -1592,27 +1582,26 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <div id="res-cases-empty" class="muted" style="display:none;text-align:center;padding:18px 0;font-size:13px;">本次无推荐案例</div>
     </div>
 
-    <!-- Tab 2: 详细诊断 + 客观数据 + 节奏示波器 -->
-    <div id="res-pane-diag" class="res-pane">
+    <!-- Tab 1: 极简 3 段式诊断（评语短板 → 一体化声学面板 → 精炼底注） -->
+    <div id="res-pane-diag" class="res-pane on">
       <div id="res-detail-body" class="flex col gap-14">
-        <div id="res-metrics"></div>
-        <div id="res-rhythm" style="display:block;">
-          <div class="rhythm-head">
-            <span class="diag-k" style="margin:0;">说话节奏</span>
-            <span id="rhythm-meta" class="rhythm-meta"></span>
-          </div>
-          <div class="rhythm-screen">
-            <canvas id="rhythm-canvas" onclick="seekRhythmCanvas(event)" style="width:100%;height:104px;display:block;cursor:pointer;"></canvas>
-            <div id="rhythm-transport" class="rhythm-transport" style="display:none;">
-              <button id="rhythm-play-btn" class="rhythm-btn" onclick="toggleRhythmPlay()">▶ 回听</button>
-              <span id="rhythm-time" class="rhythm-time">0:00 / 0:00</span>
-              <button id="rhythm-speed-btn" class="rhythm-speed" onclick="cycleRhythmSpeed()">1.0x</button>
-            </div>
-          </div>
-          <div id="rhythm-notes" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5;display:none;"></div>
-        </div>
-        <div id="res-dim-reasons" style="display:none;padding-top:12px;border-top:1px solid var(--divider);" class="flex col gap-6"></div>
+        <div id="res-dim-reasons" style="display:none;" class="flex col gap-6"></div>
         <div id="res-evals" class="flex col gap-10"></div>
+        <div id="res-acoustic-box" class="diag-acoustic-box">
+          <div id="res-metrics"></div>
+          <div id="res-rhythm" style="display:block;">
+            <div class="rhythm-screen">
+              <canvas id="rhythm-canvas" onclick="seekRhythmCanvas(event)" style="width:100%;height:62px;display:block;cursor:pointer;"></canvas>
+              <div id="rhythm-transport" class="rhythm-transport" style="display:none;">
+                <button id="rhythm-play-btn" class="rhythm-btn" onclick="toggleRhythmPlay()" aria-label="播放录音">▶</button>
+                <span id="rhythm-time" class="rhythm-time">0:00 / 0:00</span>
+                <button id="rhythm-speed-btn" class="rhythm-speed" onclick="cycleRhythmSpeed()">1.0x</button>
+              </div>
+            </div>
+            <div id="rhythm-notes" style="font-size:11px;color:var(--muted);padding:6px 12px 8px;line-height:1.5;display:none;"></div>
+          </div>
+        </div>
+        <div id="res-metrics-foot" class="diag-meta-line" style="display:none;"></div>
         <div id="res-compare" style="display:none;"><div id="res-compare-content"></div></div>
         <div id="res-compare-sep" style="display:none;"></div>
         <div id="res-cases-sep" style="display:none;"></div>
@@ -2265,7 +2254,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-02 18:08';
+const APP_VERSION = '2026-12-03 10:12';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -3260,8 +3249,8 @@ function updateRhythmTransportUI(playing, curSec) {
   const spdBtn = document.getElementById('rhythm-speed-btn');
   if (btn) {
     btn.innerHTML = playing
-      ? `<span class="res-dot" style="width:6px;height:6px;"></span>暂停`
-      : `▶ 回听`;
+      ? `<span style="display:inline-flex;gap:2.5px;align-items:center;"><span style="width:2.5px;height:9px;border-radius:1px;background:currentColor;"></span><span style="width:2.5px;height:9px;border-radius:1px;background:currentColor;"></span></span>`
+      : `<span style="margin-left:1.5px;">▶</span>`;
   }
   if (timeEl) {
     const suffix = _rhythmPlayer.isDemo ? ' · 演示' : '';
@@ -3279,7 +3268,7 @@ function drawRhythmWave(progress = 0) {
   if (!canvas || !normEnv || !normEnv.length) return;
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
-  const cssW = Math.max(240, rect.width || 300), cssH = 104;
+  const cssW = Math.max(240, rect.width || 300), cssH = 62;
   if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
@@ -3288,30 +3277,30 @@ function drawRhythmWave(progress = 0) {
   }
   const c = canvas.getContext('2d');
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const w = cssW, h = cssH, padX = 12, padTop = 14, padBot = 22;
-  const pw = w - padX * 2, ph = h - padTop - padBot;
-  const midY = padTop + ph / 2;
+  const w = cssW, h = cssH, padX = 14, padY = 12;
+  const pw = w - padX * 2, ph = h - padY * 2;
+  const midY = h / 2;
 
   const styles = getComputedStyle(document.documentElement);
-  const lcdBg = styles.getPropertyValue('--lcd-bg').trim() || '#111311';
-  const lcdMuted = styles.getPropertyValue('--lcd-muted').trim() || '#808580';
-  const goldColor = styles.getPropertyValue('--gold2').trim() || '#f05032';
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const surfBg = styles.getPropertyValue('--tape-bg').trim() || (isLight ? '#F3F4F0' : '#1b1d1b');
+  const textCol = styles.getPropertyValue('--text').trim() || (isLight ? '#1C1E1C' : '#F2F2EE');
+  const goldColor = styles.getPropertyValue('--gold').trim() || '#E44225';
 
-  c.fillStyle = lcdBg;
+  c.fillStyle = surfBg;
   c.fillRect(0, 0, w, h);
-  c.strokeStyle = 'rgba(255,255,255,0.08)';
-  c.lineWidth = 1;
-  c.beginPath();
-  c.moveTo(padX, midY);
-  c.lineTo(w - padX, midY);
-  c.stroke();
 
   const p = Math.max(0, Math.min(1, progress || 0));
   const playX = padX + p * pw;
   const threshold = 0.03;
-  const barCount = Math.max(36, Math.floor(pw / 4));
+  const barCount = Math.max(48, Math.floor(pw / 4.2));
   const step = Math.max(1, normEnv.length / barCount);
-  const barW = Math.max(1.8, (pw / barCount) - 1.4);
+  const barW = 1.6;
+  const r = 0.8;
+
+  const barPlayed = textCol;
+  const barIdle = isLight ? 'rgba(28, 30, 28, 0.56)' : 'rgba(242, 242, 238, 0.68)';
+  const barUnplayed = isLight ? 'rgba(28, 30, 28, 0.18)' : 'rgba(242, 242, 238, 0.22)';
 
   for (let b = 0; b < barCount; b++) {
     const start = Math.floor(b * step);
@@ -3319,41 +3308,35 @@ function drawRhythmWave(progress = 0) {
     let sum = 0;
     for (let i = start; i < end && i < normEnv.length; i++) sum += normEnv[i];
     const avg = sum / Math.max(1, end - start);
-    const x = padX + (b / barCount) * pw;
+    const x = padX + (b / Math.max(1, barCount - 1)) * (pw - barW);
     if (avg > threshold) {
-      const amp = Math.max(4, Math.min(ph, avg * ph * 0.96));
-      c.fillStyle = p > 0
-        ? (x <= playX ? 'rgba(242, 242, 238, 0.94)' : 'rgba(242, 242, 238, 0.36)')
-        : 'rgba(242, 242, 238, 0.82)';
-      c.fillRect(x, midY - amp / 2, barW, amp);
+      const amp = Math.max(4, Math.min(ph, avg * ph * 0.92));
+      const y = midY - amp / 2;
+      c.fillStyle = p > 0 ? (x <= playX ? barPlayed : barUnplayed) : barIdle;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, y, barW, amp, r);
+      else c.rect(x, y, barW, amp);
+      c.fill();
     } else {
-      c.fillStyle = 'rgba(240, 80, 50, 0.46)';
-      c.fillRect(x, midY - 1.5, barW, 3);
+      c.fillStyle = 'rgba(228, 66, 37, 0.55)';
+      c.beginPath();
+      c.arc(x + barW / 2, midY, 1.1, 0, Math.PI * 2);
+      c.fill();
     }
   }
 
   // Playhead line
   if (p > 0) {
     c.strokeStyle = goldColor;
-    c.lineWidth = 1.5;
+    c.lineWidth = 1.4;
     c.beginPath();
-    c.moveTo(playX, padTop - 4);
-    c.lineTo(playX, h - padBot + 2);
+    c.moveTo(playX, padY - 3);
+    c.lineTo(playX, h - padY + 3);
     c.stroke();
     c.fillStyle = goldColor;
     c.beginPath();
-    c.arc(playX, padTop - 4, 2.5, 0, Math.PI * 2);
+    c.arc(playX, padY - 3, 2.2, 0, Math.PI * 2);
     c.fill();
-  }
-
-  // Time axis ticks
-  c.fillStyle = lcdMuted;
-  c.font = '10px -apple-system, system-ui, sans-serif';
-  const totalSec = Math.max(1, _rhythmPlayer.duration || 60);
-  const tickStep = totalSec > 180 ? 60 : 30;
-  for (let t = 0; t <= totalSec; t += tickStep) {
-    const x = padX + (t / totalSec) * pw;
-    c.fillText(t + 's', Math.min(w - padX - 18, Math.max(padX, x - 6)), h - 6);
   }
 }
 
@@ -6344,11 +6327,15 @@ function showResult(session, evalText) {
     if (dimReasonsEl) {
       const withReasons = dims.filter(([, d]) => d.reason);
       if (withReasons.length) {
+        const numericScores = withReasons.map(([, d]) => Number(d.score)).filter(Number.isFinite);
+        const minScore = numericScores.length ? Math.min(...numericScores) : NaN;
+        const maxScore = numericScores.length ? Math.max(...numericScores) : NaN;
         dimReasonsEl.innerHTML = `<span class="diag-k" style="margin-bottom:2px;">分项说明</span>` +
           withReasons.map(([name, d]) => {
             const sNum = Number(d.score);
             const sStr = Number.isFinite(sNum) ? sNum.toFixed(1) : escapeHtml(String(d.score));
-            return `<div class="diag-dim-row"><span class="diag-dim-left">${escapeHtml(name)}<span>${sStr}</span></span><span class="diag-dim-right">${escapeHtml(d.reason)}</span></div>`;
+            const isWeak = Number.isFinite(sNum) && (sNum < 6.5 || (sNum === minScore && minScore < maxScore && sNum < 8));
+            return `<div class="diag-dim-row ${isWeak ? 'weak' : ''}"><span class="diag-dim-left">${escapeHtml(name)}<span>${sStr}</span></span><span class="diag-dim-right">${escapeHtml(d.reason)}</span></div>`;
           }).join('');
         dimReasonsEl.style.display = 'flex';
       } else {
@@ -6375,82 +6362,80 @@ function showResult(session, evalText) {
        </div>`
     : '';
 
-  // ── 诊断 Tab：顶层 3 列客观数据 + 合并上次对比，底层精简点评（去重） ──
+  // ── 诊断 Tab：一体化声学面板（3×2 同级读数：语速/字数/口头禅 + 卡顿/思考停顿/起伏）+ 精炼底注 ──
   const tm = session.metrics;
   const am = session.audioMetrics;
   const prevSession = findLastSimilarSession(session);
   const metricsEl = document.getElementById('res-metrics');
+  const footEl = document.getElementById('res-metrics-foot');
+  const acousticBox = document.getElementById('res-acoustic-box');
   if (tm && metricsEl) {
-    const fillerClass = tm.totalFillers === 0 ? 'ok' : tm.totalFillers <= 2 ? 'warn' : 'bad';
-    const paceClass = tm.pace >= 180 && tm.pace <= 290 ? 'ok' : tm.pace >= 140 && tm.pace <= 320 ? 'warn' : 'bad';
-    const fillerHint = tm.totalFillers === 0 ? '零口头禅' :
-      Object.entries(tm.fillerCounts).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([w,c])=>`${w}×${c}`).join(' ');
+    const fillerClass = tm.totalFillers >= 4 ? 'bad' : 'ok';
+    const paceClass = (tm.pace < 140 || tm.pace > 320) ? 'bad' : 'ok';
     const penaltySec = (S.pausePenalty || 4000) / 1000;
-    const threshSec = ((S.pauseThresh || 1000) / 1000).toFixed(1).replace(/\.0$/, '');
     const longPauses = am ? (am.pauses || []).filter(p => p >= penaltySec).length : 0;
     const normalPauses = am ? am.pauseCount - longPauses : 0;
-    const amCells = am ? `
-      <div class="diag-cell">
-        <div class="diag-val ${longPauses === 0 ? 'ok' : longPauses <= 1 ? 'warn' : 'bad'}">${longPauses}</div>
-        <div class="diag-lbl">卡顿</div>
-        <div class="diag-sub">≥${penaltySec}秒</div>
-      </div>
-      <div class="diag-cell">
-        <div class="diag-val ok">${normalPauses}</div>
-        <div class="diag-lbl">思考停顿</div>
-        <div class="diag-sub">≥${threshSec}秒</div>
-      </div>
-      <div class="diag-cell">
-        <div class="diag-val ${am.volumeCV >= 0.3 ? 'ok' : 'warn'}">${am.volumeCV}</div>
-        <div class="diag-lbl">音量起伏</div>
-        <div class="diag-sub">${am.volumeCV < 0.25 ? '较单调' : am.volumeCV < 0.5 ? '有起伏' : '丰富'}</div>
-      </div>` : '';
+    const volLabel = am ? (am.volumeCV < 0.25 ? '较平' : am.volumeCV < 0.5 ? '有起伏' : '丰富') : '';
 
-    const footLines = [];
+    const amStats = am ? `
+        <div class="diag-stat">
+          <div class="diag-lbl">卡顿</div>
+          <div class="diag-val ${longPauses >= 2 ? 'bad' : 'ok'}">${longPauses}<span class="diag-unit">次</span></div>
+        </div>
+        <div class="diag-stat">
+          <div class="diag-lbl">思考停顿</div>
+          <div class="diag-val">${normalPauses}<span class="diag-unit">次</span></div>
+        </div>
+        <div class="diag-stat">
+          <div class="diag-lbl">音量起伏</div>
+          <div class="diag-val">${am.volumeCV}<span class="diag-unit">${volLabel}</span></div>
+        </div>` : '';
+
+    metricsEl.innerHTML = `<div class="diag-telemetry">
+      <div class="diag-strip">
+        <div class="diag-stat">
+          <div class="diag-lbl">语速</div>
+          <div class="diag-val ${paceClass}">${tm.pace}<span class="diag-unit">字/分</span></div>
+        </div>
+        <div class="diag-stat">
+          <div class="diag-lbl">字数</div>
+          <div class="diag-val">${tm.chars}<span class="diag-unit">字</span></div>
+        </div>
+        <div class="diag-stat">
+          <div class="diag-lbl">口头禅</div>
+          <div class="diag-val ${fillerClass}">${tm.totalFillers}<span class="diag-unit">次</span></div>
+        </div>
+        ${amStats}
+      </div>
+    </div>`;
+    if (acousticBox) acousticBox.style.display = 'block';
+
+    const detailLines = [];
+    const wordNotes = [];
+    if (tm.totalFillers > 0) {
+      wordNotes.push(`口头禅：${Object.entries(tm.fillerCounts).map(([w,c])=>`${w}×${c}`).join('、')}`);
+    }
+    if (tm.totalRepeats > 0) {
+      wordNotes.push(`重复词：${Object.entries(tm.repeatCounts).map(([w,c])=>`${w}${w}×${c}`).join('、')}`);
+    }
+    if (wordNotes.length) detailLines.push(wordNotes.join(' · '));
     if (prevSession) {
-      const prevFillerRate = prevSession.metrics && prevSession.duration
-        ? (prevSession.metrics.totalFillers / (prevSession.duration / 60)).toFixed(1) : null;
-      const curFillerRate = session.metrics && session.duration
-        ? (session.metrics.totalFillers / (session.duration / 60)).toFixed(1) : null;
       const prevPace = prevSession.metrics?.pace;
       const curPace = session.metrics?.pace;
       const cmpParts = [];
       if (prevPace != null && curPace != null) cmpParts.push(`语速 ${prevPace}→${curPace}`);
-      if (prevFillerRate != null && curFillerRate != null) cmpParts.push(`口头禅 ${prevFillerRate}→${curFillerRate}/分`);
       const prevDur = prevSession.duration || 0, curDur = session.duration || 0;
       cmpParts.push(`时长 ${Math.floor(prevDur/60)}:${String(prevDur%60).padStart(2,'0')}→${Math.floor(curDur/60)}:${String(curDur%60).padStart(2,'0')}`);
-      footLines.push(`对比 ${prevSession.date.slice(5)}：${cmpParts.join(' · ')}`);
+      detailLines.push(`较 ${prevSession.date.slice(5)}：${cmpParts.join(' · ')}`);
     }
-    if (tm.totalFillers > 0) {
-      footLines.push(`口头禅：${Object.entries(tm.fillerCounts).map(([w,c])=>`「${w}」${c}次`).join('、')}`);
+    if (footEl) {
+      footEl.innerHTML = detailLines.map(l => `<div>${escapeHtml(l)}</div>`).join('');
+      footEl.style.display = detailLines.length ? 'flex' : 'none';
     }
-    if (tm.totalRepeats > 0) {
-      footLines.push(`重复词：${Object.entries(tm.repeatCounts).map(([w,c])=>`「${w}${w}」${c}次`).join('、')}`);
-    }
-
-    metricsEl.innerHTML = `<div class="diag-telemetry">
-      <div class="diag-grid">
-        <div class="diag-cell">
-          <div class="diag-val ${paceClass}">${tm.pace}</div>
-          <div class="diag-lbl">字/分钟</div>
-          <div class="diag-sub">${tm.pace < 140 ? '偏慢' : tm.pace > 320 ? '偏快' : tm.pace < 180 ? '略慢' : tm.pace > 290 ? '略快' : '正常'}</div>
-        </div>
-        <div class="diag-cell">
-          <div class="diag-val ${fillerClass}">${tm.totalFillers}</div>
-          <div class="diag-lbl">口头禅</div>
-          <div class="diag-sub">${fillerHint}</div>
-        </div>
-        <div class="diag-cell">
-          <div class="diag-val">${tm.chars}</div>
-          <div class="diag-lbl">有效字数</div>
-          <div class="diag-sub">${tm.sentences} 句</div>
-        </div>
-        ${amCells}
-      </div>
-      ${footLines.length ? `<div class="diag-foot">${footLines.map(l => `<div>${escapeHtml(l)}</div>`).join('')}</div>` : ''}
-    </div>`;
-  } else if (metricsEl) {
-    metricsEl.innerHTML = '';
+  } else {
+    if (metricsEl) metricsEl.innerHTML = '';
+    if (acousticBox) acousticBox.style.display = 'none';
+    if (footEl) { footEl.innerHTML = ''; footEl.style.display = 'none'; }
   }
 
   const slipSect = session.asrType === 'api' ? [{ k: '口误标记' }] : [];
@@ -6474,13 +6459,18 @@ function showResult(session, evalText) {
     sectHtml += `<div class="eval-sect"><span class="diag-k">${k}</span><p>${formatted}</p></div>`;
   });
 
-  const reasonM = evalText.match(/\*\*评分理由\*\*[：:]([\s\S]*?)(?=\*\*|$)/);
-  if (reasonM) {
-    sectHtml += `<div class="eval-sect"><span class="diag-k">评分理由</span><p style="color:var(--muted);">${reasonM[1].trim()}</p></div>`;
+  // 若已有分项说明则省略高度重复的评分理由，否则保留兜底
+  const hasDimReasons = dimReasonsEl && dimReasonsEl.style.display !== 'none';
+  if (!hasDimReasons) {
+    const reasonM = evalText.match(/\*\*评分理由\*\*[：:]([\s\S]*?)(?=\*\*|$)/);
+    if (reasonM) {
+      sectHtml += `<div class="eval-sect"><span class="diag-k">评分理由</span><p style="color:var(--muted);">${reasonM[1].trim()}</p></div>`;
+    }
   }
 
   const cont = document.getElementById('res-evals');
-  cont.innerHTML = sectHtml ? `<div class="eval-merged" style="padding-top:12px;border-top:1px solid var(--divider);">${sectHtml}</div>` : '';
+  const evalTopBorder = hasDimReasons ? 'padding-top:12px;border-top:1px solid var(--divider);' : '';
+  cont.innerHTML = sectHtml ? `<div class="eval-merged" style="${evalTopBorder}">${sectHtml}</div>` : '';
 
   // 论点展开：词汇升级 + 展开对比
   const expSection = document.getElementById('exp-result-section');
@@ -6642,7 +6632,7 @@ function showResult(session, evalText) {
   }
 
   show('s-result');
-  switchResTab(S._resCases.length ? 'cases' : 'diag');
+  switchResTab('diag');
 }
 
 function switchResTab(tab) {
@@ -6702,13 +6692,12 @@ function renderResCases() {
   if (!casesBody || !S._resCases) return;
   const pinned = S._pinnedCases || [];
   casesBody.innerHTML = S._resCases.map((c, idx) => {
-    const saved = isMaterialSaved(c.title);
     const isPinned = pinned.includes(c.title);
     return `<div class="res-case-card">
       <div class="res-case-head">
         <span class="res-case-title">${escapeHtml(c.title)}</span>
         <div class="res-case-ops">
-          <button class="res-case-op ${saved ? 'active' : ''}" onclick="toggleCaseSave(${idx})">${saved ? '已收藏' : '收藏'}</button>
+          <button class="res-case-op" onclick="copyResCase(${idx}, this)">复制</button>
           <button class="res-case-op ${isPinned ? 'active' : ''}" onclick="toggleCasePin(${idx})">${isPinned ? '已提词' : '+ 提词'}</button>
         </div>
       </div>
@@ -6717,13 +6706,35 @@ function renderResCases() {
   }).join('');
 }
 
-function toggleCaseSave(idx) {
+function copyResCase(idx, btn) {
   const item = S._resCases?.[idx];
   if (!item) return;
-  const cur = S.currentSession;
-  const theme = S.topic?.expTheme || cur?.theme || '通用';
-  toggleSaveMaterialItem(item.title, item.desc, theme, cur?.topic || '');
-  renderResCases();
+  const text = item.desc && item.desc !== item.title ? `${item.title}：${item.desc}` : item.raw;
+  const done = () => {
+    if (!btn) return;
+    btn.textContent = '已复制';
+    btn.classList.add('active');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('active'); }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
+  } else {
+    fallbackCopyText(text, done);
+  }
+}
+
+function fallbackCopyText(text, cb) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (cb) cb();
+  } catch(e) {}
 }
 
 function toggleCasePin(idx) {
