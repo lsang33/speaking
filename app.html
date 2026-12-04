@@ -454,12 +454,27 @@ input:focus { outline: none; border-color: var(--gold); }
   display: flex; flex-wrap: wrap; gap: 10px;
   justify-content: center; padding: 4px 0;
 }
-/* big word display on ready screen */
+/* Braun tactile word tiles on ready screen */
 .word-chip-big {
-  display: inline-flex; align-items: center;
-  padding: 14px 24px; border-radius: 28px;
-  border: 2px solid var(--gold); background: var(--gold-bg);
-  font-size: 22px; font-weight: 700; color: var(--gold);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-width: 88px; padding: 12px 16px 13px; border-radius: 13px;
+  border: 1px solid var(--border); background: var(--tape-bg);
+  box-shadow: 0 2px 0 var(--divider);
+  cursor: pointer; transition: transform .08s, box-shadow .08s, border-color .14s;
+}
+.word-chip-big:active { transform: translateY(1px); box-shadow: none; border-color: var(--gold); }
+.word-tile-tag {
+  font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .04em; line-height: 1;
+}
+.word-tile-txt {
+  font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.2;
+}
+.word-ctrl-row {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; align-items: center;
+}
+.prep-lcd-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
 }
 /* rec screen word overlay */
 #rec-words-bar {
@@ -467,10 +482,11 @@ input:focus { outline: none; border-color: var(--gold); }
 }
 /* word count toggle chips */
 .wc-btn {
-  padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--card2); color: var(--muted); font-size: 14px; cursor: pointer; transition: all .15s;
+  padding: 6px 4px; border-radius: 7px; border: none;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .14s; white-space: nowrap;
 }
-.wc-btn.active { background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: var(--key-dark-bg); font-weight: 600; }
+.wc-btn.active { background: var(--key-dark-bg); color: var(--key-dark-fg); box-shadow: 0 1px 2px rgba(0,0,0,0.16); }
 
 /* ── UTILS ── */
 .flex { display: flex; }
@@ -728,12 +744,69 @@ input:focus { outline: none; border-color: var(--gold); }
 .hw-ruler span.mid { height: 7px; background: rgba(255,255,255,0.42); }
 .hw-ruler span.hi { height: 11px; background: var(--gold); }
 .hw-ruler span.lo { height: 4px; }
-.hw-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.hw-main-mod {
-  grid-column: 1 / -1; background: var(--key-bg); border: 1px solid var(--key-border);
-  box-shadow: var(--key-shadow); border-radius: 18px; padding: 20px 18px;
-  display: flex; flex-direction: column; gap: 18px;
+.hw-week-strip {
+  margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.09);
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
 }
+.hw-week-day {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 9.5px; color: var(--lcd-muted); line-height: 1;
+}
+.hw-week-day.today { color: var(--lcd-text); font-weight: 600; }
+.hw-week-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.14);
+}
+.hw-week-day.done .hw-week-dot { background: var(--lcd-text); }
+.hw-week-day.today.done .hw-week-dot {
+  background: var(--gold2); box-shadow: 0 0 6px rgba(240,80,50,0.8);
+}
+.hw-deck { display: flex; flex-direction: column; gap: 12px; }
+.hw-main-mod {
+  background: var(--key-bg); border: 1px solid var(--key-border);
+  box-shadow: var(--key-shadow); border-radius: 18px; padding: 15px 16px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hw-mod-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; color: var(--text);
+}
+.hw-mod-ico {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text); flex-shrink: 0;
+}
+.hw-count-link {
+  background: none; border: none; padding: 2px 0;
+  font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.hw-count-link:active { color: var(--text); }
+.hw-scope-row {
+  display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-right: 16px;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+}
+.hw-scope-row::-webkit-scrollbar { display: none; }
+.hw-scope-pill {
+  padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  background: var(--tape-bg); border: 1px solid var(--divider); color: var(--muted);
+  transition: all .14s;
+}
+.hw-scope-pill.active {
+  background: var(--key-dark-bg); color: var(--key-dark-fg); border-color: transparent;
+}
+.hw-exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hw-exp-pad {
+  background: var(--tape-bg); border: 1px solid var(--divider);
+  border-radius: 12px; padding: 12px 10px; text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  cursor: pointer; transition: transform .08s;
+}
+.hw-exp-pad:active { transform: translateY(1px); }
+.hw-exp-pad-name { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.hw-exp-pad-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .hw-ch-key {
   background: var(--key-bg); border: 1px solid var(--key-border);
   box-shadow: var(--key-shadow); border-radius: 14px; padding: 14px 13px;
@@ -1374,60 +1447,67 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <span id="h-lcd-total" style="text-align:center;">00</span>
       <span id="h-lcd-avg" class="accent" style="text-align:right;">—</span>
     </div>
-    <div class="hw-ruler" aria-hidden="true">
-      <span class="lo"></span><span class="mid"></span><span class="lo"></span><span class="mid"></span>
-      <span class="lo"></span><span class="hi"></span><span class="mid"></span><span class="lo"></span>
-      <span class="mid"></span><span class="lo"></span><span class="hi"></span><span class="mid"></span>
-      <span class="lo"></span><span class="mid"></span><span class="lo"></span><span class="mid"></span>
-      <span class="lo"></span><span class="lo"></span>
-    </div>
+    <div class="hw-week-strip" id="h-lcd-week-strip" aria-label="本周练习打卡"></div>
   </div>
 
-  <!-- 01–04 实体按键控制台 -->
+  <!-- 结构化 / 表达 50/50 均等双模块 -->
   <div class="hw-deck">
     <div class="hw-main-mod">
-      <div class="flex between" style="align-items:flex-start;">
-        <div>
-          <div class="hw-ch-num">01</div>
-          <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em;margin-top:2px;">结构化</div>
+      <div class="flex between" style="align-items:center;">
+        <div class="flex" style="align-items:baseline;gap:9px;">
+          <span class="hw-mod-title">
+            <span class="hw-mod-ico" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                <rect x="1" y="1.5" width="7.5" height="1.8" rx="0.9"/>
+                <rect x="1" y="5.1" width="10" height="1.8" rx="0.9"/>
+                <rect x="1" y="8.7" width="6" height="1.8" rx="0.9" opacity="0.5"/>
+              </svg>
+            </span>
+            <span>结构化</span>
+          </span>
+          <button type="button" class="hw-count-link" onclick="openInterviewBank()"><span id="h-interview-cnt" class="mono-num">195</span> 题 ›</button>
         </div>
-        <button class="hw-rec-btn" onclick="startRandomInterview()" title="随机抽题开练">
+        <button class="hw-rec-btn" onclick="startRandomInterview()" title="随机抽题开练" style="width:42px;height:42px;">
           <span class="hw-rec-dot"></span>
         </button>
       </div>
-      <div class="flex gap-8">
-        <button class="hw-key-dark" onclick="startRandomInterview()" style="flex:1;padding:11px 12px;font-size:14px;font-weight:600;">随机抽题</button>
-        <button class="hw-key" onclick="openInterviewBank()" style="padding:11px 14px;font-size:13px;font-weight:600;color:var(--muted);">题库 <span id="h-interview-cnt" class="mono-num">151</span></button>
-      </div>
+      <div class="hw-scope-row" id="h-iv-scopes"></div>
+      <button id="h-iv-go-btn" class="hw-key-dark" onclick="startRandomInterview()" style="width:100%;padding:11px 12px;font-size:13.5px;font-weight:600;">随机抽题</button>
     </div>
 
-    <button class="hw-ch-key" onclick="startRandomTopic()">
-      <span class="hw-ch-num">02</span>
-      <div>
-        <div class="hw-ch-name">即兴话题</div>
-        <div class="hw-ch-meta" id="h-topic-cnt">146 题</div>
+    <div class="hw-main-mod">
+      <div class="flex between" style="align-items:center;">
+        <span class="hw-mod-title">
+          <span class="hw-mod-ico" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <rect x="1.5" y="4" width="2" height="4" rx="1" opacity="0.55"/>
+              <rect x="5" y="1.5" width="2" height="9" rx="1"/>
+              <rect x="8.5" y="3" width="2" height="6" rx="1" opacity="0.78"/>
+            </svg>
+          </span>
+          <span>表达</span>
+        </span>
+        <button type="button" class="hw-count-link" onclick="openExpressionBank()">全部题库 ›</button>
       </div>
-    </button>
-
-    <button class="hw-ch-key" onclick="goWordReady()">
-      <span class="hw-ch-num">03</span>
-      <div>
-        <div class="hw-ch-name">词语串联</div>
-        <div class="hw-ch-meta" id="h-word-cnt">3 词</div>
+      <div class="hw-exp-grid">
+        <button class="hw-exp-pad" onclick="startRandomTopic()">
+          <div class="hw-exp-pad-name">即兴话题</div>
+          <div class="hw-exp-pad-meta" id="h-topic-cnt">158 题</div>
+        </button>
+        <button class="hw-exp-pad" onclick="goWordReady()">
+          <div class="hw-exp-pad-name">词语串联</div>
+          <div class="hw-exp-pad-meta" id="h-word-cnt">3 词</div>
+        </button>
+        <button class="hw-exp-pad" onclick="goStorySetup()">
+          <div class="hw-exp-pad-name">讲述模式</div>
+          <div class="hw-exp-pad-meta">自由叙事</div>
+        </button>
       </div>
-    </button>
-
-    <button class="hw-ch-key" onclick="goStorySetup()">
-      <span class="hw-ch-num">04</span>
-      <div>
-        <div class="hw-ch-name">讲述模式</div>
-        <div class="hw-ch-meta">自由叙事</div>
-      </div>
-    </button>
+    </div>
   </div>
 
-  <!-- 上次练习磁带条 -->
-  <div class="hw-tape" id="h-last" onclick="goHistory()">
+  <!-- 智能复练 / 上次练习磁带条 -->
+  <div class="hw-tape" id="h-last" onclick="onHomeTapeClick()">
     <div id="h-last-content" style="width:100%;"><div class="muted" style="font-size:12px;">暂无练习记录</div></div>
   </div>
 
@@ -1639,32 +1719,42 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 </div>
 
 <!-- ═══ WORD READY ═══ -->
-<div id="s-word-ready" class="screen flex col gap-16">
+<div id="s-word-ready" class="screen flex col gap-14">
   <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--divider);">
     <button onclick="goHome()" class="btn btn-ghost btn-sm">← 返回</button>
-    <div class="flex gap-6" id="wc-toggle">
-      <button class="wc-btn" onclick="setWordCount(2)">2词</button>
-      <button class="wc-btn" onclick="setWordCount(3)">3词</button>
-      <button class="wc-btn" onclick="setWordCount(4)">4词</button>
-      <button class="wc-btn" onclick="setWordCount(5)">5词</button>
-    </div>
+    <div style="font-size:16px;font-weight:700;">词语串联</div>
     <button onclick="refreshWords()" class="btn btn-ghost btn-sm">换一组</button>
   </div>
 
-  <div class="card flex col gap-12" style="text-align:center; padding:20px 16px;">
-    <div class="hw-tag">03 · 词语串联</div>
-    <div class="word-chips-row" id="wr-words" style="padding: 8px 0;"></div>
-    <div class="muted" style="font-size:12px;">不必按顺序，让词语自然出现在一段完整表达中</div>
+  <div class="word-ctrl-row">
+    <div class="cfg-seg" id="wp-toggle">
+      <button type="button" class="wc-btn active" data-wpack="story" onclick="setWordPack('story')">故事</button>
+      <button type="button" class="wc-btn" data-wpack="comment" onclick="setWordPack('comment')">评述</button>
+      <button type="button" class="wc-btn" data-wpack="cross" onclick="setWordPack('cross')">跨界</button>
+    </div>
+    <div class="cfg-seg" id="wc-toggle">
+      <button type="button" class="wc-btn" onclick="setWordCount(2)">2词</button>
+      <button type="button" class="wc-btn" onclick="setWordCount(3)">3词</button>
+      <button type="button" class="wc-btn" onclick="setWordCount(4)">4词</button>
+      <button type="button" class="wc-btn" onclick="setWordCount(5)">5词</button>
+    </div>
+  </div>
+
+  <div class="card flex col gap-14" style="text-align:center; padding:22px 14px 18px;">
+    <div class="word-chips-row" id="wr-words" style="padding: 4px 0;"></div>
+    <div class="muted" style="font-size:11.5px;line-height:1.5;">不必按顺序，自然串联成篇 · 轻点单词可单独更换</div>
   </div>
 
   <div class="mt-auto flex col gap-10">
-    <div id="word-prep-timer-box" class="hw-lcd" style="display:none; text-align:center; padding:14px 16px;">
-      <div style="font-size:11px; color:var(--lcd-muted); margin-bottom:4px;">准备倒计时</div>
-      <div class="mono-num" style="font-size:52px; font-weight:600; color:var(--gold2); line-height:1;" id="word-prep-num">30</div>
-      <div style="font-size:11px; color:var(--lcd-muted); margin-top:6px;">倒计时结束后自动开始录音</div>
+    <div id="word-prep-timer-box" class="hw-lcd prep-lcd-bar" style="display:none;">
+      <div>
+        <div style="font-size:12px; color:var(--lcd-text); font-weight:600;">准备倒计时</div>
+        <div style="font-size:10.5px; color:var(--lcd-muted); margin-top:2px;">归零后自动开始录音</div>
+      </div>
+      <div class="mono-num" style="font-size:32px; font-weight:700; color:var(--gold2); line-height:1;" id="word-prep-num">30</div>
     </div>
-    <button class="btn btn-gold" id="word-start-btn" onclick="startCountdown()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
-    <button class="btn btn-ghost" id="word-skip-btn" style="display:none; font-size:14px;" onclick="skipPrepTimer()">跳过准备，直接开始</button>
+    <button class="btn btn-gold" id="word-start-btn" onclick="onWordStartClick()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
+    <button class="btn btn-ghost" id="word-skip-btn" style="display:none;" onclick="skipPrepTimer()">跳过准备</button>
   </div>
 </div>
 
@@ -1675,7 +1765,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
       <button onclick="goHome()" class="btn btn-ghost btn-sm">← 返回</button>
       <div>
         <div style="font-size:18px;font-weight:700;line-height:1.1;">讲述模式</div>
-        <div class="hw-tag" style="margin-top:2px;">04 · 自由叙事</div>
+        <div class="hw-tag" style="margin-top:2px;">自由叙事</div>
       </div>
     </div>
   </div>
@@ -1683,7 +1773,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   <div class="card flex col gap-14">
     <div class="flex col gap-8">
       <div class="label">题材</div>
-      <div class="flex gap-8" style="flex-wrap:wrap;" id="story-cat-btns">
+      <div class="cfg-seg" id="story-cat-btns">
         <button class="type-btn active" onclick="setStoryCat('movie',this)">电影</button>
         <button class="type-btn" onclick="setStoryCat('book',this)">书籍</button>
         <button class="type-btn" onclick="setStoryCat('experience',this)">亲身经历</button>
@@ -1707,13 +1797,15 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   </div>
 
   <div class="mt-auto flex col gap-10">
-    <div id="story-prep-timer-box" class="hw-lcd" style="display:none; text-align:center; padding:14px 16px;">
-      <div style="font-size:11px; color:var(--lcd-muted); margin-bottom:4px;">准备倒计时</div>
-      <div class="mono-num" style="font-size:52px; font-weight:600; color:var(--gold2); line-height:1;" id="story-prep-num">30</div>
-      <div style="font-size:11px; color:var(--lcd-muted); margin-top:6px;">倒计时结束后自动开始录音</div>
+    <div id="story-prep-timer-box" class="hw-lcd prep-lcd-bar" style="display:none;">
+      <div>
+        <div style="font-size:12px; color:var(--lcd-text); font-weight:600;">准备倒计时</div>
+        <div style="font-size:10.5px; color:var(--lcd-muted); margin-top:2px;">归零后自动开始录音</div>
+      </div>
+      <div class="mono-num" style="font-size:32px; font-weight:700; color:var(--gold2); line-height:1;" id="story-prep-num">30s</div>
     </div>
-    <button class="btn btn-gold" id="story-start-btn" onclick="startCountdown()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
-    <button class="btn btn-ghost" id="story-skip-btn" style="display:none; font-size:14px;" onclick="skipPrepTimer()">跳过准备，直接开始</button>
+    <button class="btn btn-gold" id="story-start-btn" onclick="onWordStartClick()" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span class="res-dot"></span>开始录音</button>
+    <button class="btn btn-ghost" id="story-skip-btn" style="display:none;" onclick="skipPrepTimer()">跳过准备</button>
   </div>
 </div>
 
@@ -2639,7 +2731,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-03 17:02';
+const APP_VERSION = '2026-12-04 21:22';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -3036,11 +3128,57 @@ function computeWeekCount() {
   return allSessions.filter(s => s.date && s.date >= monStr).length;
 }
 
+let _homeIvScope = '全部';
+const HOME_IV_SCOPES = ['全部', '真题', '综合分析', '计划组织', '应急处突', '人际关系', '自我认知'];
+
+function setHomeIvScope(scope) {
+  _homeIvScope = scope;
+  renderHomeScopes();
+}
+
+function renderHomeScopes() {
+  const row = document.getElementById('h-iv-scopes');
+  if (row) {
+    row.innerHTML = HOME_IV_SCOPES.map(s =>
+      `<button type="button" class="hw-scope-pill${_homeIvScope === s ? ' active' : ''}" onclick="setHomeIvScope('${s}')">${s}</button>`
+    ).join('');
+  }
+  const btn = document.getElementById('h-iv-go-btn');
+  if (btn) btn.textContent = _homeIvScope === '全部' ? '随机抽题' : `随机抽题 · ${_homeIvScope}`;
+}
+
+function renderHomeWeekStrip() {
+  const el = document.getElementById('h-lcd-week-strip');
+  if (!el) return;
+  const localDs = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const now = new Date();
+  const td = localDs(now);
+  const dow = now.getDay(); // 0=Sun..6=Sat
+  const diffToMon = dow === 0 ? 6 : dow - 1;
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+  const practicedDates = new Set(allSessions.map(s => s.date).filter(Boolean));
+  const labels = ['一', '二', '三', '四', '五', '六', '日'];
+  el.innerHTML = labels.map((lbl, i) => {
+    const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+    const ds = localDs(d);
+    const done = practicedDates.has(ds);
+    const isToday = ds === td;
+    return `<div class="hw-week-day${done ? ' done' : ''}${isToday ? ' today' : ''}"><span class="hw-week-dot"></span><span>${lbl}</span></div>`;
+  }).join('');
+}
+
 function startRandomInterview() {
   if (!INTERVIEW_TOPICS.length) return;
+  let basePool = INTERVIEW_TOPICS;
+  if (_homeIvScope === '真题') {
+    basePool = INTERVIEW_TOPICS.filter(t => t.source);
+  } else if (_homeIvScope && _homeIvScope !== '全部') {
+    basePool = INTERVIEW_TOPICS.filter(t => t.subtype === _homeIvScope);
+  }
+  if (!basePool.length) basePool = INTERVIEW_TOPICS;
   const practiced = practicedTopicSet();
-  const unpracticed = INTERVIEW_TOPICS.filter(t => !practiced.has(t.text));
-  const pool = unpracticed.length ? unpracticed : INTERVIEW_TOPICS;
+  const unpracticed = basePool.filter(t => !practiced.has(t.text));
+  const pool = unpracticed.length ? unpracticed : basePool;
   const it = pool[Math.floor(Math.random() * pool.length)];
   S.mode = 'topic';
   S.cueCard = null;
@@ -3052,6 +3190,12 @@ function startRandomInterview() {
 }
 
 function openInterviewBank() {
+  topicsMainTab = 'interview';
+  goTopics();
+}
+
+function openExpressionBank() {
+  topicsMainTab = 'free';
   goTopics();
 }
 
@@ -3407,28 +3551,121 @@ function goHome() {
   if (wEl) wEl.textContent = pad(weekCount);
   if (tEl) tEl.textContent = pad(total);
   if (aEl) aEl.textContent = avg;
+  renderHomeWeekStrip();
+  renderHomeScopes();
 
   const icEl = document.getElementById('h-interview-cnt');
   const tcEl = document.getElementById('h-topic-cnt');
+  const ebEl = document.getElementById('h-exp-bank-cnt');
   const wcEl = document.getElementById('h-word-cnt');
   const mcEl = document.getElementById('h-mat-cnt');
+  const expTopicCnt = allTopics().filter(t => !isStructuredTheme(t.theme)).length;
   if (icEl) icEl.textContent = INTERVIEW_TOPICS.length;
-  if (tcEl) tcEl.textContent = `${allTopics().filter(t => t.theme !== '结构化面试').length} 题`;
+  if (tcEl) tcEl.textContent = `${expTopicCnt} 题`;
+  if (ebEl) ebEl.textContent = expTopicCnt;
   if (wcEl) wcEl.textContent = `${S.wordCount || 3} 词`;
   const matCount = loadMaterials().length;
   if (mcEl) mcEl.textContent = matCount > 0 ? matCount : '';
 
-  // 上次练习磁带条
+  // 智能复练 / 上次练习磁带条
+  const review = findReviewCandidate();
+  S._homeReviewId = review ? review.session.id : null;
   const last = allSessions[0];
-  document.getElementById('h-last-content').innerHTML = last ? `
-    <div style="display:flex;align-items:center;gap:10px;width:100%;">
-      <span class="mono-num" style="font-size:15px;font-weight:700;color:var(--gold);flex-shrink:0;">${last.score || '—'}</span>
-      <span style="font-size:13px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(last.topic || '')}</span>
-      <span class="mono-num" style="font-size:11px;color:var(--muted);flex-shrink:0;">${(last.date || '').slice(5)}</span>
-    </div>
-  ` : '<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);"><span>暂无练习记录</span><span class="mono-num">READY</span></div>';
+  if (review) {
+    const h = review.session;
+    const title = h.words && h.words.length ? `词语串联：${h.words.join('、')}` : (h.topic || '');
+    document.getElementById('h-last-content').innerHTML = `
+      <div style="display:flex;align-items:center;gap:9px;width:100%;">
+        <span style="font-size:11px;font-weight:700;color:var(--gold);flex-shrink:0;">复练</span>
+        <span class="mono-num" style="font-size:13.5px;font-weight:700;color:var(--muted);flex-shrink:0;">${escapeHtml(String(h.score))}</span>
+        <span style="font-size:13px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(title)}</span>
+        <span class="mono-num" style="font-size:11px;color:var(--muted);flex-shrink:0;">${review.daysAgo}天前 ›</span>
+      </div>`;
+  } else {
+    document.getElementById('h-last-content').innerHTML = last ? `
+      <div style="display:flex;align-items:center;gap:10px;width:100%;">
+        <span class="mono-num" style="font-size:15px;font-weight:700;color:var(--gold);flex-shrink:0;">${last.score || '—'}</span>
+        <span style="font-size:13px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(last.topic || '')}</span>
+        <span class="mono-num" style="font-size:11px;color:var(--muted);flex-shrink:0;">${(last.date || '').slice(5)}</span>
+      </div>
+    ` : '<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);"><span>暂无练习记录</span><span class="mono-num">READY</span></div>';
+  }
 
   show('s-home');
+}
+
+function findReviewCandidate() {
+  if (!allSessions || !allSessions.length) return null;
+  const nowDay = new Date();
+  nowDay.setHours(0, 0, 0, 0);
+  const latestByKey = new Map();
+  for (const s of allSessions) {
+    if (!s || (s.mode !== 'topic' && s.mode !== 'word')) continue;
+    const key = s.mode === 'word' && s.words?.length
+      ? 'w:' + s.words.join(',')
+      : (s.topic || '').trim();
+    if (!key || latestByKey.has(key)) continue;
+    latestByKey.set(key, s);
+  }
+  const cands = [];
+  for (const s of latestByKey.values()) {
+    const sc = parseFloat(s.score);
+    if (isNaN(sc) || sc >= 7.5 || !s.date) continue;
+    const d = new Date(s.date + 'T00:00:00');
+    if (isNaN(d.getTime())) continue;
+    const daysAgo = Math.floor((nowDay - d) / 86400000);
+    if (daysAgo < 3) continue;
+    cands.push({ session: s, score: sc, daysAgo });
+  }
+  if (!cands.length) return null;
+  cands.sort((a, b) => a.score - b.score || b.daysAgo - a.daysAgo);
+  return cands[0];
+}
+
+function onHomeTapeClick() {
+  if (S._homeReviewId) {
+    startReviewSession(S._homeReviewId);
+  } else {
+    goHistory();
+  }
+}
+
+function startReviewSession(id) {
+  const h = allSessions.find(s => s.id === id);
+  if (!h) { goHistory(); return; }
+  const nowDay = new Date(); nowDay.setHours(0, 0, 0, 0);
+  const d = h.date ? new Date(h.date + 'T00:00:00') : null;
+  const daysAgo = d && !isNaN(d.getTime()) ? Math.max(1, Math.floor((nowDay - d) / 86400000)) : 0;
+  const prevInfo = {
+    score: h.score,
+    date: h.date,
+    transcript: h.transcript || '',
+    evaluation: h.evaluation || '',
+    isReview: true,
+  };
+  if (h.mode === 'word' && h.words?.length) {
+    S.mode = 'word';
+    S.cueCard = null;
+    S.lastFeedback = '';
+    S.retryCount = 0;
+    S.words = [...h.words];
+    _wordSlotsUsed = [];
+    S.prevAttempt = prevInfo;
+    renderWordReady();
+    updateWCToggle();
+    show('s-word-ready');
+    startWordPrepTimer();
+    return;
+  }
+  S.mode = 'topic';
+  S.topic = { text: h.topic, theme: h.theme || '结构化面试', d: 2 };
+  goReady();
+  S.prevAttempt = prevInfo;
+  const reasonEl = document.getElementById('r-topic-reason');
+  if (reasonEl) {
+    reasonEl.textContent = `复练 · 上次 ${h.score} 分（${daysAgo ? `${daysAgo} 天前` : (h.date || '').slice(5)}）`;
+    reasonEl.style.display = 'block';
+  }
 }
 
 function isStructuredTheme(theme) {
@@ -5014,14 +5251,66 @@ async function callLLM(prompt, maxTokens = 800, useThinkModel = false, disableTh
    WORD BANK
 ═══════════════════════════════════════ */
 
+let _wordPack = 'story'; // 'story' | 'comment' | 'cross'
+let _wordSlotsUsed = [];
+const WORD_SLOT_LABELS = { scene: '画面', action: '动作', value: '立意', society: '议题' };
+const WORD_PACK_SCHEMAS = {
+  story:   { 2: ['scene', 'value'],   3: ['scene', 'action', 'value'],   4: ['scene', 'action', 'value', 'scene'],   5: ['scene', 'action', 'value', 'scene', 'action'] },
+  comment: { 2: ['society', 'value'], 3: ['society', 'action', 'value'], 4: ['society', 'action', 'value', 'society'], 5: ['society', 'action', 'value', 'society', 'scene'] },
+  cross:   { 2: ['scene', 'society'], 3: ['scene', 'society', 'value'],  4: ['scene', 'society', 'action', 'value'],  5: ['scene', 'society', 'action', 'value', 'scene'] },
+};
+
 function drawWords(n) {
+  const count = Math.min(5, Math.max(2, n || 3));
+  if (typeof WORD_SLOTS !== 'undefined') {
+    const schema = (WORD_PACK_SCHEMAS[_wordPack] || WORD_PACK_SCHEMAS.story)[count] || ['scene', 'action', 'value'];
+    const used = new Set();
+    const picked = [];
+    _wordSlotsUsed = [];
+    for (const slot of schema) {
+      const src = (WORD_SLOTS[slot] || WORD_BANK).filter(w => !used.has(w));
+      const pool = src.length ? src : WORD_BANK.filter(w => !used.has(w));
+      if (!pool.length) break;
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      used.add(w);
+      picked.push(w);
+      _wordSlotsUsed.push(slot);
+    }
+    return picked;
+  }
   const pool = [...WORD_BANK];
   const picked = [];
-  for (let i = 0; i < n && pool.length; i++) {
+  _wordSlotsUsed = [];
+  for (let i = 0; i < count && pool.length; i++) {
     const idx = Math.floor(Math.random() * pool.length);
     picked.push(pool.splice(idx, 1)[0]);
   }
   return picked;
+}
+
+function setWordPack(pack) {
+  _wordPack = pack;
+  S.words = drawWords(S.wordCount);
+  renderWordReady();
+  updateWCToggle();
+  startWordPrepTimer();
+}
+
+function rerollSingleWord(idx) {
+  if (!S.words || idx < 0 || idx >= S.words.length) return;
+  const slot = _wordSlotsUsed[idx];
+  const used = new Set(S.words);
+  const src = (typeof WORD_SLOTS !== 'undefined' && slot && WORD_SLOTS[slot]) ? WORD_SLOTS[slot] : WORD_BANK;
+  const pool = src.filter(w => !used.has(w));
+  const fallback = pool.length ? pool : WORD_BANK.filter(w => !used.has(w));
+  if (!fallback.length) return;
+  S.words[idx] = fallback[Math.floor(Math.random() * fallback.length)];
+  renderWordReady();
+}
+
+function onWordStartClick() {
+  if (S.prepTimerRef) skipPrepTimer();
+  else startCountdown();
 }
 
 function goWordReady() {
@@ -5056,13 +5345,20 @@ function updateWCToggle() {
   document.querySelectorAll('#wc-toggle .wc-btn').forEach((btn, i) => {
     btn.classList.toggle('active', (i + 2) === S.wordCount);
   });
+  document.querySelectorAll('#wp-toggle .wc-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.wpack === _wordPack);
+  });
 }
 
 function renderWordReady() {
   const container = document.getElementById('wr-words');
-  container.innerHTML = S.words.map(w =>
-    `<div class="word-chip-big">${w}</div>`
-  ).join('');
+  container.innerHTML = S.words.map((w, i) => {
+    const slotTag = WORD_SLOT_LABELS[_wordSlotsUsed[i]] || '';
+    return `<button type="button" class="word-chip-big" onclick="rerollSingleWord(${i})" title="点击更换这个词">
+      ${slotTag ? `<span class="word-tile-tag">${slotTag}</span>` : ''}
+      <span class="word-tile-txt">${escapeHtml(w)}</span>
+    </button>`;
+  }).join('');
 }
 
 function goStorySetup() {
@@ -5095,20 +5391,20 @@ function startStoryPrepTimer() {
 
   if (total <= 0) {
     box.style.display = 'none';
-    skipBtn.style.display = 'none';
-    startBtn.textContent = '准备好了，开始录音';
+    if (skipBtn) skipBtn.style.display = 'none';
+    startBtn.innerHTML = '<span class="res-dot"></span>开始录音';
     return;
   }
 
   let remaining = total;
-  numEl.textContent = remaining;
-  box.style.display = 'block';
-  skipBtn.style.display = 'block';
-  startBtn.textContent = '现在开始录音';
+  numEl.textContent = `${remaining}s`;
+  box.style.display = 'flex';
+  if (skipBtn) skipBtn.style.display = 'none';
+  startBtn.innerHTML = '<span class="res-dot"></span>跳过准备，开始录音';
 
   S.prepTimerRef = setInterval(() => {
     remaining--;
-    numEl.textContent = remaining;
+    numEl.textContent = `${Math.max(0, remaining)}s`;
     if (remaining <= 0) {
       cancelPrepTimer();
       startCountdown();
@@ -5126,20 +5422,20 @@ function startWordPrepTimer() {
 
   if (total <= 0) {
     box.style.display = 'none';
-    skipBtn.style.display = 'none';
-    startBtn.textContent = '准备好了，开始录音';
+    if (skipBtn) skipBtn.style.display = 'none';
+    startBtn.innerHTML = '<span class="res-dot"></span>开始录音';
     return;
   }
 
   let remaining = total;
-  numEl.textContent = remaining;
-  box.style.display = 'block';
-  skipBtn.style.display = 'block';
-  startBtn.textContent = '现在开始录音';
+  numEl.textContent = `${remaining}s`;
+  box.style.display = 'flex';
+  if (skipBtn) skipBtn.style.display = 'none';
+  startBtn.innerHTML = '<span class="res-dot"></span>跳过准备，开始录音';
 
   S.prepTimerRef = setInterval(() => {
     remaining--;
-    numEl.textContent = remaining;
+    numEl.textContent = `${Math.max(0, remaining)}s`;
     if (remaining <= 0) {
       cancelPrepTimer();
       startCountdown();
@@ -7294,6 +7590,11 @@ function renderCoachingStyleBar() {
 
 function selectCoachingStyle(style) {
   if (_coachLoading) return;
+  if (_coachPrac.audio) {
+    try { _coachPrac.audio.pause(); } catch {}
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+  }
   _coachStyle = style;
   renderCoachingStyleBar();
   renderCoachingBody();
@@ -7462,28 +7763,33 @@ function renderCoachingBody() {
     return;
   }
 
+  const playSvg = '<svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M1 0.8L8.2 5L1 9.2V0.8Z"/></svg>';
+  const pauseSvg = '<svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="2.5" height="8" rx="0.8"/><rect x="5.5" y="1" width="2.5" height="8" rx="0.8"/></svg>';
+
   const cutsHtml = parsed.blocks.map((b, idx) => {
-    const isRec = _coachPrac.activeIdx === idx;
-    const clip = _coachPrac.clips[idx];
-    const isPlay = _coachPrac.playingIdx === idx;
+    const clipKey = `${_coachStyle}_${idx}`;
+    const isRec = _coachPrac.activeIdx === clipKey;
+    const clip = _coachPrac.clips[clipKey];
+    const isPlay = _coachPrac.playingIdx === clipKey;
     const charCnt = (b.rewrite || '').replace(/\s+/g, '').length;
     let pracHtml = '';
     if (isRec) {
       pracHtml = `
-        <button type="button" class="coach-prac-btn active" onclick="toggleCoachPracticeRec(${idx})">
-          <span class="coach-prac-dot"></span>停止 <span id="coach-rec-sec-${idx}" class="mono-num">0:${pad(_coachPrac.sec)}</span>
+        <button type="button" class="coach-prac-btn active" onclick="toggleCoachPracticeRec('${clipKey}')">
+          <span class="coach-prac-dot"></span>停止 <span id="coach-rec-sec-${clipKey}" class="mono-num">0:${pad(_coachPrac.sec)}</span>
         </button>
         <span class="coach-prac-hint">录音中</span>`;
     } else if (clip) {
       pracHtml = `
         <div class="flex gap-6" style="align-items:center;">
-          <button type="button" class="coach-prac-btn active" onclick="playCoachPracticeAudio(${idx})">${isPlay ? '⏸ 播放中' : `▶ 回听 0:${pad(clip.sec)}`}</button>
-          <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})">重录</button>
+          <button type="button" class="coach-prac-btn active" onclick="playCoachPracticeAudio('${clipKey}')">${isPlay ? `${pauseSvg} 暂停` : `${playSvg} 回听 0:${pad(clip.sec)}`}</button>
+          <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec('${clipKey}')">重录</button>
+          <button type="button" class="coach-prac-btn" style="color:var(--muted);" onclick="deleteCoachPracticeAudio('${clipKey}')">删除</button>
         </div>
-        <span class="coach-prac-hint">本地回听</span>`;
+        <span class="coach-prac-hint">${charCnt ? `${charCnt} 字` : ''}</span>`;
     } else {
       pracHtml = `
-        <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec(${idx})"><span class="coach-idle-dot"></span>试说这句</button>
+        <button type="button" class="coach-prac-btn" onclick="toggleCoachPracticeRec('${clipKey}')"><span class="coach-idle-dot"></span>试说这句</button>
         <span class="coach-prac-hint">${charCnt ? `${charCnt} 字` : ''}</span>`;
     }
 
@@ -7598,7 +7904,7 @@ async function generateCoaching(force = false) {
   }
 }
 
-async function toggleCoachPracticeRec(idx) {
+async function toggleCoachPracticeRec(clipKey) {
   // 停止正在播放的回听
   if (_coachPrac.audio) {
     try { _coachPrac.audio.pause(); } catch {}
@@ -7607,14 +7913,14 @@ async function toggleCoachPracticeRec(idx) {
   }
 
   // 如果正在录这一条，则停止并保存本地临时回听
-  if (_coachPrac.activeIdx === idx) {
+  if (_coachPrac.activeIdx === clipKey) {
     if (_coachPrac.timer) { clearInterval(_coachPrac.timer); _coachPrac.timer = null; }
     if (_coachPrac.recorder && _coachPrac.recorder.state !== 'inactive') {
       _coachPrac.recorder.stop();
     } else {
       // 演示模式或降级计时模式
       const sec = Math.max(2, _coachPrac.sec);
-      _coachPrac.clips[idx] = { url: '', sec, isSim: true };
+      _coachPrac.clips[clipKey] = { url: '', sec, isSim: true };
       _coachPrac.activeIdx = null;
       renderCoachingBody();
     }
@@ -7633,7 +7939,7 @@ async function toggleCoachPracticeRec(idx) {
     }
   }
 
-  _coachPrac.activeIdx = idx;
+  _coachPrac.activeIdx = clipKey;
   _coachPrac.sec = 0;
   _coachPrac.chunks = [];
 
@@ -7649,8 +7955,8 @@ async function toggleCoachPracticeRec(idx) {
     rec.ondataavailable = e => { if (e.data && e.data.size > 0) _coachPrac.chunks.push(e.data); };
     rec.onstop = () => {
       const blob = new Blob(_coachPrac.chunks, { type: rec.mimeType || 'audio/webm' });
-      if (_coachPrac.clips[idx]?.url) URL.revokeObjectURL(_coachPrac.clips[idx].url);
-      _coachPrac.clips[idx] = { url: URL.createObjectURL(blob), sec: Math.max(1, _coachPrac.sec) };
+      if (_coachPrac.clips[clipKey]?.url) URL.revokeObjectURL(_coachPrac.clips[clipKey].url);
+      _coachPrac.clips[clipKey] = { url: URL.createObjectURL(blob), sec: Math.max(1, _coachPrac.sec) };
       if (_coachPrac.stream) {
         _coachPrac.stream.getTracks().forEach(t => t.stop());
         _coachPrac.stream = null;
@@ -7673,16 +7979,28 @@ async function toggleCoachPracticeRec(idx) {
   renderCoachingBody();
   _coachPrac.timer = setInterval(() => {
     _coachPrac.sec++;
-    const el = document.getElementById(`coach-rec-sec-${idx}`);
+    const el = document.getElementById(`coach-rec-sec-${clipKey}`);
     if (el) el.textContent = `0:${pad(_coachPrac.sec)}`;
-    if (_coachPrac.sec >= 45) toggleCoachPracticeRec(idx);
+    if (_coachPrac.sec >= 45) toggleCoachPracticeRec(clipKey);
   }, 1000);
 }
 
-function playCoachPracticeAudio(idx) {
-  const clip = _coachPrac.clips[idx];
+function deleteCoachPracticeAudio(clipKey) {
+  if (_coachPrac.playingIdx === clipKey && _coachPrac.audio) {
+    try { _coachPrac.audio.pause(); } catch {}
+    _coachPrac.audio = null;
+    _coachPrac.playingIdx = null;
+  }
+  const clip = _coachPrac.clips[clipKey];
+  if (clip && clip.url) URL.revokeObjectURL(clip.url);
+  delete _coachPrac.clips[clipKey];
+  renderCoachingBody();
+}
+
+function playCoachPracticeAudio(clipKey) {
+  const clip = _coachPrac.clips[clipKey];
   if (!clip) return;
-  if (_coachPrac.playingIdx === idx && _coachPrac.audio) {
+  if (_coachPrac.playingIdx === clipKey && _coachPrac.audio) {
     _coachPrac.audio.pause();
     _coachPrac.audio = null;
     _coachPrac.playingIdx = null;
@@ -7694,10 +8012,10 @@ function playCoachPracticeAudio(idx) {
     _coachPrac.audio = null;
   }
   if (clip.isSim || !clip.url) {
-    _coachPrac.playingIdx = idx;
+    _coachPrac.playingIdx = clipKey;
     renderCoachingBody();
     setTimeout(() => {
-      if (_coachPrac.playingIdx === idx) {
+      if (_coachPrac.playingIdx === clipKey) {
         _coachPrac.playingIdx = null;
         renderCoachingBody();
       }
@@ -7706,7 +8024,7 @@ function playCoachPracticeAudio(idx) {
   }
   const a = new Audio(clip.url);
   _coachPrac.audio = a;
-  _coachPrac.playingIdx = idx;
+  _coachPrac.playingIdx = clipKey;
   a.onended = () => {
     _coachPrac.audio = null;
     _coachPrac.playingIdx = null;
