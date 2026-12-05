@@ -1518,23 +1518,24 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   display: flex; flex-direction: column; gap: 0;
 }
 .study-skel-row {
-  display: flex; align-items: baseline; gap: 7px;
-  padding: 5.5px 0; border-top: 1px solid var(--divider);
-  font-size: 13.5px; line-height: 1.48; color: var(--text);
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6.5px 0; border-top: 1px solid var(--divider);
 }
 .study-skel-row:first-child { padding-top: 2px; border-top: none; }
 .study-skel-row:last-child { padding-bottom: 0; }
 .study-skel-num {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10px; font-weight: 600; color: var(--muted);
-  flex-shrink: 0; width: 15px; opacity: .7;
+  flex-shrink: 0; width: 16px; opacity: .65; line-height: 1.8;
 }
-.study-skel-body { flex: 1; min-width: 0; }
+.study-skel-body {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+}
 .study-skel-tag {
-  font-weight: 700; color: var(--text); margin-right: 4px;
+  font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35;
 }
-.study-skel-sep {
-  color: var(--muted); margin-right: 4px; opacity: .6;
+.study-skel-desc {
+  font-size: 12px; color: var(--muted); line-height: 1.42; letter-spacing: -.01em;
 }
 .study-demo-prose {
   font-size: 15px; line-height: 1.88; color: var(--text);
@@ -3021,7 +3022,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-05 16:51';
+const APP_VERSION = '2026-12-05 17:12';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -11076,7 +11077,7 @@ function renderStudyDetail(opts = {}) {
         <div style="font-size:16px;font-weight:700;line-height:1.45;">${escapeHtml(art.title)}</div>
         ${art.skeleton?.length ? `
           <div class="study-skel-list" style="margin-top:4px;">
-            ${art.skeleton.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span class="study-skel-sep">·</span><span>${escapeHtml(s.text)}</span></div></div>`).join('')}
+            ${art.skeleton.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><div class="study-skel-tag">${escapeHtml(s.tag)}</div><div class="study-skel-desc">${escapeHtml(s.text)}</div></div></div>`).join('')}
           </div>
         ` : `
           <button id="study-art-extract-btn" class="btn btn-ghost btn-sm" style="align-self:flex-start;" onclick="extractArticleSkeleton('${art.id}')">AI 拆出提词骨架</button>
@@ -11259,7 +11260,7 @@ function renderStudyDetail(opts = {}) {
           <span class="muted" style="font-size:11px;">遮住正文时保留作提词</span>
         </div>
         <div class="study-skel-list">
-          ${baseSkel.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span class="study-skel-sep">·</span><span>${escapeHtml(s.text)}</span></div></div>`).join('')}
+          ${baseSkel.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><div class="study-skel-tag">${escapeHtml(s.tag)}</div><div class="study-skel-desc">${escapeHtml(s.text)}</div></div></div>`).join('')}
         </div>
       </div>
     ` : ''}
