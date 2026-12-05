@@ -827,9 +827,9 @@ input:focus { outline: none; border-color: var(--gold); }
 }
 .hw-dock {
   margin: auto -20px calc(-24px - env(safe-area-inset-bottom, 0px));
-  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border); background: var(--dock-bg);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
 }
 @media (min-width: 500px) {
   body {
@@ -1374,6 +1374,154 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 }
 .demo-dock-btn:active { background: rgba(255,255,255,0.2); }
 .demo-dock-btn.exit { color: var(--gold2); background: rgba(240,80,50,0.16); }
+
+/* ── STUDY MODE ── */
+.bank-p0-pill {
+  font-size: 10px; font-weight: 700; letter-spacing: .04em;
+  color: var(--gold2); background: var(--gold-bg);
+  border: 1px solid var(--gold-border2); border-radius: 5px;
+  padding: 1px 6px; line-height: 1.4;
+}
+.study-prog-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.study-prog-track {
+  height: 5px; border-radius: 99px; background: var(--card2); overflow: hidden;
+}
+.study-prog-fill {
+  height: 100%; border-radius: 99px; background: var(--gold);
+  transition: width .25s ease;
+}
+.study-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 11px; padding: 3px;
+}
+.study-tab-btn {
+  background: none; border: none; border-radius: 8px; padding: 8px 4px;
+  font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.study-tab-btn.active {
+  background: var(--card); color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.study-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 7px;
+  transition: border-color .12s;
+}
+.study-item:active { background: var(--card2); }
+.study-item.mastered { opacity: .72; }
+.study-item-title {
+  font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--text);
+}
+.study-item-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--muted);
+}
+.study-dot-done {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #2f9e44; flex-shrink: 0;
+}
+.study-card-block {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.study-block-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.study-block-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  color: var(--muted); text-transform: uppercase;
+}
+.study-skel-list {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.study-skel-row {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 13.5px; line-height: 1.55; color: var(--text);
+}
+.study-skel-tag {
+  font-size: 11.5px; font-weight: 700; color: var(--text);
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1px 7px; flex-shrink: 0; white-space: nowrap;
+}
+.study-case-box {
+  background: var(--tape-bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--gold); border-radius: 10px;
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;
+}
+.study-demo-prose {
+  font-size: 15px; line-height: 1.85; color: var(--text);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.study-demo-prose p { margin: 0; }
+.study-hl {
+  background: var(--gold-bg);
+  border-bottom: 1.5px solid var(--gold2);
+  padding: 1px 2px; border-radius: 3px;
+}
+.study-style-seg {
+  display: inline-flex; gap: 2px; background: var(--card2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 2px;
+}
+.study-style-btn {
+  background: none; border: none; border-radius: 6px;
+  padding: 4px 8px; font-size: 11.5px; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+}
+.study-style-btn.active {
+  background: var(--card); color: var(--text);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.study-mask-banner {
+  background: var(--tape-bg); border: 1px dashed var(--border-light);
+  border-radius: 12px; padding: 18px 14px; text-align: center;
+  font-size: 13px; color: var(--muted); line-height: 1.6;
+}
+.study-retell-bar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.study-rec-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.study-rec-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border); background: var(--key-bg); color: var(--text);
+}
+.study-rec-btn.primary {
+  background: var(--text); color: var(--bg); border-color: var(--text); flex: 1;
+}
+.study-rec-btn.recording {
+  background: var(--gold); color: var(--on-accent); border-color: var(--gold); flex: 1;
+}
+.study-master-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--key-bg); color: var(--muted); cursor: pointer;
+}
+.study-master-btn.on {
+  background: rgba(47,158,68,0.12); color: #2b8a3e; border-color: rgba(47,158,68,0.35);
+}
+.study-variant-link {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--tape-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 14px; cursor: pointer;
+  font-size: 13px; color: var(--text);
+}
+.study-variant-link:active { background: var(--card2); }
+.study-tag-chip {
+  font-size: 11px; color: var(--muted); background: var(--card2);
+  border-radius: 5px; padding: 2px 7px; border: none; cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -1513,6 +1661,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 
   <!-- 底部硬件导航条 -->
   <div class="hw-dock">
+    <button class="hw-dock-btn" onclick="goStudy()">学习</button>
     <button class="hw-dock-btn" onclick="goHistory()">历史</button>
     <button class="hw-dock-btn" onclick="goTopics()">题库</button>
     <button class="hw-dock-btn" onclick="goArchive()">档案</button>
@@ -1770,30 +1919,11 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
     </div>
   </div>
 
-  <div class="card flex col gap-14">
-    <div class="flex col gap-8">
-      <div class="label">题材</div>
-      <div class="cfg-seg" id="story-cat-btns">
-        <button class="type-btn active" onclick="setStoryCat('movie',this)">电影</button>
-        <button class="type-btn" onclick="setStoryCat('book',this)">书籍</button>
-        <button class="type-btn" onclick="setStoryCat('experience',this)">亲身经历</button>
-        <button class="type-btn" onclick="setStoryCat('news',this)">新闻事件</button>
-      </div>
-    </div>
-
-    <div class="flex col gap-8">
-      <label class="label" for="story-title-input">名称 <span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0;font-weight:400;">(选填)</span></label>
-      <input type="text" id="story-title-input" placeholder="例如：肖申克的救赎" autocomplete="off" maxlength="40"
-        onfocus="cancelPrepTimer()" onblur="startStoryPrepTimer()"/>
-    </div>
-  </div>
-
-  <div class="card" style="font-size:13px; line-height:1.85; color:var(--muted);">
-    <div class="label" style="margin-bottom:6px;">叙事结构参考</div>
-    · <strong style="color:var(--text);">背景</strong>：时间、地点、主角是谁<br>
-    · <strong style="color:var(--text);">冲突</strong>：发生了什么、遇到了什么困难<br>
-    · <strong style="color:var(--text);">转折</strong>：关键时刻，情节如何发展<br>
-    · <strong style="color:var(--text);">结局</strong>：结果如何，对你有什么触动
+  <div class="card flex col gap-10">
+    <label class="label" for="story-title-input">讲述主题 <span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0;font-weight:400;">(选填)</span></label>
+    <input type="text" id="story-title-input" placeholder="事件、新闻、经历或书影，留空也可直接开讲" autocomplete="off" maxlength="40"
+      onfocus="cancelPrepTimer()" onblur="startStoryPrepTimer()"/>
+    <div class="muted" style="font-size:12px; line-height:1.6;">不限题材，想到什么讲什么 · 建议 2–5 分钟</div>
   </div>
 
   <div class="mt-auto flex col gap-10">
@@ -2623,6 +2753,60 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
   </div>
 </div>
 
+<!-- ═══ STUDY MODE ═══ -->
+<div id="s-study" class="screen flex col gap-12">
+  <!-- 列表视图 -->
+  <div id="study-list-view" class="flex col gap-12">
+    <div class="flex between" style="align-items:center;padding-bottom:10px;border-bottom:1px solid var(--divider);">
+      <div class="flex" style="align-items:center;gap:10px;">
+        <button onclick="goHome()" class="btn btn-ghost btn-sm">← 返回</button>
+        <div>
+          <div style="font-size:18px;font-weight:700;line-height:1.1;">学习</div>
+          <div id="study-header-sub" class="hw-tag" style="margin-top:2px;">攒存货 · 遮住复述</div>
+        </div>
+      </div>
+      <button id="study-add-article-btn" onclick="toggleAddArticleBox()" class="btn btn-gold btn-sm" style="display:none;">+ 录好稿</button>
+    </div>
+
+    <div class="study-prog-wrap">
+      <div class="flex between" style="align-items:baseline;">
+        <span style="font-size:12px;font-weight:600;color:var(--text);">存货入库进度</span>
+        <span id="study-prog-num" class="mono-num" style="font-size:12px;color:var(--muted);">0 / 112</span>
+      </div>
+      <div class="study-prog-track"><div id="study-prog-fill" class="study-prog-fill" style="width:0%;"></div></div>
+    </div>
+
+    <div class="study-tabs" id="study-tabs">
+      <button class="study-tab-btn active" data-stab="topics" onclick="switchStudyTab('topics')">母题精学</button>
+      <button class="study-tab-btn" data-stab="args" onclick="switchStudyTab('args')">论点积木</button>
+      <button class="study-tab-btn" data-stab="cases" onclick="switchStudyTab('cases')">案例与好稿</button>
+    </div>
+
+    <!-- 录好稿面板（仅案例与好稿 Tab 显示） -->
+    <div id="study-add-article-box" class="card flex col gap-10" style="display:none;">
+      <div style="font-size:13.5px;font-weight:700;">录入好稿 / 选手逐字稿</div>
+      <input type="text" id="study-art-title" placeholder="标题（如：杨东昊 · 博物馆热 90秒评述）" autocomplete="off" maxlength="60"/>
+      <textarea id="study-art-body" rows="5" placeholder="粘贴你在 B 站、央视频、公众号看到的惊艳好稿，保存后可一键拆骨架并遮住复述…" style="background:var(--tape-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;padding:10px 12px;outline:none;font-family:inherit;resize:vertical;line-height:1.6;"></textarea>
+      <div class="flex gap-8">
+        <button class="btn btn-gold btn-sm" style="flex:2;" onclick="saveUserStudyArticle()">保存并开始学</button>
+        <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="toggleAddArticleBox(false)">取消</button>
+      </div>
+    </div>
+
+    <div id="study-sub-ctrl" class="flex col gap-8"></div>
+    <div id="study-list-body" class="flex col gap-8"></div>
+  </div>
+
+  <!-- 卡片详情视图 -->
+  <div id="study-detail-view" class="flex col gap-12" style="display:none;">
+    <div class="flex between" style="align-items:center;padding-bottom:10px;border-bottom:1px solid var(--divider);">
+      <button onclick="backFromStudyDetail()" class="btn btn-ghost btn-sm" id="study-detail-back-btn">← 返回列表</button>
+      <button onclick="toggleCurrentStudyMastered()" class="study-master-btn" id="study-detail-master-btn">标记已掌握</button>
+    </div>
+    <div id="study-detail-body" class="flex col gap-12"></div>
+  </div>
+</div>
+
 <!-- ═══ TOPICS BANK ═══ -->
 
 <div id="s-topics" class="screen flex col gap-12">
@@ -2727,11 +2911,12 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 <script src="arguments.js"></script>
 <script src="topics.js"></script>
 <script src="words.js"></script>
+<script src="study_bank.js"></script>
 <script>
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-04 21:22';
+const APP_VERSION = '2026-12-05 15:52';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -2934,7 +3119,7 @@ let S = {
   wordCount: parseInt(ls('word_count') || '3', 10),
   words: [],           // current selected words
   topic: null,
-  storyCategory: 'movie',
+  storyCategory: '',
   storyTitle: '',
   isRecording: false,
   recognition: null,
@@ -3513,17 +3698,18 @@ function retryHistSession(id) {
     S.words = h.words || [];
     S.wordCount = h.words ? h.words.length : S.wordCount;
   } else if (h.mode === 'story') {
-    S.storyCategory = h.storyCategory || 'movie';
+    S.storyCategory = h.storyCategory || '';
     S.storyTitle = h.storyTitle || '';
   }
   S.topic = { text: h.topic, theme: h.theme, d: 2 };
   if (h.mode === 'word') { renderWordReady(); updateWCToggle(); show('s-word-ready'); startWordPrepTimer(); }
-  else if (h.mode === 'story') { goStorySetup(); }
+  else if (h.mode === 'story') { goStorySetup(h.storyTitle || ''); }
   else { goReady(); }
 }
 
 function goHome() {
   cancelPrepTimer();
+  if (typeof stopStudyMedia === 'function') stopStudyMedia();
   S.mode = 'topic';
   S.words = [];
   S.lastFeedback = '';
@@ -5361,24 +5547,18 @@ function renderWordReady() {
   }).join('');
 }
 
-function goStorySetup() {
+function goStorySetup(presetTitle = '') {
   S.mode = 'story';
   S.cueCard = null;
   S.prevAttempt = null;
   S.lastFeedback = '';
   S.retryCount = 0;
-  S.storyCategory = 'movie';
-  S.storyTitle = '';
-  document.querySelectorAll('#story-cat-btns .type-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-  document.getElementById('story-title-input').value = '';
+  S.storyCategory = '';
+  S.storyTitle = presetTitle || '';
+  const input = document.getElementById('story-title-input');
+  if (input) input.value = S.storyTitle;
   show('s-story-setup');
   startStoryPrepTimer();
-}
-
-function setStoryCat(cat, btn) {
-  S.storyCategory = cat;
-  document.querySelectorAll('#story-cat-btns .type-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
 }
 
 function startStoryPrepTimer() {
@@ -6247,7 +6427,7 @@ function beginRecording() {
   if (S.mode !== 'expansion') document.getElementById('exp-rec-bar').style.display = 'none';
   renderRecWordChips();
   renderRecCueBar();
-  const durLabel = S.mode === 'story' ? '3-5 分钟' : (S.targetDur === '1-2' ? '1-2 分钟' : S.targetDur === '3-4' ? '3-4 分钟' : S.targetDur === '4-5' ? '4-5 分钟' : '2-3 分钟');
+  const durLabel = S.mode === 'story' ? '2-5 分钟' : (S.targetDur === '1-2' ? '1-2 分钟' : S.targetDur === '3-4' ? '3-4 分钟' : S.targetDur === '4-5' ? '4-5 分钟' : '2-3 分钟');
   const [recMinSec, recMaxSec] = S.mode === 'story' ? [120, 300]
     : S.targetDur === '1-2' ? [60, 120]
     : S.targetDur === '3-4' ? [180, 240]
@@ -6664,7 +6844,7 @@ async function evaluate() {
   } else if (mode === 'story') {
     // ── 讲述模式模式 ──
     const catNameMap = { movie: '电影', book: '书籍', experience: '亲身经历', news: '新闻事件' };
-    const catName = catNameMap[S.storyCategory] || '故事';
+    const catName = catNameMap[S.storyCategory] || '';
     const titlePart = S.storyTitle ? `《${S.storyTitle}》` : '（未指定名称）';
     const storyDurationNote = duration < 120 ? '⚠️偏短' : duration > 360 ? '略长' : '✓达标';
     prompt = PROMPTS.evaluateStory({
@@ -6732,7 +6912,7 @@ async function evaluate() {
       mode: mode || 'topic',
       topic: mode === 'expansion' ? _expState.argument
            : mode === 'word' ? `词语串联：${words.join('、')}`
-           : mode === 'story' ? (S.storyTitle || `${({movie:'电影',book:'书籍',experience:'亲身经历',news:'新闻事件'}[S.storyCategory]||'故事')}`)
+           : mode === 'story' ? (S.storyTitle || `${({movie:'电影',book:'书籍',experience:'亲身经历',news:'新闻事件'}[S.storyCategory]||'自由讲述')}`)
            : topic.text,
       theme: mode === 'expansion' ? '论点展开'
            : mode === 'word' ? '词语串联'
@@ -6897,7 +7077,7 @@ function retryEvalById(id) {
       S.words = h.topic.replace('词语串联：', '').split(/[、,，]/).filter(Boolean);
     }
   }
-  if (h.mode === 'story') { S.storyCategory = h.storyCategory || 'movie'; S.storyTitle = h.storyTitle || ''; }
+  if (h.mode === 'story') { S.storyCategory = h.storyCategory || ''; S.storyTitle = h.storyTitle || ''; }
   if (h.mode === 'expansion') {
     _expState = { source: h.expSource || 'manual', sourceTopic: h.expSourceTopic ? { text: h.expSourceTopic, subtype: '' } : null, argument: h.expArgument || h.topic, directions: h.expDirections || [], duration: 90, domain: '', difficulty: 'medium' };
   }
@@ -8899,6 +9079,7 @@ let topicsMainTab = 'interview'; // 'interview' | 'free' | 'fav' | 'custom'
 let topicsSubFilter = 'all';      // 'all' | '综合分析' | '形式主义·基层减负' | ...
 let topicsFilterMode = 'type';    // 'type' | 'theme'
 let topicsRealOnly = false;       // 只看真题
+let topicsP0Only = false;         // 只看 P0 母题
 
 let topicsUnpracticedOnly = false;
 let _currentFilteredStarters = [];
@@ -8908,6 +9089,7 @@ function switchTopicsMainTab(tab, btn) {
   topicsSubFilter = 'all';
   topicsFilterMode = 'type';
   topicsRealOnly = false;
+  topicsP0Only = false;
   topicsUnpracticedOnly = false;
   document.querySelectorAll('.topics-main-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -8927,6 +9109,10 @@ function toggleTopicsFilterMode(mode) {
 
 function toggleRealOnly() {
   topicsRealOnly = !topicsRealOnly;
+  renderTopicsPage();
+}
+function toggleP0Only() {
+  topicsP0Only = !topicsP0Only;
   renderTopicsPage();
 }
 
@@ -9195,6 +9381,7 @@ function goTopics() {
   topicsSubFilter = 'all';
   topicsFilterMode = 'type';
   topicsRealOnly = false;
+  topicsP0Only = false;
   topicsUnpracticedOnly = false;
   const inp = document.getElementById('topics-search');
   if (inp) inp.value = '';
@@ -9342,6 +9529,11 @@ function renderTopicsPage() {
     return '<button class="bank-ctrl-btn upload-audio-btn" data-topic="' + text + '" data-theme="' + theme + '" data-subtype="' + subtype + '" title="上传本地录音评估">传音频</button>';
   }
 
+  function studyLinkBtn(id) {
+    if (!id) return '';
+    return `<button class="bank-ctrl-btn" onclick="event.stopPropagation();openStudyTopicById('${id}','topics')" title="打开学习卡">学习</button>`;
+  }
+
   // ═══ 通用卡片渲染：点击题目直接开练 + 显示最高分/示范标识 ═══
   function renderItem(text, metaHtml, btnsHtml, done, clickExpr, noteText) {
     const best = bestScores[text];
@@ -9364,7 +9556,7 @@ function renderTopicsPage() {
     document.getElementById('topics-sub-filter').innerHTML = '';
     const q = topicsSearch.toLowerCase();
     const allT = [
-      ...INTERVIEW_TOPICS.map((t, i) => ({ text: t.text, theme: '结构化面试', d: 2, subtype: t.subtype, source: t.source || '', _type: 'interview', _i: i })),
+      ...INTERVIEW_TOPICS.map((t, i) => ({ id: t.id, priority: t.priority, text: t.text, theme: '结构化面试', d: 2, subtype: t.subtype, source: t.source || '', _type: 'interview', _i: i })),
       ...TOPICS.map((t, i) => ({ ...t, source: t.source || '', _type: 'builtin', _i: i })),
       ...customs.map((t, i) => ({ ...t, source: '', _type: 'custom', _i: i })),
     ];
@@ -9387,8 +9579,9 @@ function renderTopicsPage() {
           clickExpr = `startCustomTopic(${t._i})`;
           _currentFilteredStarters.push(() => startCustomTopic(t._i));
         }
-        const metaHtml = `<span class="bank-item-source">${escapeHtml(displayTheme(t.theme))}</span>` + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : '');
-        const btnsHtml = `${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, t._type === 'interview' ? '结构化面试' : t.theme)}`;
+        const p0Tag = t.priority === 'P0' ? '<span class="bank-p0-pill">P0</span>' : '';
+        const metaHtml = p0Tag + `<span class="bank-item-source">${escapeHtml(displayTheme(t.theme))}</span>` + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : '');
+        const btnsHtml = `${studyLinkBtn(t.id)}${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, t._type === 'interview' ? '结构化面试' : t.theme)}`;
         return renderItem(t.text, metaHtml, btnsHtml, done, clickExpr, t.text);
       }).join('');
     }
@@ -9401,16 +9594,21 @@ function renderTopicsPage() {
   if (topicsMainTab === 'interview') {
     const subs = ['all', ...new Set(INTERVIEW_TOPICS.map(t => t.subtype))];
     const themes = ['all', ...new Set(INTERVIEW_TOPICS.filter(t => t.theme).map(t => t.theme))];
+    const dims = ['all', ...(typeof EXAM_DIMENSIONS !== 'undefined' ? EXAM_DIMENSIONS : ['核心价值','思维方式','群众工作','辩证思维','热点专题'])];
     const chipsHtml = topicsFilterMode === 'type'
       ? subs.map(s => `<button class="filter-btn${topicsSubFilter === s ? ' active' : ''}" onclick="topicsSubFilter='${s}';renderTopicsPage()">${s === 'all' ? '全部' : s}</button>`).join('')
+      : topicsFilterMode === 'exam'
+      ? dims.map(d => `<button class="filter-btn${topicsSubFilter === d ? ' active' : ''}" onclick="topicsSubFilter='${d}';renderTopicsPage()">${d === 'all' ? '全部考点' : d}</button>`).join('')
       : themes.map(th => `<button class="filter-btn${topicsSubFilter === th ? ' active' : ''}" onclick="topicsSubFilter='${th.replace(/'/g,"\\'")}';renderTopicsPage()">${th === 'all' ? '全部' : th.split('·')[0]}</button>`).join('');
 
     subFilterEl.innerHTML = `
       <div class="topics-ctrl-row">
         <div class="topics-mini-switch">
           <button class="${topicsFilterMode === 'type' ? 'active' : ''}" onclick="toggleTopicsFilterMode('type')">题型</button>
+          <button class="${topicsFilterMode === 'exam' ? 'active' : ''}" onclick="toggleTopicsFilterMode('exam')">考点</button>
           <button class="${topicsFilterMode === 'theme' ? 'active' : ''}" onclick="toggleTopicsFilterMode('theme')">主题</button>
         </div>
+        <button class="topics-chip-toggle${topicsP0Only ? ' active' : ''}" onclick="toggleP0Only()">P0母题</button>
         <button class="topics-chip-toggle${topicsRealOnly ? ' active' : ''}" onclick="toggleRealOnly()">真题</button>
         <button class="topics-chip-toggle${topicsUnpracticedOnly ? ' active' : ''}" onclick="toggleUnpracticedOnly()">未练</button>
         <button class="topics-rand-btn" onclick="pickRandomFromCurrentTopics()">随机 1 题</button>
@@ -9425,6 +9623,7 @@ function renderTopicsPage() {
     ).join('');
     subFilterEl.innerHTML = `
       <div class="topics-ctrl-row">
+        <button class="topics-chip-toggle${topicsP0Only ? ' active' : ''}" onclick="toggleP0Only()">P0母题</button>
         <button class="topics-chip-toggle${topicsUnpracticedOnly ? ' active' : ''}" onclick="toggleUnpracticedOnly()">未练</button>
         <button class="topics-rand-btn" onclick="pickRandomFromCurrentTopics()">随机 1 题</button>
       </div>
@@ -9433,6 +9632,7 @@ function renderTopicsPage() {
   } else {
     subFilterEl.innerHTML = `
       <div class="topics-ctrl-row">
+        <button class="topics-chip-toggle${topicsP0Only ? ' active' : ''}" onclick="toggleP0Only()">P0母题</button>
         <button class="topics-chip-toggle${topicsUnpracticedOnly ? ' active' : ''}" onclick="toggleUnpracticedOnly()">未练</button>
         <button class="topics-rand-btn" onclick="pickRandomFromCurrentTopics()">随机 1 题</button>
       </div>
@@ -9446,34 +9646,65 @@ function renderTopicsPage() {
     let list = INTERVIEW_TOPICS;
     if (topicsFilterMode === 'type') {
       if (topicsSubFilter !== 'all') list = list.filter(t => t.subtype === topicsSubFilter);
+    } else if (topicsFilterMode === 'exam') {
+      list = list.filter(t => t.examTags && t.examTags.length);
+      if (topicsSubFilter !== 'all') list = list.filter(t => t.examTags.some(tg => tg.startsWith(topicsSubFilter + '·')));
     } else {
       if (topicsSubFilter === 'all') list = list.filter(t => t.theme);
       else list = list.filter(t => t.theme === topicsSubFilter);
     }
+    if (topicsP0Only) list = list.filter(t => t.priority === 'P0');
     if (topicsRealOnly) list = list.filter(t => t.source);
     if (topicsUnpracticedOnly) list = list.filter(t => !practiced.has(t.text));
 
-    const subtypes = [...new Set(list.map(t => t.subtype))];
-    subtypes.forEach(sub => {
-      const items = list.filter(t => t.subtype === sub);
-      if (!items.length) return;
-      const doneCnt = items.filter(t => practiced.has(t.text)).length;
-      html += `<div class="interview-subtype"><span>${sub}</span><span class="mono-num">${doneCnt}/${items.length}</span></div>`;
-      html += items.map(t => {
-        const idx = INTERVIEW_TOPICS.indexOf(t);
-        const done = practiced.has(t.text);
-        _currentFilteredStarters.push(() => startInterviewTopic(idx));
-        const metaHtml = (t.theme ? `<span class="bank-item-source">${escapeHtml(t.theme.split('·')[0])}</span>` : '') + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : '');
-        const btnsHtml = `${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, '结构化面试')}`;
-        return renderItem(t.text, metaHtml, btnsHtml, done, `startInterviewTopic(${idx})`, t.text);
-      }).join('');
-    });
+    if (topicsFilterMode === 'exam') {
+      const groupMap = {};
+      list.forEach(t => {
+        const matched = topicsSubFilter === 'all' ? t.examTags : t.examTags.filter(tg => tg.startsWith(topicsSubFilter + '·'));
+        const gKey = (matched[0] || t.examTags[0] || '其他');
+        if (!groupMap[gKey]) groupMap[gKey] = [];
+        groupMap[gKey].push(t);
+      });
+      Object.entries(groupMap).forEach(([gKey, items]) => {
+        const doneCnt = items.filter(t => practiced.has(t.text)).length;
+        html += `<div class="interview-subtype"><span>${escapeHtml(gKey)}</span><span class="mono-num">${doneCnt}/${items.length}</span></div>`;
+        html += items.map(t => {
+          const idx = INTERVIEW_TOPICS.indexOf(t);
+          const done = practiced.has(t.text);
+          _currentFilteredStarters.push(() => startInterviewTopic(idx));
+          const p0Tag = t.priority === 'P0' ? '<span class="bank-p0-pill">P0</span>' : '';
+          const tagHtml = (t.examTags || []).map(tg => `<span class="bank-item-source">${escapeHtml(tg)}</span>`).join('');
+          const metaHtml = p0Tag + tagHtml + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : '');
+          const btnsHtml = `${studyLinkBtn(t.id)}${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, '结构化面试')}`;
+          return renderItem(t.text, metaHtml, btnsHtml, done, `startInterviewTopic(${idx})`, t.text);
+        }).join('');
+      });
+    } else {
+      const subtypes = [...new Set(list.map(t => t.subtype))];
+      subtypes.forEach(sub => {
+        const items = list.filter(t => t.subtype === sub);
+        if (!items.length) return;
+        const doneCnt = items.filter(t => practiced.has(t.text)).length;
+        html += `<div class="interview-subtype"><span>${sub}</span><span class="mono-num">${doneCnt}/${items.length}</span></div>`;
+        html += items.map(t => {
+          const idx = INTERVIEW_TOPICS.indexOf(t);
+          const done = practiced.has(t.text);
+          _currentFilteredStarters.push(() => startInterviewTopic(idx));
+          const p0Tag = t.priority === 'P0' ? '<span class="bank-p0-pill">P0</span>' : '';
+          const primaryTag = t.examTags && t.examTags.length ? t.examTags[0] : (t.theme ? t.theme.split('·')[0] : '');
+          const metaHtml = p0Tag + (primaryTag ? `<span class="bank-item-source">${escapeHtml(primaryTag)}</span>` : '') + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : '');
+          const btnsHtml = `${studyLinkBtn(t.id)}${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, '结构化面试')}`;
+          return renderItem(t.text, metaHtml, btnsHtml, done, `startInterviewTopic(${idx})`, t.text);
+        }).join('');
+      });
+    }
     if (!list.length) html = '<div class="muted" style="text-align:center;padding:36px 0;">当前筛选下暂无题目</div>';
   }
 
   // ═══ Tab 2: 自由话题 ═══
   else if (topicsMainTab === 'free') {
     let list = topicsSubFilter === 'all' ? TOPICS : TOPICS.filter(t => t.theme === topicsSubFilter);
+    if (topicsP0Only) list = list.filter(t => t.priority === 'P0');
     if (topicsUnpracticedOnly) list = list.filter(t => !practiced.has(t.text));
 
     const themes = [...new Set(list.map(t => t.theme))];
@@ -9486,8 +9717,9 @@ function renderTopicsPage() {
         const idx = TOPICS.indexOf(t);
         const done = practiced.has(t.text);
         _currentFilteredStarters.push(() => startBuiltinTopic(idx));
-        const metaHtml = t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : `<span class="bank-item-source">难度 ${t.d || 1}</span>`;
-        const btnsHtml = `${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, t.theme)}`;
+        const p0Tag = t.priority === 'P0' ? '<span class="bank-p0-pill">P0</span>' : '';
+        const metaHtml = p0Tag + (t.source ? `<span class="bank-item-source">${escapeHtml(t.source)}</span>` : `<span class="bank-item-source">难度 ${t.d || 1}</span>`);
+        const btnsHtml = `${studyLinkBtn(t.id)}${noteBtn(t.text, notes)}${favBtn(t.text, favs)}${uploadBtn(t, t.theme)}`;
         return renderItem(t.text, metaHtml, btnsHtml, done, `startBuiltinTopic(${idx})`, t.text);
       }).join('');
     });
@@ -9656,6 +9888,981 @@ function deleteCustomTopic(i) {
   customs.splice(i, 1);
   saveCustomTopics(customs);
   renderTopicsPage();
+}
+
+/* ═══════════════════════════════════════
+   STUDY MODE（学习模式 · 攒存货 & 遮住复述）
+   与实战结果页原有 4 个示范 Tab 100% 隔离
+═══════════════════════════════════════ */
+let _studyTab = 'topics';          // 'topics' | 'args' | 'cases'
+let _studyTopicTrack = 'all';      // 'all' | 'interview' | 'free'
+let _studyExamDim = 'all';         // 'all' | '核心价值' | '思维方式' | '群众工作' | '辩证思维' | '热点专题' | '实务'
+let _studyUnmasteredOnly = false;
+let _studyArgTheme = 'all';
+let _studyCaseFilter = 'all';      // 'all' | 'capsules' | 'saved' | 'articles'
+let _studyCaseSearch = '';
+let _studyCurrent = null;          // { kind: 'topic'|'arg'|'article', id, style, returnTo }
+let _studyMasked = false;
+let _studyGenAbort = null;
+let _studyGenTimer = null;
+let _studyGenSec = 0;
+
+const _studyRec = {
+  activeKey: null,
+  recorder: null,
+  stream: null,
+  chunks: [],
+  sec: 0,
+  timer: null,
+  clips: {},
+  audio: null,
+  playingKey: null,
+};
+
+function loadStudyMastered() {
+  try { return JSON.parse(localStorage.getItem('mrs_study_mastered') || '{}'); } catch { return {}; }
+}
+function saveStudyMastered(obj) {
+  try { localStorage.setItem('mrs_study_mastered', JSON.stringify(obj)); } catch {}
+}
+function loadStudyCache() {
+  try { return JSON.parse(localStorage.getItem('mrs_study_cache') || '{}'); } catch { return {}; }
+}
+function saveStudyCache(obj) {
+  try { localStorage.setItem('mrs_study_cache', JSON.stringify(obj)); } catch {}
+}
+function loadStudySavedCases() {
+  try { return JSON.parse(localStorage.getItem('mrs_study_saved_cases') || '[]'); } catch { return []; }
+}
+function saveStudySavedCases(arr) {
+  try { localStorage.setItem('mrs_study_saved_cases', JSON.stringify(arr)); } catch {}
+}
+function loadStudyArticles() {
+  try { return JSON.parse(localStorage.getItem('mrs_study_articles') || '[]'); } catch { return []; }
+}
+function saveStudyArticles(arr) {
+  try { localStorage.setItem('mrs_study_articles', JSON.stringify(arr)); } catch {}
+}
+
+function stopStudyMedia() {
+  if (_studyGenAbort) { try { _studyGenAbort.abort(); } catch {} _studyGenAbort = null; }
+  if (_studyGenTimer) { clearInterval(_studyGenTimer); _studyGenTimer = null; }
+  if (_studyRec.timer) { clearInterval(_studyRec.timer); _studyRec.timer = null; }
+  if (_studyRec.recorder && _studyRec.recorder.state !== 'inactive') {
+    try { _studyRec.recorder.stop(); } catch {}
+  }
+  if (_studyRec.stream) {
+    _studyRec.stream.getTracks().forEach(t => t.stop());
+    _studyRec.stream = null;
+  }
+  if (_studyRec.audio) {
+    try { _studyRec.audio.pause(); } catch {}
+    _studyRec.audio = null;
+  }
+  _studyRec.activeKey = null;
+  _studyRec.playingKey = null;
+}
+
+function getAllStudyArgItems() {
+  const out = [];
+  if (typeof EXP_ARGUMENTS === 'undefined') return out;
+  const themes = Object.keys(EXP_ARGUMENTS);
+  themes.forEach((theme, ti) => {
+    (EXP_ARGUMENTS[theme] || []).forEach((item, ii) => {
+      out.push({ id: `ARG_${ti}_${ii}`, theme, summary: item.summary, body: item.body, directions: item.directions || [] });
+    });
+  });
+  return out;
+}
+
+function findTopicObjById(id) {
+  if (!id) return null;
+  if (id.startsWith('I')) {
+    const idx = parseInt(id.slice(1), 10);
+    const t = INTERVIEW_TOPICS[idx];
+    return t ? { ...t, idx, isInterview: true } : null;
+  }
+  if (id.startsWith('E')) {
+    const idx = parseInt(id.slice(1), 10);
+    const t = TOPICS[idx];
+    return t ? { ...t, idx, isInterview: false } : null;
+  }
+  return null;
+}
+
+function goStudy(tab) {
+  stopStudyMedia();
+  if (tab) _studyTab = tab;
+  _studyCurrent = null;
+  _studyMasked = false;
+  document.getElementById('study-list-view').style.display = 'flex';
+  document.getElementById('study-detail-view').style.display = 'none';
+  renderStudyList();
+  show('s-study');
+}
+
+function switchStudyTab(tab) {
+  _studyTab = tab;
+  toggleAddArticleBox(false);
+  renderStudyList();
+}
+
+function toggleAddArticleBox(force) {
+  const box = document.getElementById('study-add-article-box');
+  if (!box) return;
+  const next = typeof force === 'boolean' ? force : (box.style.display === 'none');
+  box.style.display = next ? 'flex' : 'none';
+  if (next) {
+    const t = document.getElementById('study-art-title');
+    if (t) t.focus();
+  }
+}
+
+function updateStudyProgressBar() {
+  const mastered = loadStudyMastered();
+  const p0Topics = [...INTERVIEW_TOPICS.filter(t => t.priority === 'P0'), ...TOPICS.filter(t => t.priority === 'P0')];
+  const args = getAllStudyArgItems();
+  const total = p0Topics.length + args.length;
+  let done = 0;
+  p0Topics.forEach(t => { if (mastered[t.id]) done++; });
+  args.forEach(a => { if (mastered[a.id]) done++; });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const numEl = document.getElementById('study-prog-num');
+  const fillEl = document.getElementById('study-prog-fill');
+  if (numEl) numEl.textContent = `已掌握 ${done} / ${total}`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+}
+
+function renderStudyList() {
+  updateStudyProgressBar();
+  document.querySelectorAll('#study-tabs .study-tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.stab === _studyTab);
+  });
+  const addBtn = document.getElementById('study-add-article-btn');
+  if (addBtn) addBtn.style.display = _studyTab === 'cases' ? 'inline-flex' : 'none';
+
+  const ctrlEl = document.getElementById('study-sub-ctrl');
+  const bodyEl = document.getElementById('study-list-body');
+  const mastered = loadStudyMastered();
+  const styleLabelMap = { plain: '务实', casual: '自然', vivid: '画面', stage: '舞台' };
+
+  if (_studyTab === 'topics') {
+    const p0I = INTERVIEW_TOPICS.filter(t => t.priority === 'P0');
+    const p0E = TOPICS.filter(t => t.priority === 'P0');
+    let list = _studyTopicTrack === 'interview' ? p0I : _studyTopicTrack === 'free' ? p0E : [...p0I, ...p0E];
+    if (_studyTopicTrack === 'interview' && _studyExamDim !== 'all') {
+      if (_studyExamDim === '实务') list = list.filter(t => t.subtype !== '综合分析');
+      else list = list.filter(t => (t.examTags || []).some(tg => tg.startsWith(_studyExamDim + '·')));
+    }
+    const baseTotal = list.length;
+    const doneCnt = list.filter(t => mastered[t.id]).length;
+    if (_studyUnmasteredOnly) list = list.filter(t => !mastered[t.id]);
+
+    const dimBarHtml = _studyTopicTrack === 'interview' ? `
+      <div class="filter-bar">
+        ${['all', '核心价值', '思维方式', '群众工作', '辩证思维', '热点专题', '实务'].map(d =>
+          `<button class="filter-btn${_studyExamDim === d ? ' active' : ''}" onclick="_studyExamDim='${d}';renderStudyList()">${d === 'all' ? '全部维度' : d === '实务' ? '实务四类' : d}</button>`
+        ).join('')}
+      </div>` : '';
+
+    ctrlEl.innerHTML = `
+      <div class="topics-ctrl-row">
+        <div class="topics-mini-switch">
+          <button class="${_studyTopicTrack === 'all' ? 'active' : ''}" onclick="_studyTopicTrack='all';_studyExamDim='all';renderStudyList()">全部 ${p0I.length + p0E.length}</button>
+          <button class="${_studyTopicTrack === 'interview' ? 'active' : ''}" onclick="_studyTopicTrack='interview';renderStudyList()">结构化 ${p0I.length}</button>
+          <button class="${_studyTopicTrack === 'free' ? 'active' : ''}" onclick="_studyTopicTrack='free';_studyExamDim='all';renderStudyList()">表达 ${p0E.length}</button>
+        </div>
+        <button class="topics-chip-toggle${_studyUnmasteredOnly ? ' active' : ''}" onclick="_studyUnmasteredOnly=!_studyUnmasteredOnly;renderStudyList()">未掌握</button>
+        <span class="mono-num muted" style="font-size:11.5px;margin-left:auto;">${doneCnt}/${baseTotal}</span>
+      </div>${dimBarHtml}`;
+
+    if (!list.length) {
+      bodyEl.innerHTML = '<div class="muted" style="text-align:center;padding:36px 0;font-size:13px;">当前筛选下已全部掌握</div>';
+      return;
+    }
+    bodyEl.innerHTML = list.map(t => {
+      const isDone = !!mastered[t.id];
+      const isI = t.id.startsWith('I');
+      const bankCard = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[t.id]) ? STUDY_BANK[t.id] : null;
+      const stLabel = styleLabelMap[(bankCard && bankCard.style) || t.defaultStyle || 'plain'] || '务实';
+      const subTag = isI ? (t.examTags?.length ? t.examTags[0] : ('结构化 · ' + (t.subtype || '综合分析'))) : (t.theme || '表达');
+      return `<div class="study-item${isDone ? ' mastered' : ''}" onclick="openStudyTopicById('${t.id}','study')">
+        <div class="study-item-title">${escapeHtml(t.text)}</div>
+        <div class="study-item-meta">
+          <div class="flex gap-6" style="align-items:center;flex-wrap:wrap;">
+            <span class="bank-p0-pill">P0</span>
+            <span>${escapeHtml(subTag)}</span>
+            ${t.source ? `<span>· ${escapeHtml(t.source)}</span>` : ''}
+          </div>
+          <div class="flex gap-6" style="align-items:center;flex-shrink:0;">
+            <span>${stLabel}</span>
+            ${isDone ? '<span class="study-dot-done" title="已掌握"></span>' : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  if (_studyTab === 'args') {
+    const allArgs = getAllStudyArgItems();
+    const themes = ['all', ...new Set(allArgs.map(a => a.theme))];
+    let list = _studyArgTheme === 'all' ? allArgs : allArgs.filter(a => a.theme === _studyArgTheme);
+    const doneCnt = list.filter(a => mastered[a.id]).length;
+    if (_studyUnmasteredOnly) list = list.filter(a => !mastered[a.id]);
+
+    ctrlEl.innerHTML = `
+      <div class="topics-ctrl-row">
+        <button class="topics-chip-toggle${_studyUnmasteredOnly ? ' active' : ''}" onclick="_studyUnmasteredOnly=!_studyUnmasteredOnly;renderStudyList()">未掌握</button>
+        <span class="mono-num muted" style="font-size:11.5px;margin-left:auto;">${doneCnt}/${allArgs.length}</span>
+      </div>
+      <div class="filter-bar">
+        ${themes.map(th => `<button class="filter-btn${_studyArgTheme === th ? ' active' : ''}" onclick="_studyArgTheme='${th.replace(/'/g,"\\'")}';renderStudyList()">${th === 'all' ? '全部母题' : th.split('·')[0]}</button>`).join('')}
+      </div>`;
+
+    if (!list.length) {
+      bodyEl.innerHTML = '<div class="muted" style="text-align:center;padding:36px 0;font-size:13px;">当前母题下已全部掌握</div>';
+      return;
+    }
+    bodyEl.innerHTML = list.map(a => {
+      const isDone = !!mastered[a.id];
+      const preview = a.body.replace(/\s+/g, ' ').slice(0, 56) + '…';
+      return `<div class="study-item${isDone ? ' mastered' : ''}" onclick="openStudyArgument('${a.id}')">
+        <div class="study-item-title">${escapeHtml(a.summary)}</div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">${escapeHtml(preview)}</div>
+        <div class="study-item-meta">
+          <span>${escapeHtml(a.theme)}</span>
+          <div class="flex gap-6" style="align-items:center;">
+            <span>3条展开</span>
+            ${isDone ? '<span class="study-dot-done"></span>' : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  // Tab 3: 案例与好稿
+  const savedCases = loadStudySavedCases();
+  const savedSet = new Set(savedCases.map(c => c.title));
+  const articles = loadStudyArticles();
+  const allCapsules = [];
+  if (typeof STUDY_BANK !== 'undefined') {
+    Object.entries(STUDY_BANK).forEach(([tid, card]) => {
+      if (card && card.caseCard && card.caseCard.title) {
+        allCapsules.push({ ...card.caseCard, topicId: tid });
+      }
+    });
+  }
+  const q = (_studyCaseSearch || '').trim().toLowerCase();
+
+  ctrlEl.innerHTML = `
+    <input type="search" id="study-case-search" value="${escapeHtml(_studyCaseSearch)}" placeholder="搜案例关键词、适用主题或好稿标题…" oninput="_studyCaseSearch=this.value;renderStudyList()"
+      style="width:100%;background:var(--key-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13.5px;padding:9px 12px;box-sizing:border-box;outline:none;"/>
+    <div class="topics-ctrl-row">
+      <div class="topics-mini-switch">
+        <button class="${_studyCaseFilter === 'all' ? 'active' : ''}" onclick="_studyCaseFilter='all';renderStudyList()">全部</button>
+        <button class="${_studyCaseFilter === 'capsules' ? 'active' : ''}" onclick="_studyCaseFilter='capsules';renderStudyList()">案例 ${allCapsules.length}</button>
+        <button class="${_studyCaseFilter === 'saved' ? 'active' : ''}" onclick="_studyCaseFilter='saved';renderStudyList()">已收藏 ${savedCases.length}</button>
+        <button class="${_studyCaseFilter === 'articles' ? 'active' : ''}" onclick="_studyCaseFilter='articles';renderStudyList()">好稿 ${articles.length}</button>
+      </div>
+    </div>`;
+
+  let html = '';
+  const showArticles = _studyCaseFilter === 'all' || _studyCaseFilter === 'articles';
+  const showCapsules = _studyCaseFilter === 'all' || _studyCaseFilter === 'capsules' || _studyCaseFilter === 'saved';
+
+  if (showArticles) {
+    const fArts = articles.filter(a => !q || a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q));
+    if (fArts.length) {
+      html += `<div class="bank-section-title"><span>我的好稿（可遮住复述）</span><span class="mono-num">${fArts.length} 篇</span></div>`;
+      html += fArts.map(a => {
+        const isDone = !!mastered[a.id];
+        return `<div class="study-item${isDone ? ' mastered' : ''}" onclick="openStudyArticle('${a.id}')">
+          <div class="study-item-title">${escapeHtml(a.title)}</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">${escapeHtml(a.body.replace(/\s+/g, ' ').slice(0, 58))}…</div>
+          <div class="study-item-meta">
+            <span>${a.body.replace(/\s+/g, '').length} 字${a.skeleton?.length ? ' · 已拆骨架' : ''}</span>
+            ${isDone ? '<span class="study-dot-done"></span>' : '<span>去复述 ›</span>'}
+          </div>
+        </div>`;
+      }).join('');
+    } else if (_studyCaseFilter === 'articles') {
+      html += '<div class="muted" style="text-align:center;padding:34px 0;font-size:13px;">还没有录入好稿<br><span style="font-size:12px;">点右上角「+ 录好稿」粘贴真高手逐字稿或优秀评论</span></div>';
+    }
+  }
+
+  if (showCapsules) {
+    let caps = _studyCaseFilter === 'saved' ? savedCases : allCapsules;
+    if (q) {
+      caps = caps.filter(c =>
+        c.title.toLowerCase().includes(q) ||
+        c.body.toLowerCase().includes(q) ||
+        (c.tags || []).some(tg => tg.toLowerCase().includes(q))
+      );
+    }
+    if (caps.length) {
+      html += `<div class="bank-section-title"><span>${_studyCaseFilter === 'saved' ? '已收藏案例' : '一案多用 · 案例胶囊'}</span><span class="mono-num">${caps.length} 条</span></div>`;
+      html += caps.map(c => {
+        const isSaved = savedSet.has(c.title);
+        const safeTitle = c.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<div class="study-card-block" style="padding:12px 14px;gap:7px;">
+          <div class="flex between" style="align-items:center;gap:8px;">
+            <strong style="font-size:14px;color:var(--text);">${escapeHtml(c.title)}</strong>
+            <div class="flex gap-6" style="align-items:center;">
+              ${c.topicId ? `<button class="bank-ctrl-btn" onclick="openStudyTopicById('${c.topicId}','study')">原题卡</button>` : ''}
+              <button class="bank-ctrl-btn${isSaved ? ' active' : ''}" onclick="toggleSaveStudyCaseByTitle('${safeTitle}')">${isSaved ? '★ 已藏' : '☆ 收藏'}</button>
+            </div>
+          </div>
+          <div style="font-size:13px;line-height:1.65;color:var(--text);">${escapeHtml(c.body)}</div>
+          <div class="flex gap-6" style="flex-wrap:wrap;">
+            ${(c.tags || []).map(tg => `<button class="study-tag-chip" onclick="_studyCaseSearch='${tg.replace(/'/g,"\\'")}';renderStudyList()">#${escapeHtml(tg)}</button>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    } else if (_studyCaseFilter === 'saved') {
+      html += '<div class="muted" style="text-align:center;padding:34px 0;font-size:13px;">还没有收藏案例<br><span style="font-size:12px;">在学习卡里点「☆ 收藏」即可收入</span></div>';
+    }
+  }
+
+  bodyEl.innerHTML = html || '<div class="muted" style="text-align:center;padding:34px 0;font-size:13px;">暂无匹配内容</div>';
+}
+
+function toggleSaveStudyCaseByTitle(title, cardObj) {
+  const list = loadStudySavedCases();
+  const idx = list.findIndex(c => c.title === title);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    let found = cardObj;
+    if (!found && typeof STUDY_BANK !== 'undefined') {
+      for (const [tid, c] of Object.entries(STUDY_BANK)) {
+        if (c?.caseCard?.title === title) { found = { ...c.caseCard, topicId: tid }; break; }
+      }
+    }
+    if (found) list.unshift(found);
+  }
+  saveStudySavedCases(list);
+  if (_studyCurrent) renderStudyDetail();
+  else renderStudyList();
+}
+
+function saveUserStudyArticle() {
+  const titleEl = document.getElementById('study-art-title');
+  const bodyEl = document.getElementById('study-art-body');
+  const title = (titleEl?.value || '').trim();
+  const body = (bodyEl?.value || '').trim();
+  if (!body || body.length < 20) { alert('请粘贴至少 20 字的好稿内容'); return; }
+  const arts = loadStudyArticles();
+  const art = {
+    id: 'ART_' + Date.now(),
+    title: title || body.slice(0, 18) + '…',
+    body,
+    skeleton: [],
+    createdAt: Date.now(),
+  };
+  arts.unshift(art);
+  saveStudyArticles(arts);
+  if (titleEl) titleEl.value = '';
+  if (bodyEl) bodyEl.value = '';
+  toggleAddArticleBox(false);
+  openStudyArticle(art.id);
+}
+
+function deleteUserStudyArticle(id) {
+  if (!confirm('删除这篇好稿？')) return;
+  const arts = loadStudyArticles().filter(a => a.id !== id);
+  saveStudyArticles(arts);
+  backFromStudyDetail();
+}
+
+function openStudyTopicById(id, returnTo = 'study') {
+  stopStudyMedia();
+  const t = findTopicObjById(id);
+  if (!t) return;
+  const bankCard = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[id]) ? STUDY_BANK[id] : null;
+  const defaultSt = (bankCard && bankCard.style) || t.defaultStyle || (t.isInterview ? 'plain' : 'casual');
+  _studyCurrent = { kind: 'topic', id, style: defaultSt, returnTo };
+  _studyMasked = false;
+  document.getElementById('study-list-view').style.display = 'none';
+  document.getElementById('study-detail-view').style.display = 'flex';
+  const backBtn = document.getElementById('study-detail-back-btn');
+  if (backBtn) backBtn.textContent = returnTo === 'topics' ? '← 返回题库' : '← 返回列表';
+  show('s-study');
+  renderStudyDetail();
+}
+
+function openStudyArgument(argId) {
+  stopStudyMedia();
+  _studyCurrent = { kind: 'arg', id: argId, returnTo: 'study' };
+  _studyMasked = false;
+  document.getElementById('study-list-view').style.display = 'none';
+  document.getElementById('study-detail-view').style.display = 'flex';
+  const backBtn = document.getElementById('study-detail-back-btn');
+  if (backBtn) backBtn.textContent = '← 返回列表';
+  show('s-study');
+  renderStudyDetail();
+}
+
+function openStudyArticle(artId) {
+  stopStudyMedia();
+  _studyCurrent = { kind: 'article', id: artId, returnTo: 'study' };
+  _studyMasked = false;
+  document.getElementById('study-list-view').style.display = 'none';
+  document.getElementById('study-detail-view').style.display = 'flex';
+  const backBtn = document.getElementById('study-detail-back-btn');
+  if (backBtn) backBtn.textContent = '← 返回列表';
+  show('s-study');
+  renderStudyDetail();
+}
+
+function backFromStudyDetail() {
+  const ret = _studyCurrent?.returnTo || 'study';
+  stopStudyMedia();
+  _studyCurrent = null;
+  _studyMasked = false;
+  if (ret === 'topics') {
+    renderTopicsPage();
+    show('s-topics');
+  } else {
+    document.getElementById('study-detail-view').style.display = 'none';
+    document.getElementById('study-list-view').style.display = 'flex';
+    renderStudyList();
+  }
+}
+
+function toggleCurrentStudyMastered() {
+  if (!_studyCurrent) return;
+  const m = loadStudyMastered();
+  if (m[_studyCurrent.id]) delete m[_studyCurrent.id];
+  else m[_studyCurrent.id] = true;
+  saveStudyMastered(m);
+  updateStudyProgressBar();
+  renderStudyDetail();
+}
+
+function formatDemoWithHighlights(demo, highlights) {
+  const paras = (demo || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const hls = (highlights || []).filter(Boolean);
+  return paras.map(p => {
+    let html = escapeHtml(p);
+    hls.forEach(h => {
+      const eh = escapeHtml(h);
+      if (eh && html.includes(eh)) {
+        html = html.replace(eh, `<span class="study-hl">${eh}</span>`);
+      }
+    });
+    return `<p>${html}</p>`;
+  }).join('');
+}
+
+function renderStudyRetellBar(clipKey) {
+  const isRec = _studyRec.activeKey === clipKey;
+  const clip = _studyRec.clips[clipKey];
+  const isPlay = _studyRec.playingKey === clipKey;
+  const playSvg = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>';
+  const pauseSvg = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="3" height="9" rx="0.8"/><rect x="7" y="1.5" width="3" height="9" rx="0.8"/></svg>';
+  const fmtSec = s => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+
+  return `<div class="study-retell-bar">
+    <div class="flex between" style="align-items:center;">
+      <span class="study-block-label">遮住复述 · 本地回听</span>
+      <button type="button" class="bank-ctrl-btn${_studyMasked ? ' active' : ''}" onclick="toggleStudyMask()">${_studyMasked ? '展开对照原文' : '遮住正文'}</button>
+    </div>
+    <div class="study-rec-row">
+      ${isRec ? `
+        <button type="button" class="study-rec-btn recording" onclick="toggleStudyRec('${clipKey}')">
+          <span class="coach-idle-dot" style="background:var(--on-accent);"></span>
+          停止复述 · <span id="study-rec-sec-${clipKey}" class="mono-num">${fmtSec(_studyRec.sec)}</span>
+        </button>
+      ` : clip ? `
+        <button type="button" class="study-rec-btn primary" onclick="playStudyAudio('${clipKey}')">
+          ${isPlay ? `${pauseSvg} 暂停回听` : `${playSvg} 回听复述 ${fmtSec(clip.sec)}`}
+        </button>
+        <button type="button" class="study-rec-btn" onclick="toggleStudyRec('${clipKey}')">重录</button>
+        <button type="button" class="study-rec-btn" style="color:var(--muted);" onclick="deleteStudyAudio('${clipKey}')">删除</button>
+      ` : `
+        <button type="button" class="study-rec-btn primary" onclick="toggleStudyRec('${clipKey}')">
+          <span class="res-dot"></span>${_studyMasked ? '开始复述录音' : '遮住正文并开始复述'}
+        </button>
+      `}
+    </div>
+  </div>`;
+}
+
+function toggleStudyMask() {
+  _studyMasked = !_studyMasked;
+  renderStudyDetail();
+}
+
+async function toggleStudyRec(clipKey) {
+  if (_studyRec.audio) {
+    try { _studyRec.audio.pause(); } catch {}
+    _studyRec.audio = null;
+    _studyRec.playingKey = null;
+  }
+  if (_studyRec.activeKey === clipKey) {
+    if (_studyRec.timer) { clearInterval(_studyRec.timer); _studyRec.timer = null; }
+    if (_studyRec.recorder && _studyRec.recorder.state !== 'inactive') {
+      _studyRec.recorder.stop();
+    } else {
+      _studyRec.clips[clipKey] = { url: '', sec: Math.max(2, _studyRec.sec), isSim: true };
+      _studyRec.activeKey = null;
+      renderStudyDetail();
+    }
+    return;
+  }
+  if (!_studyMasked) _studyMasked = true;
+  if (_studyRec.activeKey !== null) stopStudyMedia();
+
+  _studyRec.activeKey = clipKey;
+  _studyRec.sec = 0;
+  _studyRec.chunks = [];
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no-mic');
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    _studyRec.stream = stream;
+    const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+    const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    _studyRec.recorder = rec;
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) _studyRec.chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(_studyRec.chunks, { type: rec.mimeType || 'audio/webm' });
+      if (_studyRec.clips[clipKey]?.url) URL.revokeObjectURL(_studyRec.clips[clipKey].url);
+      _studyRec.clips[clipKey] = { url: URL.createObjectURL(blob), sec: Math.max(1, _studyRec.sec) };
+      if (_studyRec.stream) { _studyRec.stream.getTracks().forEach(t => t.stop()); _studyRec.stream = null; }
+      _studyRec.recorder = null;
+      _studyRec.activeKey = null;
+      renderStudyDetail();
+    };
+    rec.start();
+  } catch {
+    if (!S._demoMode) {
+      _studyRec.activeKey = null;
+      alert('无法启动麦克风，请检查浏览器录音权限');
+      renderStudyDetail();
+      return;
+    }
+  }
+  renderStudyDetail();
+  _studyRec.timer = setInterval(() => {
+    _studyRec.sec++;
+    const el = document.getElementById(`study-rec-sec-${clipKey}`);
+    if (el) el.textContent = `${Math.floor(_studyRec.sec / 60)}:${pad(_studyRec.sec % 60)}`;
+    if (_studyRec.sec >= 180) toggleStudyRec(clipKey);
+  }, 1000);
+}
+
+function playStudyAudio(clipKey) {
+  const clip = _studyRec.clips[clipKey];
+  if (!clip) return;
+  if (_studyRec.playingKey === clipKey && _studyRec.audio) {
+    _studyRec.audio.pause();
+    _studyRec.audio = null;
+    _studyRec.playingKey = null;
+    renderStudyDetail();
+    return;
+  }
+  if (_studyRec.audio) { try { _studyRec.audio.pause(); } catch {} _studyRec.audio = null; }
+  if (clip.isSim || !clip.url) {
+    _studyRec.playingKey = clipKey;
+    renderStudyDetail();
+    setTimeout(() => { if (_studyRec.playingKey === clipKey) { _studyRec.playingKey = null; renderStudyDetail(); } }, 1500);
+    return;
+  }
+  const a = new Audio(clip.url);
+  _studyRec.audio = a;
+  _studyRec.playingKey = clipKey;
+  a.onended = () => { _studyRec.audio = null; _studyRec.playingKey = null; renderStudyDetail(); };
+  a.play().catch(() => { _studyRec.audio = null; _studyRec.playingKey = null; renderStudyDetail(); });
+  renderStudyDetail();
+}
+
+function deleteStudyAudio(clipKey) {
+  if (_studyRec.playingKey === clipKey && _studyRec.audio) {
+    try { _studyRec.audio.pause(); } catch {}
+    _studyRec.audio = null;
+    _studyRec.playingKey = null;
+  }
+  const clip = _studyRec.clips[clipKey];
+  if (clip && clip.url) URL.revokeObjectURL(clip.url);
+  delete _studyRec.clips[clipKey];
+  renderStudyDetail();
+}
+
+function parseStudyCardLLM(raw, style) {
+  const text = (raw || '').trim();
+  const skelM = text.match(/【骨架】([\s\S]*?)(?=【案例标题】|【案例】|【金句】|【示范】|$)/);
+  const caseTitleM = text.match(/【案例标题】[：:\s]*([^\n]+)/);
+  const caseBodyM = text.match(/【案例内容】[：:\s]*([\s\S]*?)(?=【适用标签】|【金句】|【示范】|$)/);
+  const tagsM = text.match(/【适用标签】[：:\s]*([^\n]+)/);
+  const hlM = text.match(/【金句】([\s\S]*?)(?=【示范】|$)/);
+  const demoM = text.match(/【示范】([\s\S]*)$/);
+
+  const skeleton = [];
+  if (skelM) {
+    skelM[1].trim().split('\n').forEach(line => {
+      const clean = line.replace(/^[\s\-·•\d.、]+/, '').trim();
+      if (!clean) return;
+      const parts = clean.split(/[｜|：:]/);
+      if (parts.length >= 2) skeleton.push({ tag: parts[0].trim().slice(0, 10), text: parts.slice(1).join('：').trim() });
+      else skeleton.push({ tag: '要点', text: clean });
+    });
+  }
+  const demo = (demoM ? demoM[1] : text).trim();
+  const highlights = [];
+  if (hlM) {
+    hlM[1].trim().split('\n').forEach(line => {
+      const clean = line.replace(/^[\s\-·•\d.、]+/, '').trim();
+      if (clean && clean !== '无' && clean.length <= 28 && demo.includes(clean)) highlights.push(clean);
+    });
+  }
+  const tags = tagsM ? tagsM[1].split(/[｜|、,，\s]+/).map(x => x.trim()).filter(Boolean).slice(0, 4) : [];
+  return {
+    style,
+    skeleton: skeleton.length ? skeleton : [{ tag: '核心思路', text: '结合下方示范提取主线后尝试遮住复述' }],
+    caseCard: caseTitleM && caseBodyM ? { title: caseTitleM[1].trim(), body: caseBodyM[1].trim(), tags } : null,
+    highlights: highlights.slice(0, 2),
+    demo,
+  };
+}
+
+function getStudyTopicCardData(id, style) {
+  const bank = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[id]) ? STUDY_BANK[id] : null;
+  if (bank && bank.style === style) return { data: bank, source: 'static' };
+  const cache = loadStudyCache();
+  const ck = `${id}_${style}`;
+  if (cache[ck]) return { data: cache[ck], source: 'cache' };
+  return { data: null, source: 'none', fallbackBase: bank };
+}
+
+function switchStudyStyle(style) {
+  if (!_studyCurrent || _studyCurrent.kind !== 'topic') return;
+  if (_studyCurrent.style === style) return;
+  stopStudyMedia();
+  _studyCurrent.style = style;
+  renderStudyDetail();
+  const got = getStudyTopicCardData(_studyCurrent.id, style);
+  if (!got.data) generateStudyTopicCard(_studyCurrent.id, style);
+}
+
+async function generateStudyTopicCard(id, style, forceRegen = false) {
+  const t = findTopicObjById(id);
+  if (!t) return;
+  if (!S.apiKey) {
+    alert('请先在设置中配置 API Key 后再生成其他风格或 P1/P2 学习卡');
+    return;
+  }
+  if (forceRegen) {
+    const cache = loadStudyCache();
+    delete cache[`${id}_${style}`];
+    saveStudyCache(cache);
+  }
+  stopStudyMedia();
+  const ctrl = new AbortController();
+  _studyGenAbort = ctrl;
+  _studyGenSec = 0;
+  renderStudyDetail({ loading: true });
+
+  const timeoutId = setTimeout(() => ctrl.abort(), 90000);
+  _studyGenTimer = setInterval(() => {
+    _studyGenSec++;
+    const el = document.getElementById('study-gen-sec');
+    if (el) el.textContent = `${_studyGenSec}s`;
+  }, 1000);
+
+  try {
+    const prompt = PROMPTS.studyCard({
+      style,
+      isInterview: t.isInterview,
+      subtype: t.subtype || '',
+      theme: t.theme || '',
+      topic: t.text,
+    });
+    const raw = await callLLM(prompt, 12000, false, !S.evalThinking, ctrl.signal);
+    clearTimeout(timeoutId);
+    if (_studyGenTimer) { clearInterval(_studyGenTimer); _studyGenTimer = null; }
+    _studyGenAbort = null;
+    if (!raw || !raw.trim()) throw new Error('模型返回为空，请重试');
+    const parsed = parseStudyCardLLM(raw, style);
+    const cache = loadStudyCache();
+    cache[`${id}_${style}`] = parsed;
+    saveStudyCache(cache);
+    renderStudyDetail();
+  } catch (e) {
+    clearTimeout(timeoutId);
+    if (_studyGenTimer) { clearInterval(_studyGenTimer); _studyGenTimer = null; }
+    _studyGenAbort = null;
+    const msg = e.name === 'AbortError' ? '已取消或超时（90s），可重试' : (e.message || '生成失败');
+    renderStudyDetail({ error: msg });
+  }
+}
+
+function cancelStudyGen() {
+  if (_studyGenAbort) { try { _studyGenAbort.abort(); } catch {} _studyGenAbort = null; }
+}
+
+async function extractArticleSkeleton(artId) {
+  if (!S.apiKey) { alert('请先在设置中配置 API Key'); return; }
+  const arts = loadStudyArticles();
+  const art = arts.find(a => a.id === artId);
+  if (!art) return;
+  const btn = document.getElementById('study-art-extract-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '拆解中…'; }
+  try {
+    const raw = await callLLM(PROMPTS.studyExtractSkeleton({ title: art.title, text: art.body }), 4000, false, true);
+    const skel = [];
+    (raw || '').trim().split('\n').forEach(line => {
+      const clean = line.replace(/^[\s\-·•\d.、]+/, '').trim();
+      if (!clean) return;
+      const parts = clean.split(/[｜|：:]/);
+      if (parts.length >= 2) skel.push({ tag: parts[0].trim().slice(0, 10), text: parts.slice(1).join('：').trim() });
+      else skel.push({ tag: '推进', text: clean });
+    });
+    if (skel.length) {
+      art.skeleton = skel;
+      saveStudyArticles(arts);
+    }
+    renderStudyDetail();
+  } catch (e) {
+    alert('拆解失败：' + (e.message || '请稍后重试'));
+    renderStudyDetail();
+  }
+}
+
+function findSiblingVariant(t) {
+  const practiced = practicedTopicSet();
+  if (t.isInterview) {
+    let pool = [];
+    if (t.examTags && t.examTags.length) {
+      pool = INTERVIEW_TOPICS.filter(x => x.id !== t.id && (x.examTags || []).some(tg => t.examTags.includes(tg)));
+    }
+    if (!pool.length) pool = INTERVIEW_TOPICS.filter(x => x.id !== t.id && ((t.theme && x.theme === t.theme) || (!t.theme && x.subtype === t.subtype)));
+    if (!pool.length) pool = INTERVIEW_TOPICS.filter(x => x.id !== t.id && x.subtype === t.subtype);
+    const p1Unp = pool.filter(x => x.priority !== 'P0' && !practiced.has(x.text));
+    const pickPool = p1Unp.length ? p1Unp : pool.filter(x => !practiced.has(x.text)).length ? pool.filter(x => !practiced.has(x.text)) : pool;
+    if (!pickPool.length) return null;
+    const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+    return { isInterview: true, idx: INTERVIEW_TOPICS.indexOf(chosen), topic: chosen };
+  } else {
+    const pool = TOPICS.filter(x => x.id !== t.id && x.theme === t.theme);
+    const p1Unp = pool.filter(x => x.priority !== 'P0' && !practiced.has(x.text));
+    const pickPool = p1Unp.length ? p1Unp : pool.filter(x => !practiced.has(x.text)).length ? pool.filter(x => !practiced.has(x.text)) : pool;
+    if (!pickPool.length) return null;
+    const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+    return { isInterview: false, idx: TOPICS.indexOf(chosen), topic: chosen };
+  }
+}
+
+function jumpToStudyPractice(id, sibling) {
+  const t = findTopicObjById(id);
+  if (!t) return;
+  stopStudyMedia();
+  if (sibling) {
+    const sib = findSiblingVariant(t);
+    if (sib) {
+      if (sib.isInterview) startInterviewTopic(sib.idx);
+      else startBuiltinTopic(sib.idx);
+      return;
+    }
+  }
+  if (t.isInterview) startInterviewTopic(t.idx);
+  else startBuiltinTopic(t.idx);
+}
+
+function renderStudyDetail(opts = {}) {
+  if (!_studyCurrent) return;
+  const mastered = loadStudyMastered();
+  const isMastered = !!mastered[_studyCurrent.id];
+  const mBtn = document.getElementById('study-detail-master-btn');
+  if (mBtn) {
+    mBtn.classList.toggle('on', isMastered);
+    mBtn.textContent = isMastered ? '✓ 已掌握' : '标记已掌握';
+  }
+  const bodyEl = document.getElementById('study-detail-body');
+  const clipKey = `${_studyCurrent.kind}_${_studyCurrent.id}_${_studyCurrent.style || 'base'}`;
+
+  // ── 1. 论点积木详情 ──
+  if (_studyCurrent.kind === 'arg') {
+    const item = getAllStudyArgItems().find(a => a.id === _studyCurrent.id);
+    if (!item) return;
+    const charLen = item.body.replace(/\s+/g, '').length;
+    bodyEl.innerHTML = `
+      <div class="study-card-block">
+        <div class="hw-tag">${escapeHtml(item.theme)} · 论点积木</div>
+        <div style="font-size:17px;font-weight:700;line-height:1.45;">${escapeHtml(item.summary)}</div>
+        <div class="study-skel-list" style="margin-top:4px;">
+          ${item.directions.map((d, i) => `<div class="study-skel-row"><span class="study-skel-tag">展开 ${i + 1}</span><span>${escapeHtml(d)}</span></div>`).join('')}
+        </div>
+      </div>
+      ${_studyMasked ? `
+        <div class="study-mask-banner">正文已遮住 · 看着上方 3 条展开方向，用自己的话讲一遍</div>
+      ` : `
+        <div class="study-card-block">
+          <div class="study-block-head">
+            <span class="study-block-label">口语范段</span>
+            <span class="mono-num muted" style="font-size:11px;">${charLen} 字 · 约 ${Math.max(0.5, (charLen / 230)).toFixed(1)} 分钟</span>
+          </div>
+          <div class="study-demo-prose">${formatDemoWithHighlights(item.body, [])}</div>
+        </div>
+      `}
+      ${renderStudyRetellBar(clipKey)}
+    `;
+    return;
+  }
+
+  // ── 2. 我的好稿详情 ──
+  if (_studyCurrent.kind === 'article') {
+    const art = loadStudyArticles().find(a => a.id === _studyCurrent.id);
+    if (!art) return;
+    const charLen = art.body.replace(/\s+/g, '').length;
+    bodyEl.innerHTML = `
+      <div class="study-card-block">
+        <div class="flex between" style="align-items:center;">
+          <span class="hw-tag">我的好稿</span>
+          <button class="bank-ctrl-btn danger" onclick="deleteUserStudyArticle('${art.id}')">删除</button>
+        </div>
+        <div style="font-size:16px;font-weight:700;line-height:1.45;">${escapeHtml(art.title)}</div>
+        ${art.skeleton?.length ? `
+          <div class="study-skel-list" style="margin-top:4px;">
+            ${art.skeleton.map(s => `<div class="study-skel-row"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span>${escapeHtml(s.text)}</span></div>`).join('')}
+          </div>
+        ` : `
+          <button id="study-art-extract-btn" class="btn btn-ghost btn-sm" style="align-self:flex-start;" onclick="extractArticleSkeleton('${art.id}')">AI 拆出提词骨架</button>
+        `}
+      </div>
+      ${_studyMasked ? `
+        <div class="study-mask-banner">原文已遮住 · 看着上方骨架，把这段好表达复述进嘴里</div>
+      ` : `
+        <div class="study-card-block">
+          <div class="study-block-head">
+            <span class="study-block-label">原文</span>
+            <span class="mono-num muted" style="font-size:11px;">${charLen} 字</span>
+          </div>
+          <div class="study-demo-prose">${formatDemoWithHighlights(art.body, [])}</div>
+        </div>
+      `}
+      ${renderStudyRetellBar(clipKey)}
+    `;
+    return;
+  }
+
+  // ── 3. 母题 / 题库学习卡详情 ──
+  const t = findTopicObjById(_studyCurrent.id);
+  if (!t) return;
+  const st = _studyCurrent.style || 'plain';
+  const got = getStudyTopicCardData(t.id, st);
+  const card = got.data;
+  const baseSkel = card?.skeleton || got.fallbackBase?.skeleton || null;
+  const caseData = card?.caseCard || got.fallbackBase?.caseCard || null;
+  const savedSet = new Set(loadStudySavedCases().map(c => c.title));
+  const styles = [
+    { k: 'plain', label: '务实' },
+    { k: 'casual', label: '自然' },
+    { k: 'vivid', label: '画面' },
+    { k: 'stage', label: '舞台' },
+  ];
+  const styleBarHtml = `<div class="study-style-seg">
+    ${styles.map(x => `<button type="button" class="study-style-btn${st === x.k ? ' active' : ''}" onclick="switchStudyStyle('${x.k}')">${x.label}</button>`).join('')}
+  </div>`;
+
+  let demoSectionHtml = '';
+  if (opts.loading) {
+    const modelName = S.model || '当前模型';
+    demoSectionHtml = `<div class="study-card-block">
+      <div class="study-block-head"><span class="study-block-label">口语示范</span>${styleBarHtml}</div>
+      <div style="text-align:center;padding:24px 0;font-size:13px;color:var(--muted);">
+        正在按「${styles.find(x => x.k === st)?.label || st}」风格生成学习卡… <span id="study-gen-sec" class="mono-num">0s</span>
+        <div style="font-size:11px;margin-top:4px;opacity:.75;">${escapeHtml(modelName)}</div>
+        <button class="btn btn-ghost btn-sm" style="margin-top:12px;" onclick="cancelStudyGen()">取消</button>
+      </div>
+    </div>`;
+  } else if (opts.error) {
+    demoSectionHtml = `<div class="study-card-block">
+      <div class="study-block-head"><span class="study-block-label">口语示范</span>${styleBarHtml}</div>
+      <div style="text-align:center;padding:20px 0;font-size:13px;color:var(--muted);">
+        <div>${escapeHtml(opts.error)}</div>
+        <button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="generateStudyTopicCard('${t.id}','${st}')">重新生成</button>
+      </div>
+    </div>`;
+  } else if (!card) {
+    demoSectionHtml = `<div class="study-card-block">
+      <div class="study-block-head"><span class="study-block-label">口语示范</span>${styleBarHtml}</div>
+      <div style="text-align:center;padding:22px 0;font-size:13px;color:var(--muted);">
+        <div>本题「${styles.find(x => x.k === st)?.label || st}」风格尚未生成，生成后将永久缓存在本地</div>
+        <button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="generateStudyTopicCard('${t.id}','${st}')">生成学习卡</button>
+      </div>
+    </div>`;
+  } else if (_studyMasked) {
+    demoSectionHtml = `<div class="study-mask-banner">案例与示范已遮住 · 看着上方思维骨架，用自己的话讲一遍</div>`;
+  } else {
+    const cleanLen = (card.demo || '').replace(/\s+/g, '').length;
+    const estMin = (cleanLen / 230).toFixed(1);
+    const caseHtml = caseData ? `
+      <div class="study-case-box">
+        <div class="flex between" style="align-items:center;gap:8px;">
+          <strong style="font-size:13.5px;color:var(--text);">${escapeHtml(caseData.title)}</strong>
+          <button class="bank-ctrl-btn${savedSet.has(caseData.title) ? ' active' : ''}" onclick="toggleSaveStudyCaseByTitle('${caseData.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${savedSet.has(caseData.title) ? '★ 已藏' : '☆ 收进案例库'}</button>
+        </div>
+        <div style="font-size:13px;line-height:1.65;color:var(--text);">${escapeHtml(caseData.body)}</div>
+        ${caseData.tags?.length ? `<div class="flex gap-6" style="flex-wrap:wrap;">${caseData.tags.map(tg => `<span class="study-tag-chip">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
+      </div>` : '';
+
+    demoSectionHtml = `
+      ${caseHtml}
+      <div class="study-card-block">
+        <div class="study-block-head">
+          <span class="study-block-label">口语示范</span>
+          ${styleBarHtml}
+        </div>
+        <div class="study-demo-prose">${formatDemoWithHighlights(card.demo, card.highlights)}</div>
+        <div class="flex between" style="align-items:center;padding-top:6px;border-top:1px solid var(--divider);font-size:11.5px;color:var(--muted);">
+          <span class="mono-num">${cleanLen} 字 · 约 ${estMin} 分钟${card.highlights?.length ? ' · 淡橙底线为可迁移金句' : ''}</span>
+          ${got.source === 'cache' ? `<button class="bank-ctrl-btn" onclick="generateStudyTopicCard('${t.id}','${st}',true)">重写</button>` : '<span>离线秒开</span>'}
+        </div>
+      </div>`;
+  }
+
+  const sib = findSiblingVariant(t);
+  bodyEl.innerHTML = `
+    <div class="study-card-block">
+      <div class="flex between" style="align-items:center;gap:8px;">
+        <div class="flex gap-6" style="align-items:center;flex-wrap:wrap;">
+          ${t.priority === 'P0' ? '<span class="bank-p0-pill">P0 母题</span>' : `<span class="hw-tag">${t.priority || 'P1'}</span>`}
+          <span class="hw-tag">${escapeHtml(t.isInterview ? (t.subtype || '结构化') : (t.theme || '表达'))}</span>
+          ${(t.examTags || []).map(tg => `<span class="hw-tag" style="color:var(--text);">${escapeHtml(tg)}</span>`).join('')}
+          ${t.source ? `<span class="hw-tag">${escapeHtml(t.source)}</span>` : ''}
+        </div>
+        <button class="bank-ctrl-btn" onclick="jumpToStudyPractice('${t.id}',false)">直接实战 ›</button>
+      </div>
+      <div style="font-size:15.5px;font-weight:700;line-height:1.55;color:var(--text);">${escapeHtml(t.text)}</div>
+    </div>
+
+    ${baseSkel ? `
+      <div class="study-card-block">
+        <div class="study-block-head">
+          <span class="study-block-label">思维骨架</span>
+          <span class="muted" style="font-size:11px;">遮住正文时保留作提词</span>
+        </div>
+        <div class="study-skel-list">
+          ${baseSkel.map(s => `<div class="study-skel-row"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span>${escapeHtml(s.text)}</span></div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    ${demoSectionHtml}
+    ${card ? renderStudyRetellBar(clipKey) : ''}
+
+    ${sib ? `
+      <div class="study-variant-link" onclick="jumpToStudyPractice('${t.id}',true)">
+        <div>
+          <div style="font-size:11px;color:var(--muted);">检验吸收 · 练一道同母题变体</div>
+          <div style="font-size:13px;font-weight:600;margin-top:2px;">${escapeHtml(sib.topic.text.slice(0, 26))}${sib.topic.text.length > 26 ? '…' : ''}</div>
+        </div>
+        <span style="color:var(--muted);font-size:15px;">›</span>
+      </div>
+    ` : ''}
+  `;
 }
 
 /* ═══════════════════════════════════════
