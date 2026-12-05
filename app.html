@@ -1429,43 +1429,148 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 }
 .study-card-block {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 10px;
+  border-radius: 14px; padding: 16px 16px;
+  display: flex; flex-direction: column; gap: 11px;
+  box-shadow: var(--card-shadow);
 }
 .study-block-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .study-block-label {
-  font-size: 11px; font-weight: 700; letter-spacing: .08em;
-  color: var(--muted); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  color: var(--muted);
 }
+.study-orange-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+.study-topic-eyebrow {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--muted);
+}
+.study-topic-tags-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding-top: 10px; border-top: 1px solid var(--divider);
+}
+.study-exam-pill {
+  font-size: 11px; font-weight: 500; color: var(--text);
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 8px; line-height: 1.35;
+}
+.study-tag-edit-btn {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  background: none; border: 1px dashed var(--border-light);
+  border-radius: 6px; padding: 3px 8px; line-height: 1.35; cursor: pointer;
+}
+.study-tag-edit-btn.active {
+  color: var(--gold2); border-color: var(--gold); background: var(--gold-bg);
+}
+.study-tag-picker {
+  background: var(--tape-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 11px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.study-tag-opt {
+  font-size: 11.5px; font-weight: 500; color: var(--muted);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 7px; padding: 4px 10px; cursor: pointer; line-height: 1.35;
+  white-space: nowrap; flex-shrink: 0;
+}
+.study-tag-opt.selected {
+  background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600;
+}
+.study-subtag-bar {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
+  padding: 2px 12px 2px 0;
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+}
+.study-subtag-bar::-webkit-scrollbar { display: none; }
+.study-subtag-pill {
+  font-size: 11.5px; font-weight: 500; color: var(--muted);
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 99px; padding: 3px 10px; line-height: 1.4;
+  white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.study-subtag-pill.active {
+  background: var(--gold-bg); color: var(--gold2);
+  border-color: var(--gold-border2); font-weight: 600;
+}
+.study-demo-actions {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  background: var(--tape-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 3px;
+}
+.study-demo-act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  background: var(--card); border: 1px solid transparent; border-radius: 7px;
+  padding: 7px 4px; font-size: 12px; font-weight: 600; color: var(--text);
+  cursor: pointer; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: background .12s, border-color .12s;
+}
+.study-demo-act-btn:active { background: var(--card2); }
+.study-demo-act-btn svg { opacity: .72; flex-shrink: 0; }
 .study-skel-list {
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 0;
 }
 .study-skel-row {
-  display: flex; align-items: baseline; gap: 8px;
-  font-size: 13.5px; line-height: 1.55; color: var(--text);
+  display: flex; align-items: baseline; gap: 7px;
+  padding: 5.5px 0; border-top: 1px solid var(--divider);
+  font-size: 13.5px; line-height: 1.48; color: var(--text);
 }
+.study-skel-row:first-child { padding-top: 2px; border-top: none; }
+.study-skel-row:last-child { padding-bottom: 0; }
+.study-skel-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px; font-weight: 600; color: var(--muted);
+  flex-shrink: 0; width: 15px; opacity: .7;
+}
+.study-skel-body { flex: 1; min-width: 0; }
 .study-skel-tag {
-  font-size: 11.5px; font-weight: 700; color: var(--text);
-  background: var(--card2); border: 1px solid var(--border);
-  border-radius: 6px; padding: 1px 7px; flex-shrink: 0; white-space: nowrap;
+  font-weight: 700; color: var(--text); margin-right: 4px;
 }
-.study-case-box {
-  background: var(--tape-bg); border: 1px solid var(--border);
-  border-left: 3px solid var(--gold); border-radius: 10px;
-  padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;
+.study-skel-sep {
+  color: var(--muted); margin-right: 4px; opacity: .6;
 }
 .study-demo-prose {
-  font-size: 15px; line-height: 1.85; color: var(--text);
-  display: flex; flex-direction: column; gap: 12px;
+  font-size: 15px; line-height: 1.88; color: var(--text);
+  display: flex; flex-direction: column; gap: 13px; letter-spacing: .01em;
 }
 .study-demo-prose p { margin: 0; }
 .study-hl {
   background: var(--gold-bg);
   border-bottom: 1.5px solid var(--gold2);
-  padding: 1px 2px; border-radius: 3px;
+  padding: 0 2px 1px; border-radius: 2px;
 }
+.study-ver-bar {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  padding-bottom: 2px; scrollbar-width: none;
+}
+.study-ver-bar::-webkit-scrollbar { display: none; }
+.study-ver-pill {
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 99px; padding: 4px 10px; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
+}
+.study-ver-pill.active {
+  background: var(--text); color: var(--bg); border-color: var(--text);
+}
+.study-demo-editor {
+  display: flex; flex-direction: column; gap: 9px;
+}
+.study-demo-editor input,
+.study-demo-editor textarea {
+  width: 100%; box-sizing: border-box; font-family: inherit;
+  background: var(--tape-bg); border: 1px solid var(--border);
+  border-radius: 9px; color: var(--text); outline: none;
+}
+.study-demo-editor input { font-size: 13px; padding: 8px 10px; }
+.study-demo-editor textarea { font-size: 14.5px; line-height: 1.75; padding: 10px 12px; resize: vertical; }
 .study-style-seg {
   display: inline-flex; gap: 2px; background: var(--card2);
   border: 1px solid var(--border); border-radius: 8px; padding: 2px;
@@ -2916,7 +3021,7 @@ body.demo-on .hw-dock { margin-bottom: -16px; }
 /* ═══════════════════════════════════════
    APP
 ═══════════════════════════════════════ */
-const APP_VERSION = '2026-12-05 15:52';
+const APP_VERSION = '2026-12-05 16:51';
 // TOPICS 和 INTERVIEW_TOPICS 已移至 topics.js
 // TOPICS 已移至 topics.js
 
@@ -9499,6 +9604,7 @@ function handleFavBtn(btn, event) {
 }
 
 function renderTopicsPage() {
+  if (typeof applyCustomExamTags === 'function') applyCustomExamTags();
   const practiced = practicedTopicSet();
   const bestScores = topicBestScoreMap();
   const favs = loadFavorites();
@@ -9897,6 +10003,10 @@ function deleteCustomTopic(i) {
 let _studyTab = 'topics';          // 'topics' | 'args' | 'cases'
 let _studyTopicTrack = 'all';      // 'all' | 'interview' | 'free'
 let _studyExamDim = 'all';         // 'all' | '核心价值' | '思维方式' | '群众工作' | '辩证思维' | '热点专题' | '实务'
+let _studyExamSubTag = 'all';      // 二级考点细分筛选
+let _studyTagPickerOpen = false;   // 详情页标签编辑器展开态
+let _studyTagPickerDim = '核心价值';
+let _studyDemoEditMode = null;     // null | 'edit' | 'new'
 let _studyUnmasteredOnly = false;
 let _studyArgTheme = 'all';
 let _studyCaseFilter = 'all';      // 'all' | 'capsules' | 'saved' | 'articles'
@@ -9942,6 +10052,62 @@ function loadStudyArticles() {
 }
 function saveStudyArticles(arr) {
   try { localStorage.setItem('mrs_study_articles', JSON.stringify(arr)); } catch {}
+}
+function loadCustomExamTags() {
+  try { return JSON.parse(localStorage.getItem('mrs_custom_exam_tags') || '{}'); } catch { return {}; }
+}
+function saveCustomExamTags(obj) {
+  try { localStorage.setItem('mrs_custom_exam_tags', JSON.stringify(obj)); } catch {}
+}
+function applyCustomExamTags() {
+  const map = loadCustomExamTags();
+  INTERVIEW_TOPICS.forEach(t => {
+    if (Array.isArray(map[t.id])) t.examTags = [...map[t.id]];
+  });
+  TOPICS.forEach(t => {
+    if (Array.isArray(map[t.id])) t.examTags = [...map[t.id]];
+  });
+}
+const STUDY_TAG_CATALOG = {
+  '核心价值': ['实干', '坚持', '攻坚斗争', '廉洁与自我革命', '自省', '政绩观', '青年担当与奋斗', '责任担当'],
+  '思维方式': ['实事求是', '调查研究', '守正创新', '前瞻思维', '统筹思维', '底线思维', '法治思维', '变局应变', '精准思维', '历史思维', '团队与协同'],
+  '群众工作': ['群众路线', '民生保障', '换位思考', '基层矛盾化解'],
+  '辩证思维': ['效率与公平', '留痕与实效', '以理服人与以情服人', '德与才', '求稳与求变', '谋定后动与边干边调', '严管与厚爱', '标准化与个性化', '面面俱到与重点突破', '发展与保护', '有为与有位'],
+  '热点专题': ['共同富裕与城乡', '数字治理与科技', '文旅与烟火治理', '新就业与青年', '绿色发展与文化'],
+};
+function toggleStudyTagPicker() {
+  _studyTagPickerOpen = !_studyTagPickerOpen;
+  renderStudyDetail();
+}
+function toggleTopicExamTag(topicId, fullTag) {
+  const t = findTopicObjById(topicId);
+  if (!t) return;
+  const raw = t.isInterview ? INTERVIEW_TOPICS[t.idx] : TOPICS[t.idx];
+  const cur = Array.isArray(raw.examTags) ? [...raw.examTags] : [];
+  const i = cur.indexOf(fullTag);
+  if (i >= 0) cur.splice(i, 1);
+  else cur.push(fullTag);
+  raw.examTags = cur;
+  const map = loadCustomExamTags();
+  map[topicId] = cur;
+  saveCustomExamTags(map);
+  renderStudyDetail();
+}
+function addCustomTopicExamTag(topicId) {
+  const inp = document.getElementById('study-custom-tag-in');
+  const val = (inp?.value || '').trim();
+  if (!val) return;
+  const full = val.includes('·') ? val : `${_studyTagPickerDim}·${val}`;
+  const t = findTopicObjById(topicId);
+  if (!t) return;
+  const raw = t.isInterview ? INTERVIEW_TOPICS[t.idx] : TOPICS[t.idx];
+  const cur = Array.isArray(raw.examTags) ? [...raw.examTags] : [];
+  if (!cur.includes(full)) cur.push(full);
+  raw.examTags = cur;
+  const map = loadCustomExamTags();
+  map[topicId] = cur;
+  saveCustomExamTags(map);
+  renderStudyDetail();
 }
 
 function stopStudyMedia() {
@@ -10047,12 +10213,34 @@ function renderStudyList() {
   const styleLabelMap = { plain: '务实', casual: '自然', vivid: '画面', stage: '舞台' };
 
   if (_studyTab === 'topics') {
+    applyCustomExamTags();
     const p0I = INTERVIEW_TOPICS.filter(t => t.priority === 'P0');
     const p0E = TOPICS.filter(t => t.priority === 'P0');
     let list = _studyTopicTrack === 'interview' ? p0I : _studyTopicTrack === 'free' ? p0E : [...p0I, ...p0E];
+    let subTagOpts = [];
     if (_studyTopicTrack === 'interview' && _studyExamDim !== 'all') {
-      if (_studyExamDim === '实务') list = list.filter(t => t.subtype !== '综合分析');
-      else list = list.filter(t => (t.examTags || []).some(tg => tg.startsWith(_studyExamDim + '·')));
+      if (_studyExamDim === '实务') {
+        list = list.filter(t => t.subtype !== '综合分析');
+        _studyExamSubTag = 'all';
+      } else {
+        const prefix = _studyExamDim + '·';
+        list = list
+          .filter(t => (t.examTags || []).some(tg => tg.startsWith(prefix)))
+          .sort((a, b) => {
+            const aPrimary = (a.examTags?.[0] || '').startsWith(prefix) ? 0 : 1;
+            const bPrimary = (b.examTags?.[0] || '').startsWith(prefix) ? 0 : 1;
+            return aPrimary - bPrimary;
+          });
+        const tagSet = new Set();
+        list.forEach(t => (t.examTags || []).forEach(tg => { if (tg.startsWith(prefix)) tagSet.add(tg); }));
+        subTagOpts = [...tagSet];
+        if (_studyExamSubTag !== 'all' && !tagSet.has(_studyExamSubTag)) _studyExamSubTag = 'all';
+        if (_studyExamSubTag !== 'all') {
+          list = list.filter(t => (t.examTags || []).includes(_studyExamSubTag));
+        }
+      }
+    } else {
+      _studyExamSubTag = 'all';
     }
     const baseTotal = list.length;
     const doneCnt = list.filter(t => mastered[t.id]).length;
@@ -10061,16 +10249,20 @@ function renderStudyList() {
     const dimBarHtml = _studyTopicTrack === 'interview' ? `
       <div class="filter-bar">
         ${['all', '核心价值', '思维方式', '群众工作', '辩证思维', '热点专题', '实务'].map(d =>
-          `<button class="filter-btn${_studyExamDim === d ? ' active' : ''}" onclick="_studyExamDim='${d}';renderStudyList()">${d === 'all' ? '全部维度' : d === '实务' ? '实务四类' : d}</button>`
+          `<button class="filter-btn${_studyExamDim === d ? ' active' : ''}" onclick="_studyExamDim='${d}';_studyExamSubTag='all';renderStudyList()">${d === 'all' ? '全部维度' : d === '实务' ? '实务四类' : d}</button>`
         ).join('')}
-      </div>` : '';
+      </div>${subTagOpts.length > 1 ? `
+      <div class="study-subtag-bar">
+        <button class="study-subtag-pill${_studyExamSubTag === 'all' ? ' active' : ''}" onclick="_studyExamSubTag='all';renderStudyList()">全部</button>
+        ${subTagOpts.map(tg => `<button class="study-subtag-pill${_studyExamSubTag === tg ? ' active' : ''}" onclick="_studyExamSubTag='${tg.replace(/'/g,"\\'")}';renderStudyList()">${escapeHtml(tg.split('·')[1] || tg)}</button>`).join('')}
+      </div>` : ''}` : '';
 
     ctrlEl.innerHTML = `
       <div class="topics-ctrl-row">
         <div class="topics-mini-switch">
-          <button class="${_studyTopicTrack === 'all' ? 'active' : ''}" onclick="_studyTopicTrack='all';_studyExamDim='all';renderStudyList()">全部 ${p0I.length + p0E.length}</button>
+          <button class="${_studyTopicTrack === 'all' ? 'active' : ''}" onclick="_studyTopicTrack='all';_studyExamDim='all';_studyExamSubTag='all';renderStudyList()">全部 ${p0I.length + p0E.length}</button>
           <button class="${_studyTopicTrack === 'interview' ? 'active' : ''}" onclick="_studyTopicTrack='interview';renderStudyList()">结构化 ${p0I.length}</button>
-          <button class="${_studyTopicTrack === 'free' ? 'active' : ''}" onclick="_studyTopicTrack='free';_studyExamDim='all';renderStudyList()">表达 ${p0E.length}</button>
+          <button class="${_studyTopicTrack === 'free' ? 'active' : ''}" onclick="_studyTopicTrack='free';_studyExamDim='all';_studyExamSubTag='all';renderStudyList()">表达 ${p0E.length}</button>
         </div>
         <button class="topics-chip-toggle${_studyUnmasteredOnly ? ' active' : ''}" onclick="_studyUnmasteredOnly=!_studyUnmasteredOnly;renderStudyList()">未掌握</button>
         <span class="mono-num muted" style="font-size:11.5px;margin-left:auto;">${doneCnt}/${baseTotal}</span>
@@ -10085,7 +10277,15 @@ function renderStudyList() {
       const isI = t.id.startsWith('I');
       const bankCard = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[t.id]) ? STUDY_BANK[t.id] : null;
       const stLabel = styleLabelMap[(bankCard && bankCard.style) || t.defaultStyle || 'plain'] || '务实';
-      const subTag = isI ? (t.examTags?.length ? t.examTags[0] : ('结构化 · ' + (t.subtype || '综合分析'))) : (t.theme || '表达');
+      let tagList = [];
+      if (isI && t.examTags?.length) {
+        tagList = [...t.examTags];
+        if (_studyTopicTrack === 'interview' && _studyExamDim !== 'all' && _studyExamDim !== '实务') {
+          const pfx = _studyExamDim + '·';
+          tagList.sort((a, b) => (a.startsWith(pfx) ? 0 : 1) - (b.startsWith(pfx) ? 0 : 1));
+        }
+      }
+      const subTag = isI ? (tagList.length ? tagList.join(' · ') : ('结构化 · ' + (t.subtype || '综合分析'))) : (t.theme || '表达');
       return `<div class="study-item${isDone ? ' mastered' : ''}" onclick="openStudyTopicById('${t.id}','study')">
         <div class="study-item-title">${escapeHtml(t.text)}</div>
         <div class="study-item-meta">
@@ -10278,12 +10478,16 @@ function deleteUserStudyArticle(id) {
 
 function openStudyTopicById(id, returnTo = 'study') {
   stopStudyMedia();
+  applyCustomExamTags();
   const t = findTopicObjById(id);
   if (!t) return;
   const bankCard = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[id]) ? STUDY_BANK[id] : null;
   const defaultSt = (bankCard && bankCard.style) || t.defaultStyle || (t.isInterview ? 'plain' : 'casual');
   _studyCurrent = { kind: 'topic', id, style: defaultSt, returnTo };
   _studyMasked = false;
+  _studyTagPickerOpen = false;
+  _studyDemoEditMode = null;
+  if (t.examTags?.length) _studyTagPickerDim = t.examTags[0].split('·')[0] || '核心价值';
   document.getElementById('study-list-view').style.display = 'none';
   document.getElementById('study-detail-view').style.display = 'flex';
   const backBtn = document.getElementById('study-detail-back-btn');
@@ -10527,13 +10731,152 @@ function parseStudyCardLLM(raw, style) {
   };
 }
 
-function getStudyTopicCardData(id, style) {
+function loadStudyVersions() {
+  try { return JSON.parse(localStorage.getItem('mrs_study_versions') || '{}'); } catch { return {}; }
+}
+function saveStudyVersions(obj) {
+  try { localStorage.setItem('mrs_study_versions', JSON.stringify(obj)); } catch {}
+}
+
+function getStudyVersionState(id, style) {
   const bank = (typeof STUDY_BANK !== 'undefined' && STUDY_BANK[id]) ? STUDY_BANK[id] : null;
-  if (bank && bank.style === style) return { data: bank, source: 'static' };
-  const cache = loadStudyCache();
   const ck = `${id}_${style}`;
-  if (cache[ck]) return { data: cache[ck], source: 'cache' };
-  return { data: null, source: 'none', fallbackBase: bank };
+  const store = loadStudyVersions();
+  let bucket = store[ck];
+
+  // 兼容旧版单条缓存：自动迁入版本列表
+  const legacyCache = loadStudyCache();
+  if (legacyCache[ck] && (!bucket || !bucket.list || !bucket.list.length)) {
+    bucket = {
+      activeId: 'legacy_ai',
+      list: [{ id: 'legacy_ai', label: 'AI 版本 1', source: 'ai', ...legacyCache[ck], updatedAt: Date.now() }],
+    };
+    store[ck] = bucket;
+    saveStudyVersions(store);
+    delete legacyCache[ck];
+    saveStudyCache(legacyCache);
+  }
+
+  const versions = [];
+  if (bank && bank.style === style) {
+    versions.push({ id: 'builtin', label: '预置版', readonly: true, source: 'static', ...bank });
+  }
+  if (bucket && Array.isArray(bucket.list)) {
+    bucket.list.forEach(v => versions.push(v));
+  }
+
+  let active = null;
+  if (versions.length) {
+    const wanted = bucket?.activeId;
+    active = versions.find(v => v.id === wanted) || versions[0];
+  }
+  return { versions, active, fallbackBase: bank };
+}
+
+function getStudyTopicCardData(id, style) {
+  const st = getStudyVersionState(id, style);
+  return {
+    data: st.active,
+    versions: st.versions,
+    source: st.active ? (st.active.readonly ? 'static' : (st.active.source || 'user')) : 'none',
+    fallbackBase: st.fallbackBase,
+  };
+}
+
+function selectStudyVersion(verId) {
+  if (!_studyCurrent || _studyCurrent.kind !== 'topic') return;
+  const ck = `${_studyCurrent.id}_${_studyCurrent.style}`;
+  const store = loadStudyVersions();
+  if (!store[ck]) store[ck] = { activeId: verId, list: [] };
+  else store[ck].activeId = verId;
+  saveStudyVersions(store);
+  _studyDemoEditMode = null;
+  renderStudyDetail();
+}
+
+function startStudyDemoEdit(mode) {
+  _studyDemoEditMode = mode; // 'edit' | 'new'
+  _studyMasked = false;
+  renderStudyDetail();
+  setTimeout(() => {
+    const ta = document.getElementById('study-edit-demo');
+    if (ta) ta.focus();
+  }, 30);
+}
+
+function cancelStudyDemoEdit() {
+  _studyDemoEditMode = null;
+  renderStudyDetail();
+}
+
+function saveStudyDemoEdit(saveAsNew = false) {
+  if (!_studyCurrent || _studyCurrent.kind !== 'topic') return;
+  const id = _studyCurrent.id;
+  const style = _studyCurrent.style;
+  const labelIn = (document.getElementById('study-edit-label')?.value || '').trim();
+  const demoIn = (document.getElementById('study-edit-demo')?.value || '').trim();
+  const hlIn = (document.getElementById('study-edit-hl')?.value || '').trim();
+  if (!demoIn) { alert('示范正文不能为空'); return; }
+
+  const highlights = hlIn
+    ? hlIn.split(/\n|；|;/).map(s => s.trim()).filter(s => s && demoIn.includes(s)).slice(0, 3)
+    : [];
+
+  const ck = `${id}_${style}`;
+  const store = loadStudyVersions();
+  if (!store[ck]) store[ck] = { activeId: 'builtin', list: [] };
+  const bucket = store[ck];
+  const st = getStudyVersionState(id, style);
+  const cur = st.active;
+
+  const mustCreateNew = saveAsNew || _studyDemoEditMode === 'new' || !cur || cur.readonly;
+  if (mustCreateNew) {
+    const nextNum = bucket.list.length + 1;
+    const newId = 'v_' + Date.now();
+    const fallbackLabel = _studyDemoEditMode === 'new' ? `自写版 ${nextNum}` : `我的修改 ${nextNum}`;
+    bucket.list.push({
+      id: newId,
+      label: labelIn || fallbackLabel,
+      style,
+      skeleton: cur?.skeleton || st.fallbackBase?.skeleton || null,
+      caseCard: cur?.caseCard || st.fallbackBase?.caseCard || null,
+      highlights,
+      demo: demoIn,
+      source: _studyDemoEditMode === 'new' ? 'user' : 'edited',
+      updatedAt: Date.now(),
+    });
+    bucket.activeId = newId;
+  } else {
+    const target = bucket.list.find(v => v.id === cur.id);
+    if (target) {
+      target.label = labelIn || target.label;
+      target.demo = demoIn;
+      target.highlights = highlights;
+      target.updatedAt = Date.now();
+    }
+  }
+  saveStudyVersions(store);
+  _studyDemoEditMode = null;
+  renderStudyDetail();
+}
+
+function deleteCurrentStudyVersion() {
+  if (!_studyCurrent || _studyCurrent.kind !== 'topic') return;
+  const id = _studyCurrent.id;
+  const style = _studyCurrent.style;
+  const st = getStudyVersionState(id, style);
+  if (!st.active || st.active.readonly) return;
+  if (!confirm(`确定删除「${st.active.label}」吗？`)) return;
+  const ck = `${id}_${style}`;
+  const store = loadStudyVersions();
+  const bucket = store[ck];
+  if (!bucket) return;
+  bucket.list = (bucket.list || []).filter(v => v.id !== st.active.id);
+  const nextList = getStudyVersionState(id, style).versions.filter(v => v.id !== st.active.id);
+  bucket.activeId = nextList.length ? nextList[nextList.length - 1].id : 'builtin';
+  saveStudyVersions(store);
+  _studyDemoEditMode = null;
+  renderStudyDetail();
 }
 
 function switchStudyStyle(style) {
@@ -10541,24 +10884,21 @@ function switchStudyStyle(style) {
   if (_studyCurrent.style === style) return;
   stopStudyMedia();
   _studyCurrent.style = style;
+  _studyDemoEditMode = null;
   renderStudyDetail();
   const got = getStudyTopicCardData(_studyCurrent.id, style);
   if (!got.data) generateStudyTopicCard(_studyCurrent.id, style);
 }
 
-async function generateStudyTopicCard(id, style, forceRegen = false) {
+async function generateStudyTopicCard(id, style, appendNew = false) {
   const t = findTopicObjById(id);
   if (!t) return;
   if (!S.apiKey) {
-    alert('请先在设置中配置 API Key 后再生成其他风格或 P1/P2 学习卡');
+    alert('请先在设置中配置 API Key 后再生成新版本或 P1/P2 学习卡');
     return;
   }
-  if (forceRegen) {
-    const cache = loadStudyCache();
-    delete cache[`${id}_${style}`];
-    saveStudyCache(cache);
-  }
   stopStudyMedia();
+  _studyDemoEditMode = null;
   const ctrl = new AbortController();
   _studyGenAbort = ctrl;
   _studyGenSec = 0;
@@ -10585,9 +10925,20 @@ async function generateStudyTopicCard(id, style, forceRegen = false) {
     _studyGenAbort = null;
     if (!raw || !raw.trim()) throw new Error('模型返回为空，请重试');
     const parsed = parseStudyCardLLM(raw, style);
-    const cache = loadStudyCache();
-    cache[`${id}_${style}`] = parsed;
-    saveStudyCache(cache);
+    const ck = `${id}_${style}`;
+    const store = loadStudyVersions();
+    if (!store[ck]) store[ck] = { activeId: 'builtin', list: [] };
+    const aiCount = store[ck].list.filter(v => v.source === 'ai').length + 1;
+    const newId = 'ai_' + Date.now();
+    store[ck].list.push({
+      id: newId,
+      label: `AI 版本 ${aiCount}`,
+      source: 'ai',
+      ...parsed,
+      updatedAt: Date.now(),
+    });
+    store[ck].activeId = newId;
+    saveStudyVersions(store);
     renderStudyDetail();
   } catch (e) {
     clearTimeout(timeoutId);
@@ -10692,7 +11043,7 @@ function renderStudyDetail(opts = {}) {
         <div class="hw-tag">${escapeHtml(item.theme)} · 论点积木</div>
         <div style="font-size:17px;font-weight:700;line-height:1.45;">${escapeHtml(item.summary)}</div>
         <div class="study-skel-list" style="margin-top:4px;">
-          ${item.directions.map((d, i) => `<div class="study-skel-row"><span class="study-skel-tag">展开 ${i + 1}</span><span>${escapeHtml(d)}</span></div>`).join('')}
+          ${item.directions.map((d, i) => `<div class="study-skel-row"><span class="study-skel-num">${String(i + 1).padStart(2, '0')}</span><div class="study-skel-body"><span>${escapeHtml(d)}</span></div></div>`).join('')}
         </div>
       </div>
       ${_studyMasked ? `
@@ -10725,7 +11076,7 @@ function renderStudyDetail(opts = {}) {
         <div style="font-size:16px;font-weight:700;line-height:1.45;">${escapeHtml(art.title)}</div>
         ${art.skeleton?.length ? `
           <div class="study-skel-list" style="margin-top:4px;">
-            ${art.skeleton.map(s => `<div class="study-skel-row"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span>${escapeHtml(s.text)}</span></div>`).join('')}
+            ${art.skeleton.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span class="study-skel-sep">·</span><span>${escapeHtml(s.text)}</span></div></div>`).join('')}
           </div>
         ` : `
           <button id="study-art-extract-btn" class="btn btn-ghost btn-sm" style="align-self:flex-start;" onclick="extractArticleSkeleton('${art.id}')">AI 拆出提词骨架</button>
@@ -10785,28 +11136,69 @@ function renderStudyDetail(opts = {}) {
         <button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="generateStudyTopicCard('${t.id}','${st}')">重新生成</button>
       </div>
     </div>`;
-  } else if (!card) {
+  } else if (!card && _studyDemoEditMode !== 'new') {
     demoSectionHtml = `<div class="study-card-block">
       <div class="study-block-head"><span class="study-block-label">口语示范</span>${styleBarHtml}</div>
       <div style="text-align:center;padding:22px 0;font-size:13px;color:var(--muted);">
-        <div>本题「${styles.find(x => x.k === st)?.label || st}」风格尚未生成，生成后将永久缓存在本地</div>
-        <button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="generateStudyTopicCard('${t.id}','${st}')">生成学习卡</button>
+        <div>本题「${styles.find(x => x.k === st)?.label || st}」风格尚未生成，可 AI 生成或直接自写保存</div>
+        <div class="flex gap-8" style="justify-content:center;margin-top:12px;">
+          <button class="btn btn-gold btn-sm" onclick="generateStudyTopicCard('${t.id}','${st}',true)">AI 生成一版</button>
+          <button class="btn btn-ghost btn-sm" onclick="startStudyDemoEdit('new')">+ 自写一版</button>
+        </div>
       </div>
     </div>`;
   } else if (_studyMasked) {
     demoSectionHtml = `<div class="study-mask-banner">案例与示范已遮住 · 看着上方思维骨架，用自己的话讲一遍</div>`;
   } else {
-    const cleanLen = (card.demo || '').replace(/\s+/g, '').length;
+    const cleanLen = (card?.demo || '').replace(/\s+/g, '').length;
     const estMin = (cleanLen / 230).toFixed(1);
-    const caseHtml = caseData ? `
-      <div class="study-case-box">
-        <div class="flex between" style="align-items:center;gap:8px;">
-          <strong style="font-size:13.5px;color:var(--text);">${escapeHtml(caseData.title)}</strong>
-          <button class="bank-ctrl-btn${savedSet.has(caseData.title) ? ' active' : ''}" onclick="toggleSaveStudyCaseByTitle('${caseData.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${savedSet.has(caseData.title) ? '★ 已藏' : '☆ 收进案例库'}</button>
-        </div>
-        <div style="font-size:13px;line-height:1.65;color:var(--text);">${escapeHtml(caseData.body)}</div>
-        ${caseData.tags?.length ? `<div class="flex gap-6" style="flex-wrap:wrap;">${caseData.tags.map(tg => `<span class="study-tag-chip">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
+    const versions = got.versions || [];
+    const verBarHtml = versions.length > 1 ? `
+      <div class="study-ver-bar">
+        ${versions.map(v => `<button type="button" class="study-ver-pill${card && v.id === card.id ? ' active' : ''}" onclick="selectStudyVersion('${v.id}')">${escapeHtml(v.label)}</button>`).join('')}
       </div>` : '';
+
+    const caseHtml = caseData ? `
+      <div class="study-card-block" style="gap:9px;">
+        <div class="study-block-head">
+          <span class="study-block-label"><span class="study-orange-dot"></span>案例胶囊</span>
+          <button class="bank-ctrl-btn${savedSet.has(caseData.title) ? ' active' : ''}" onclick="toggleSaveStudyCaseByTitle('${caseData.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${savedSet.has(caseData.title) ? '★ 已收藏' : '☆ 收进案例库'}</button>
+        </div>
+        <div style="font-size:14.5px;font-weight:700;color:var(--text);line-height:1.4;">${escapeHtml(caseData.title)}</div>
+        <div style="font-size:13.5px;line-height:1.74;color:var(--text);opacity:.88;">${escapeHtml(caseData.body)}</div>
+        ${caseData.tags?.length ? `<div class="flex gap-6" style="flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--divider);">${caseData.tags.map(tg => `<span class="study-tag-chip">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
+      </div>` : '';
+
+    const isEditing = _studyDemoEditMode === 'edit' || _studyDemoEditMode === 'new';
+    const editLabelVal = _studyDemoEditMode === 'new' ? '' : (card?.readonly ? '我的修改' : (card?.label || ''));
+    const editDemoVal = _studyDemoEditMode === 'new' ? '' : (card?.demo || '');
+    const editHlVal = _studyDemoEditMode === 'new' ? '' : ((card?.highlights || []).join('\n'));
+
+    const editSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2L5.5 12.5H3.5v-2l8-8z"/></svg>';
+    const plusSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>';
+    const sparkSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2l1.4 4.1L13.5 7.5l-4.1 1.4L8 13l-1.4-4.1L2.5 7.5l4.1-1.4L8 2z"/></svg>';
+
+    const demoBodyHtml = isEditing ? `
+      <div class="study-demo-editor">
+        <input id="study-edit-label" type="text" value="${escapeHtml(editLabelVal)}" placeholder="版本名称（如：我的终稿 / 比赛版 / 精简版）" maxlength="20"/>
+        <textarea id="study-edit-demo" rows="10" placeholder="输入或修改口语示范正文，段落间空一行…">${escapeHtml(editDemoVal)}</textarea>
+        <input id="study-edit-hl" type="text" value="${escapeHtml(editHlVal)}" placeholder="文内高亮金句（选填，多句用分号 ； 隔开）"/>
+        <div class="flex gap-8">
+          <button type="button" class="btn btn-gold btn-sm" style="flex:2;" onclick="saveStudyDemoEdit(false)">${card?.readonly || _studyDemoEditMode === 'new' ? '保存为新版本' : '保存修改'}</button>
+          ${_studyDemoEditMode === 'edit' && card && !card.readonly ? `<button type="button" class="btn btn-ghost btn-sm" style="flex:1.3;" onclick="saveStudyDemoEdit(true)">另存新版本</button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="cancelStudyDemoEdit()">取消</button>
+        </div>
+      </div>` : `
+      <div class="study-demo-prose">${formatDemoWithHighlights(card.demo, card.highlights)}</div>
+      <div class="flex between" style="align-items:center;padding-top:8px;border-top:1px solid var(--divider);font-size:11.5px;color:var(--muted);">
+        <span class="mono-num">${cleanLen} 字 · 约 ${estMin} 分钟${card.highlights?.length ? ' · 底线为金句' : ''}</span>
+        ${!card.readonly ? `<button class="bank-ctrl-btn danger" onclick="deleteCurrentStudyVersion()">删除此版</button>` : '<span>预置底稿</span>'}
+      </div>
+      <div class="study-demo-actions">
+        <button type="button" class="study-demo-act-btn" onclick="startStudyDemoEdit('edit')">${editSvg}<span>修改本版</span></button>
+        <button type="button" class="study-demo-act-btn" onclick="startStudyDemoEdit('new')">${plusSvg}<span>自写一版</span></button>
+        <button type="button" class="study-demo-act-btn" onclick="generateStudyTopicCard('${t.id}','${st}',true)">${sparkSvg}<span>AI 新生成</span></button>
+      </div>`;
 
     demoSectionHtml = `
       ${caseHtml}
@@ -10815,37 +11207,59 @@ function renderStudyDetail(opts = {}) {
           <span class="study-block-label">口语示范</span>
           ${styleBarHtml}
         </div>
-        <div class="study-demo-prose">${formatDemoWithHighlights(card.demo, card.highlights)}</div>
-        <div class="flex between" style="align-items:center;padding-top:6px;border-top:1px solid var(--divider);font-size:11.5px;color:var(--muted);">
-          <span class="mono-num">${cleanLen} 字 · 约 ${estMin} 分钟${card.highlights?.length ? ' · 淡橙底线为可迁移金句' : ''}</span>
-          ${got.source === 'cache' ? `<button class="bank-ctrl-btn" onclick="generateStudyTopicCard('${t.id}','${st}',true)">重写</button>` : '<span>离线秒开</span>'}
-        </div>
+        ${verBarHtml}
+        ${demoBodyHtml}
       </div>`;
   }
 
+  const curTags = t.examTags || [];
+  const tagPickerHtml = _studyTagPickerOpen ? `
+    <div class="study-tag-picker">
+      <div class="filter-bar" style="margin:0;">
+        ${Object.keys(STUDY_TAG_CATALOG).map(d =>
+          `<button type="button" class="filter-btn${_studyTagPickerDim === d ? ' active' : ''}" style="padding:4px 9px;font-size:11.5px;" onclick="_studyTagPickerDim='${d}';renderStudyDetail()">${d}</button>`
+        ).join('')}
+      </div>
+      <div class="flex gap-6" style="flex-wrap:wrap;">
+        ${(STUDY_TAG_CATALOG[_studyTagPickerDim] || []).map(sub => {
+          const full = `${_studyTagPickerDim}·${sub}`;
+          const on = curTags.includes(full);
+          return `<button type="button" class="study-tag-opt${on ? ' selected' : ''}" onclick="toggleTopicExamTag('${t.id}','${full.replace(/'/g,"\\'")}')">${on ? '✓ ' : ''}${escapeHtml(sub)}</button>`;
+        }).join('')}
+      </div>
+      <div class="flex gap-6" style="align-items:center;">
+        <input id="study-custom-tag-in" type="text" placeholder="或输入自定义标签（如：基层减负）" maxlength="16"
+          style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:12px;padding:6px 9px;outline:none;"/>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 10px;font-size:12px;" onclick="addCustomTopicExamTag('${t.id}')">添加</button>
+      </div>
+    </div>` : '';
+
   const sib = findSiblingVariant(t);
   bodyEl.innerHTML = `
-    <div class="study-card-block">
-      <div class="flex between" style="align-items:center;gap:8px;">
-        <div class="flex gap-6" style="align-items:center;flex-wrap:wrap;">
-          ${t.priority === 'P0' ? '<span class="bank-p0-pill">P0 母题</span>' : `<span class="hw-tag">${t.priority || 'P1'}</span>`}
-          <span class="hw-tag">${escapeHtml(t.isInterview ? (t.subtype || '结构化') : (t.theme || '表达'))}</span>
-          ${(t.examTags || []).map(tg => `<span class="hw-tag" style="color:var(--text);">${escapeHtml(tg)}</span>`).join('')}
-          ${t.source ? `<span class="hw-tag">${escapeHtml(t.source)}</span>` : ''}
+    <div class="study-card-block" style="gap:10px;">
+      <div class="study-topic-eyebrow">
+        <div class="flex gap-6" style="align-items:center;min-width:0;">
+          ${t.priority === 'P0' ? '<span class="bank-p0-pill">P0</span>' : `<span class="hw-tag">${t.priority || 'P1'}</span>`}
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(t.isInterview ? (t.subtype || '结构化') : (t.theme || '表达'))}${t.source ? ' · ' + escapeHtml(t.source) : ''}</span>
         </div>
-        <button class="bank-ctrl-btn" onclick="jumpToStudyPractice('${t.id}',false)">直接实战 ›</button>
+        <button class="bank-ctrl-btn" style="flex-shrink:0;" onclick="jumpToStudyPractice('${t.id}',false)">直接实战 ›</button>
       </div>
-      <div style="font-size:15.5px;font-weight:700;line-height:1.55;color:var(--text);">${escapeHtml(t.text)}</div>
+      <div style="font-size:16px;font-weight:700;line-height:1.58;color:var(--text);">${escapeHtml(t.text)}</div>
+      <div class="study-topic-tags-row">
+        ${curTags.map(tg => `<span class="study-exam-pill">${escapeHtml(tg)}</span>`).join('')}
+        <button type="button" class="study-tag-edit-btn${_studyTagPickerOpen ? ' active' : ''}" onclick="toggleStudyTagPicker()">${_studyTagPickerOpen ? '完成标签' : (curTags.length ? '改标签' : '+ 贴标签')}</button>
+      </div>
+      ${tagPickerHtml}
     </div>
 
     ${baseSkel ? `
-      <div class="study-card-block">
+      <div class="study-card-block" style="padding:13px 15px;gap:6px;">
         <div class="study-block-head">
           <span class="study-block-label">思维骨架</span>
           <span class="muted" style="font-size:11px;">遮住正文时保留作提词</span>
         </div>
         <div class="study-skel-list">
-          ${baseSkel.map(s => `<div class="study-skel-row"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span>${escapeHtml(s.text)}</span></div>`).join('')}
+          ${baseSkel.map((s, idx) => `<div class="study-skel-row"><span class="study-skel-num">${String(idx + 1).padStart(2, '0')}</span><div class="study-skel-body"><span class="study-skel-tag">${escapeHtml(s.tag)}</span><span class="study-skel-sep">·</span><span>${escapeHtml(s.text)}</span></div></div>`).join('')}
         </div>
       </div>
     ` : ''}
